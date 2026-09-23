@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Prop — Splash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.35.0/tabler-icons.min.css">
+<style>body{margin:0;background:#F1EFE8;padding:24px 12px;}</style>
+</head>
+<body>
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Pantalla de splash de Prop, con marca, mensaje de bienvenida y accesos a iniciar sesión o crear cuenta</h2>
+<div style="font-family:'Inter',sans-serif;max-width:380px;margin:0 auto;">
+  <div style="background:#0D8E9C;border-radius:20px;overflow:hidden;min-height:640px;display:flex;flex-direction:column;padding:32px 24px 28px;box-sizing:border-box;">
+
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+      <div style="width:72px;height:72px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;">
+        <i class="ti ti-home" style="font-size:32px;color:#0D8E9C;" aria-hidden="true"></i>
+      </div>
+      <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:32px;color:#FFFFFF;margin:16px 0 0;letter-spacing:-0.5px;">Prop</p>
+      <p style="font-size:13px;color:#C0F3F6;margin:8px 0 0;max-width:220px;line-height:1.5;">Encontrá tu próximo alquiler o publicá tu propiedad, todo en un solo lugar</p>
+    </div>
+
+    <div>
+      <button onclick="sendPrompt('Ir a iniciar sesión')" style="width:100%;box-sizing:border-box;background:#FFFFFF;border:none;color:#08565F;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;padding:13px;border-radius:12px;cursor:pointer;margin-bottom:8px;">Iniciar sesión</button>
+      <button onclick="sendPrompt('Ir a crear cuenta')" style="width:100%;box-sizing:border-box;background:rgba(255,255,255,0.18);border:none;color:#FFFFFF;font-size:13px;font-weight:500;padding:13px;border-radius:12px;cursor:pointer;">Crear cuenta</button>
+      <p style="font-size:10px;color:rgba(255,255,255,0.7);text-align:center;margin:14px 0 0;line-height:1.4;">Al continuar aceptás los Términos y la Política de Privacidad</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

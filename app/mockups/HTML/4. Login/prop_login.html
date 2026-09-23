@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Prop — Iniciar sesión</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.35.0/tabler-icons.min.css">
+<style>body{margin:0;background:#F1EFE8;padding:24px 12px;}</style>
+</head>
+<body>
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Pantalla de inicio de sesión de Prop con correo y contraseña, y opción de continuar con Google</h2>
+<div style="font-family:'Inter',sans-serif;max-width:380px;margin:0 auto;background:#FFFFFF;border-radius:20px;border:0.5px solid #D8EEEF;overflow:hidden;color:#0F2226;">
+
+  <div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid #D8EEEF;">
+    <i class="ti ti-arrow-left" onclick="sendPrompt('Volver al splash')" style="font-size:20px;color:#0F2226;cursor:pointer;" aria-hidden="true"></i>
+    <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:15px;">Iniciar sesión</span>
+    <span style="width:20px;"></span>
+  </div>
+
+  <div style="padding:20px 16px 16px;">
+
+    <p style="font-size:11px;color:#5F5E5A;margin:0;">Bienvenido de nuevo</p>
+    <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#052A2F;margin:2px 0 20px;">Iniciá sesión en tu cuenta</p>
+
+    <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin:0 0 6px;">Correo electrónico</p>
+    <input type="email" placeholder="tu@correo.com" style="width:100%;box-sizing:border-box;border:0.5px solid #D8EEEF;border-radius:10px;padding:11px 12px;font-size:14px;background:#FFFFFF;color:#0F2226;margin-bottom:14px;font-family:'Inter',sans-serif;" />
+
+    <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin:0 0 6px;">Contraseña</p>
+    <div style="display:flex;align-items:center;border:0.5px solid #D8EEEF;border-radius:10px;padding:11px 12px;background:#FFFFFF;margin-bottom:8px;">
+      <input type="password" placeholder="••••••••" style="border:none;outline:none;font-size:14px;background:#FFFFFF;color:#0F2226;width:100%;font-family:'Inter',sans-serif;" />
+      <i class="ti ti-eye" style="font-size:16px;color:#888780;flex-shrink:0;cursor:pointer;" aria-hidden="true"></i>
+    </div>
+
+    <p onclick="sendPrompt('Olvidé mi contraseña')" style="font-size:11px;color:#0A6F7A;text-align:right;margin:0 0 20px;cursor:pointer;">¿Olvidaste tu contraseña?</p>
+
+    <button onclick="sendPrompt('Iniciar sesión con mi correo y contraseña')" style="width:100%;background:#0D8E9C;border:none;color:#FFFFFF;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;padding:13px;border-radius:12px;cursor:pointer;margin-bottom:18px;">Iniciar sesión</button>
+
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px;">
+      <div style="flex:1;height:0.5px;background:#D8EEEF;"></div>
+      <span style="font-size:11px;color:#888780;white-space:nowrap;">o continuá con</span>
+      <div style="flex:1;height:0.5px;background:#D8EEEF;"></div>
+    </div>
+
+    <button onclick="sendPrompt('Continuar con Google')" style="width:100%;background:#FFFFFF;border:0.5px solid #D8EEEF;border-radius:12px;padding:11px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 1px 2px rgba(8,86,95,0.10);margin-bottom:20px;">
+      <i class="ti ti-brand-google" style="font-size:16px;color:#0D8E9C;" aria-hidden="true"></i>
+      <span style="font-size:13px;font-weight:500;color:#0F2226;">Continuar con Google</span>
+    </button>
+
+    <p style="font-size:12px;color:#5F5E5A;text-align:center;margin:0;">¿No tenés cuenta? <span onclick="sendPrompt('Quiero crear una cuenta nueva')" style="color:#0D8E9C;font-weight:600;cursor:pointer;">Crear cuenta</span></p>
+
+  </div>
+
+</div>
+</body>
+</html>

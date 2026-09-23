@@ -1,0 +1,114 @@
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Editar propiedad estandarizado con la misma estructura del formulario de publicar propiedad, con valores precargados y estado de publicación</h2>
+<div style="font-family:'Inter',sans-serif;max-width:380px;margin:0 auto;background:#FFFFFF;border-radius:20px;border:0.5px solid #D8EEEF;overflow:hidden;color:#0F2226;">
+
+  <div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid #D8EEEF;">
+    <i class="ti ti-arrow-left" style="font-size:20px;color:#0F2226;" aria-hidden="true"></i>
+    <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:15px;">Editar propiedad</span>
+    <span style="width:20px;"></span>
+  </div>
+
+  <div style="padding:16px;">
+
+    <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin:0 0 8px;">Fotos</p>
+
+    <div style="width:100%;aspect-ratio:16/9;border-radius:14px;background:#9FE1CB;position:relative;margin-bottom:10px;overflow:hidden;">
+      <div style="position:absolute;bottom:8px;right:8px;background:rgba(255,255,255,0.9);border-radius:8px;padding:5px 9px;display:flex;align-items:center;gap:5px;">
+        <i class="ti ti-camera" style="font-size:13px;color:#0D8E9C;" aria-hidden="true"></i>
+        <span style="font-size:10px;font-weight:500;color:#08565F;">Cambiar foto principal</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;margin-bottom:18px;">
+      <div style="flex:0 0 auto;width:64px;height:64px;border-radius:10px;background:#C0F3F6;position:relative;">
+        <i class="ti ti-x" style="position:absolute;top:3px;right:3px;font-size:11px;color:#fff;background:rgba(15,34,38,0.5);border-radius:50%;padding:2px;" aria-hidden="true"></i>
+      </div>
+      <div style="flex:0 0 auto;width:64px;height:64px;border-radius:10px;background:#86E4EA;position:relative;">
+        <i class="ti ti-x" style="position:absolute;top:3px;right:3px;font-size:11px;color:#fff;background:rgba(15,34,38,0.5);border-radius:50%;padding:2px;" aria-hidden="true"></i>
+      </div>
+      <div style="flex:0 0 auto;width:64px;height:64px;border:1.5px dashed #D8EEEF;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+        <i class="ti ti-plus" style="font-size:16px;color:#888780;" aria-hidden="true"></i>
+      </div>
+    </div>
+
+    <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin:0 0 6px;">Título</p>
+    <input type="text" value="Apartamento centro" style="width:100%;box-sizing:border-box;border:0.5px solid #D8EEEF;border-radius:10px;padding:11px 12px;font-size:14px;background:#FFFFFF;color:#0F2226;margin-bottom:14px;font-family:'Inter',sans-serif;" />
+
+    <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin:0 0 6px;">Descripción</p>
+    <textarea rows="3" style="width:100%;box-sizing:border-box;border:0.5px solid #D8EEEF;border-radius:10px;padding:11px 12px;font-size:14px;background:#FFFFFF;color:#0F2226;margin-bottom:14px;font-family:'Inter',sans-serif;resize:none;">Apartamento luminoso a 5 minutos del centro de San Isidro, ideal para parejas o estudiantes.</textarea>
+
+    <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin:0 0 6px;">Tipo de propiedad</p>
+    <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <span style="background:#FFFFFF;border:0.5px solid #D8EEEF;color:#5F5E5A;font-size:12px;font-weight:500;padding:7px 14px;border-radius:999px;">Casa</span>
+      <span style="background:#0D8E9C;color:#FFFFFF;font-size:12px;font-weight:500;padding:7px 14px;border-radius:999px;">Apartamento</span>
+      <span style="background:#FFFFFF;border:0.5px solid #D8EEEF;color:#5F5E5A;font-size:12px;font-weight:500;padding:7px 14px;border-radius:999px;">Cuarto</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+      <div>
+        <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin:0 0 6px;">Capacidad</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;border:0.5px solid #D8EEEF;border-radius:10px;padding:6px 10px;background:#FFFFFF;">
+          <i class="ti ti-minus" style="font-size:15px;color:#0D8E9C;" aria-hidden="true"></i>
+          <span style="font-size:14px;font-weight:500;">2 personas</span>
+          <i class="ti ti-plus" style="font-size:15px;color:#0D8E9C;" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin:0 0 6px;">Precio mensual</p>
+        <div style="display:flex;align-items:center;border:0.5px solid #D8EEEF;border-radius:10px;padding:11px 12px;background:#FFFFFF;">
+          <span style="font-size:14px;color:#888780;margin-right:4px;">₡</span>
+          <input type="text" value="220 000" style="border:none;outline:none;font-size:14px;background:#FFFFFF;color:#0F2226;width:100%;font-family:'Inter',sans-serif;" />
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin:0 0 10px;">Ubicación</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <div>
+        <p style="font-size:11px;color:#888780;margin:0 0 5px;">Provincia</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;border:0.5px solid #D8EEEF;border-radius:10px;padding:11px 12px;background:#FFFFFF;">
+          <span style="font-size:13px;color:#0F2226;">San José</span>
+          <i class="ti ti-chevron-down" style="font-size:14px;color:#888780;" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:11px;color:#888780;margin:0 0 5px;">Cantón</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;border:0.5px solid #D8EEEF;border-radius:10px;padding:11px 12px;background:#FFFFFF;">
+          <span style="font-size:13px;color:#0F2226;">Pérez Zeledón</span>
+          <i class="ti ti-chevron-down" style="font-size:14px;color:#888780;" aria-hidden="true"></i>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <p style="font-size:11px;color:#888780;margin:0 0 5px;">Distrito</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;border:0.5px solid #D8EEEF;border-radius:10px;padding:11px 12px;background:#FFFFFF;">
+        <span style="font-size:13px;color:#0F2226;">San Isidro de El General</span>
+        <i class="ti ti-chevron-down" style="font-size:14px;color:#888780;" aria-hidden="true"></i>
+      </div>
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <p style="font-size:11px;color:#888780;margin:0 0 5px;">Dirección exacta</p>
+      <textarea rows="2" style="width:100%;box-sizing:border-box;border:0.5px solid #D8EEEF;border-radius:10px;padding:11px 12px;font-size:13px;background:#FFFFFF;color:#0F2226;font-family:'Inter',sans-serif;resize:none;">Del parque central, 200m norte, casa esquinera color blanco.</textarea>
+    </div>
+
+    <button style="display:flex;align-items:center;gap:6px;background:#E6FBFC;border:none;color:#0D8E9C;font-size:12px;font-weight:500;padding:9px 12px;border-radius:10px;cursor:pointer;margin-bottom:4px;">
+      <i class="ti ti-map-pin" style="font-size:15px;" aria-hidden="true"></i> Cambiar ubicación en mapa
+    </button>
+    <p style="font-size:11px;color:#888780;margin:0 0 18px;line-height:1.4;">Solo fija el punto exacto en el mapa. No cambia la provincia, cantón, distrito ni dirección escritas arriba.</p>
+
+    <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin:0 0 6px;">Estado de publicación</p>
+    <div style="display:flex;align-items:center;justify-content:space-between;border:0.5px solid #D8EEEF;border-radius:10px;padding:11px 12px;background:#FFFFFF;margin-bottom:18px;">
+      <span style="font-size:13px;color:#0F2226;">Publicada y visible</span>
+      <div style="width:34px;height:19px;border-radius:20px;background:#0D8E9C;position:relative;">
+        <div style="width:15px;height:15px;border-radius:50%;background:#fff;position:absolute;top:2px;right:2px;"></div>
+      </div>
+    </div>
+
+    <button style="width:100%;background:#0D8E9C;border:none;color:#FFFFFF;font-size:14px;font-weight:600;padding:13px;border-radius:12px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Guardar cambios</button>
+
+  </div>
+
+</div>

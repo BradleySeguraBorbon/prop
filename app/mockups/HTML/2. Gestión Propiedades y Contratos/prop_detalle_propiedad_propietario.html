@@ -1,0 +1,109 @@
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<div style="font-family:'Inter',sans-serif;max-width:380px;margin:0 auto;background:#FFFFFF;border-radius:20px;border:0.5px solid #D8EEEF;overflow:hidden;color:#0F2226;">
+
+  <div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid #D8EEEF;">
+    <i class="ti ti-arrow-left" style="font-size:20px;color:#0F2226;" aria-hidden="true"></i>
+    <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:15px;">Detalle de propiedad</span>
+    <i class="ti ti-dots" style="font-size:20px;color:#0F2226;" aria-hidden="true"></i>
+  </div>
+
+  <div style="position:relative;height:180px;background:#E6FBFC;display:flex;align-items:center;justify-content:center;">
+    <i class="ti ti-home" style="font-size:36px;color:#0D8E9C;" aria-hidden="true"></i>
+    <div style="position:absolute;top:10px;left:12px;display:flex;gap:6px;">
+      <span style="background:#EAF3DE;color:#27500A;font-size:11px;font-weight:500;padding:4px 10px;border-radius:999px;">Publicada</span>
+      <span style="background:#C0F3F6;color:#0D8E9C;font-size:11px;font-weight:500;padding:4px 10px;border-radius:999px;">Destacada</span>
+    </div>
+    <div style="position:absolute;bottom:10px;right:12px;display:flex;gap:4px;">
+      <span style="width:6px;height:6px;border-radius:999px;background:#0D8E9C;"></span>
+      <span style="width:6px;height:6px;border-radius:999px;background:#C0F3F6;"></span>
+      <span style="width:6px;height:6px;border-radius:999px;background:#C0F3F6;"></span>
+    </div>
+  </div>
+
+  <div style="padding:14px 16px 0;">
+    <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:18px;margin:0 0 2px;">Apartamento Vista Sur</p>
+    <p style="font-size:13px;color:#5F5E5A;margin:0 0 8px;"><i class="ti ti-map-pin" style="font-size:13px;vertical-align:-1px;" aria-hidden="true"></i> Pérez Zeledón, San José</p>
+    <div style="display:flex;gap:6px;margin-bottom:12px;">
+      <span style="background:#E6FBFC;color:#0D8E9C;font-size:11px;font-weight:500;padding:4px 10px;border-radius:999px;">Apartamento</span>
+      <span style="background:#E6FBFC;color:#0D8E9C;font-size:11px;font-weight:500;padding:4px 10px;border-radius:999px;">3 personas</span>
+    </div>
+
+    <p style="font-size:13px;color:#5F5E5A;line-height:1.5;margin:0 0 12px;">
+      Apartamento amoblado a 5 min del centro de Pérez Zeledón, un dormitorio, cocina equipada y parqueo techado. Zona tranquila, cerca de comercios y paradas de bus...
+      <button onclick="sendPrompt('Muéstrame la descripción completa de esta propiedad')" style="background:none;border:none;color:#0D8E9C;font-size:13px;font-weight:500;padding:0;cursor:pointer;">Ver más</button>
+    </p>
+
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;">
+      <div>
+        <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;margin:0;">₡285,000<span style="font-size:12px;font-weight:400;color:#5F5E5A;"> /mes</span></p>
+      </div>
+      <button onclick="sendPrompt('Muéstrame las estadísticas de esta propiedad')" style="background:none;border:none;color:#0D8E9C;font-size:13px;font-weight:500;cursor:pointer;padding:0;">Ver estadísticas <i class="ti ti-chevron-right" style="font-size:13px;vertical-align:-1px;" aria-hidden="true"></i></button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;">
+      <button onclick="sendPrompt('Quiero editar los detalles de esta propiedad')" style="background:#FFFFFF;border:0.5px solid #D8EEEF;color:#0F2226;font-size:13px;font-weight:500;padding:11px;border-radius:12px;cursor:pointer;">Editar propiedad</button>
+      <button onclick="sendPrompt('Quiero despublicar esta propiedad')" style="background:#0D8E9C;border:none;color:#FFFFFF;font-size:13px;font-weight:500;padding:11px;border-radius:12px;cursor:pointer;">Despublicar</button>
+    </div>
+  </div>
+
+  <div style="height:0.5px;background:#D8EEEF;margin:0 16px;"></div>
+
+  <div style="padding:16px;">
+    <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14px;margin:0 0 10px;">Contrato actual</p>
+    <div style="background:#FFFFFF;border:0.5px solid #D8EEEF;border-radius:14px;padding:12px 14px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <div style="width:36px;height:36px;border-radius:999px;background:#E6FBFC;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:#0D8E9C;">MJ</div>
+        <div style="flex:1;">
+          <p style="font-weight:500;font-size:14px;margin:0;">María Jiménez</p>
+          <p style="font-size:12px;color:#5F5E5A;margin:0;">Inquilina desde ene 2026</p>
+        </div>
+        <span style="background:#EAF3DE;color:#27500A;font-size:11px;font-weight:500;padding:3px 9px;border-radius:999px;">Activo</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div style="background:#E6FBFC;border-radius:10px;padding:8px 10px;">
+          <p style="font-size:11px;color:#5F5E5A;margin:0 0 2px;">Próximo pago</p>
+          <p style="font-size:13px;font-weight:500;margin:0;">5 sep 2026</p>
+        </div>
+        <div style="background:#E6FBFC;border-radius:10px;padding:8px 10px;">
+          <p style="font-size:11px;color:#5F5E5A;margin:0 0 2px;">Vence contrato</p>
+          <p style="font-size:13px;font-weight:500;margin:0;">dic 2026</p>
+        </div>
+      </div>
+      <button onclick="sendPrompt('Llévame a la gestión del contrato de María Jiménez')" style="width:100%;background:none;border:0.5px solid #D8EEEF;color:#0D8E9C;font-size:13px;font-weight:500;padding:9px;border-radius:10px;cursor:pointer;">Gestionar contrato <i class="ti ti-arrow-right" style="font-size:13px;vertical-align:-1px;" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <div style="padding:0 16px 16px;">
+    <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14px;margin:0 0 10px;">Gestores</p>
+    <button onclick="sendPrompt('Muéstrame los gestores asignados a esta propiedad')" style="width:100%;background:#FFFFFF;border:0.5px solid #D8EEEF;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left;">
+      <div style="display:flex;align-items:center;flex-shrink:0;">
+        <div style="width:30px;height:30px;border-radius:999px;background:#E6FBFC;border:2px solid #FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#0D8E9C;">CR</div>
+        <div style="width:30px;height:30px;border-radius:999px;background:#E6FBFC;border:2px solid #FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#0D8E9C;margin-left:-10px;">LV</div>
+        <div style="width:30px;height:30px;border-radius:999px;background:#F1EFE8;border:2px solid #FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#888780;margin-left:-10px;">DS</div>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <p style="font-weight:500;font-size:13px;color:#0F2226;margin:0;">2 activos · 1 pendiente</p>
+        <p style="font-size:12px;color:#5F5E5A;margin:2px 0 0;">Atienden tickets y contrato</p>
+      </div>
+      <i class="ti ti-chevron-right" style="font-size:16px;color:#B4B2A9;flex-shrink:0;" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div style="padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+    <button onclick="sendPrompt('Muéstrame los tickets abiertos de esta propiedad')" style="background:#FAEEDA;border:none;border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;">
+      <i class="ti ti-ticket" style="font-size:16px;color:#854F0B;" aria-hidden="true"></i>
+      <p style="font-size:12px;color:#854F0B;margin:6px 0 0;">2 tickets abiertos</p>
+    </button>
+    <button onclick="sendPrompt('Muéstrame las reseñas de esta propiedad')" style="background:#E6FBFC;border:none;border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;">
+      <i class="ti ti-star" style="font-size:16px;color:#0D8E9C;" aria-hidden="true"></i>
+      <p style="font-size:12px;color:#0D8E9C;margin:6px 0 0;">4.8 · 12 reseñas</p>
+    </button>
+  </div>
+
+  <div style="padding:0 16px 16px;">
+    <button onclick="sendPrompt('Muéstrame la bitácora de eventos de esta propiedad')" style="width:100%;background:none;border:0.5px solid #D8EEEF;color:#0F2226;font-size:13px;font-weight:500;padding:10px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+      <i class="ti ti-clock" style="font-size:15px;" aria-hidden="true"></i> Ver bitácora del contrato
+    </button>
+  </div>
+
+</div>

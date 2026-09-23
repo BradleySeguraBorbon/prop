@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Prop — Confirmar pago</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.35.0/tabler-icons.min.css">
+<style>body{margin:0;background:#000000;padding:24px 12px;}</style>
+</head>
+<body>
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Pantalla de checkout de Prop para pagar la suscripción al plan Pro, con métodos de pago tarjeta y SINPE Móvil</h2>
+<div style="font-family:'Inter',sans-serif;max-width:380px;margin:0 auto;background:#FFFFFF;border-radius:20px;border:0.5px solid #D8EEEF;overflow:hidden;color:#0F2226;">
+
+  <div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid #D8EEEF;">
+    <i class="ti ti-arrow-left" onclick="sendPrompt('Volver a los planes')" style="font-size:20px;color:#0F2226;cursor:pointer;" aria-hidden="true"></i>
+    <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:15px;">Confirmar pago</span>
+    <span style="width:20px;"></span>
+  </div>
+
+  <div style="padding:16px 16px 4px;">
+
+    <div style="background:#E6FBFC;border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <div style="width:38px;height:38px;border-radius:10px;background:#0D8E9C;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i class="ti ti-sparkles" style="font-size:18px;color:#FFFFFF;" aria-hidden="true"></i>
+      </div>
+      <div style="flex:1;">
+        <p style="font-size:13px;font-weight:600;color:#08565F;margin:0;">Plan Pro</p>
+        <p style="font-size:10px;color:#0A6F7A;margin:2px 0 0;">Se renueva automáticamente cada mes</p>
+      </div>
+      <span onclick="sendPrompt('Quiero cambiar de plan')" style="font-size:10px;font-weight:500;color:#0D8E9C;cursor:pointer;white-space:nowrap;">Cambiar</span>
+    </div>
+
+    <p style="font-size:12px;font-weight:600;color:#0F2226;margin:0 0 10px;">Método de pago</p>
+
+    <div onclick="sendPrompt('Quiero pagar con tarjeta')" style="display:flex;align-items:center;gap:10px;border:1.5px solid #0D8E9C;background:#E6FBFC;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;">
+      <div style="width:16px;height:16px;border-radius:50%;border:1.5px solid #0D8E9C;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <div style="width:8px;height:8px;border-radius:50%;background:#0D8E9C;"></div>
+      </div>
+      <i class="ti ti-credit-card" style="font-size:18px;color:#08565F;" aria-hidden="true"></i>
+      <span style="font-size:13px;font-weight:500;color:#0F2226;">Tarjeta de crédito o débito</span>
+    </div>
+
+    <div onclick="sendPrompt('Quiero pagar con SINPE Móvil')" style="display:flex;align-items:center;gap:10px;border:0.5px solid #D8EEEF;border-radius:12px;padding:12px;margin-bottom:20px;cursor:pointer;">
+      <div style="width:16px;height:16px;border-radius:50%;border:1.5px solid #D8EEEF;flex-shrink:0;"></div>
+      <i class="ti ti-device-mobile" style="font-size:18px;color:#5F5E5A;" aria-hidden="true"></i>
+      <span style="font-size:13px;font-weight:500;color:#0F2226;">SINPE Móvil</span>
+    </div>
+
+    <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin:0 0 6px;">Número de tarjeta</p>
+    <div style="display:flex;align-items:center;border:0.5px solid #D8EEEF;border-radius:10px;padding:11px 12px;background:#FFFFFF;margin-bottom:14px;">
+      <input type="text" placeholder="0000 0000 0000 0000" style="border:none;outline:none;font-size:14px;background:#FFFFFF;color:#0F2226;width:100%;font-family:'Inter',sans-serif;" />
+      <i class="ti ti-credit-card" style="font-size:16px;color:#B4B2A9;flex-shrink:0;" aria-hidden="true"></i>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+      <div>
+        <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin:0 0 6px;">Vencimiento</p>
+        <input type="text" placeholder="MM/AA" style="width:100%;box-sizing:border-box;border:0.5px solid #D8EEEF;border-radius:10px;padding:11px 12px;font-size:14px;background:#FFFFFF;color:#0F2226;font-family:'Inter',sans-serif;" />
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin:0 0 6px;">CVV</p>
+        <input type="text" placeholder="123" style="width:100%;box-sizing:border-box;border:0.5px solid #D8EEEF;border-radius:10px;padding:11px 12px;font-size:14px;background:#FFFFFF;color:#0F2226;font-family:'Inter',sans-serif;" />
+      </div>
+    </div>
+
+    <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin:0 0 6px;">Nombre en la tarjeta</p>
+    <input type="text" placeholder="Como aparece en la tarjeta" style="width:100%;box-sizing:border-box;border:0.5px solid #D8EEEF;border-radius:10px;padding:11px 12px;font-size:14px;background:#FFFFFF;color:#0F2226;margin-bottom:20px;font-family:'Inter',sans-serif;" />
+
+    <div style="height:0.5px;background:#D8EEEF;margin-bottom:14px;"></div>
+
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;">
+      <span style="font-size:13px;color:#5F5E5A;">Total a pagar hoy</span>
+      <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:700;color:#052A2F;">₡X,XXX</span>
+    </div>
+
+    <button onclick="sendPrompt('Confirmar el pago del plan Pro')" style="width:100%;background:#0D8E9C;border:none;color:#FFFFFF;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;padding:13px;border-radius:12px;cursor:pointer;margin-bottom:10px;">Pagar ₡X,XXX</button>
+
+    <p style="font-size:10px;color:#888780;text-align:center;margin:0 0 20px;display:flex;align-items:center;justify-content:center;gap:4px;"><i class="ti ti-lock" style="font-size:12px;" aria-hidden="true"></i>Pago procesado de forma segura</p>
+
+  </div>
+
+</div>
+</body>
+</html>
