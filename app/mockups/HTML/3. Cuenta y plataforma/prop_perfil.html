@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Prop — Perfil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.35.0/tabler-icons.min.css">
+<style>body{margin:0;background:#000000;padding:24px 12px;}</style>
+</head>
+<body>
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Pantalla de perfil de usuario de Prop, con datos de contacto, estadísticas y menú de cuenta</h2>
+<div style="font-family:'Inter',sans-serif;max-width:380px;margin:0 auto;background:#F5FDFE;border-radius:20px;border:0.5px solid #D8EEEF;overflow:hidden;color:#0F2226;">
+
+  <div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid #D8EEEF;background:#FFFFFF;">
+    <i class="ti ti-arrow-left" onclick="sendPrompt('Volver al inicio')" style="font-size:20px;color:#0F2226;cursor:pointer;" aria-hidden="true"></i>
+    <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:15px;">Mi perfil</span>
+    <i class="ti ti-settings" onclick="sendPrompt('Ir a ajustes')" style="font-size:20px;color:#0F2226;cursor:pointer;" aria-hidden="true"></i>
+  </div>
+
+  <div style="padding:20px 16px 16px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;text-align:center;">
+    <div style="width:72px;height:72px;border-radius:50%;background:#0D8E9C;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;color:#FFFFFF;">MV</div>
+    <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#052A2F;margin:12px 0 0;">Marco Vargas</p>
+    <span style="background:#E6FBFC;color:#0D8E9C;font-size:11px;font-weight:500;padding:4px 10px;border-radius:999px;margin-top:6px;">Inquilino</span>
+    <p style="font-size:11px;color:#5F5E5A;margin:8px 0 0;">Miembro desde enero 2026</p>
+
+    <button onclick="sendPrompt('Quiero editar mi perfil')" style="margin-top:14px;background:#FFFFFF;border:0.5px solid #D8EEEF;color:#0D8E9C;font-size:12px;font-weight:500;padding:8px 18px;border-radius:10px;cursor:pointer;">Editar perfil</button>
+  </div>
+
+  <div style="padding:14px 16px;display:flex;gap:8px;background:#F5FDFE;">
+    <div style="flex:1;background:#FFFFFF;border:0.5px solid #D8EEEF;border-radius:12px;padding:10px 6px;text-align:center;">
+      <p style="font-size:14px;font-weight:700;color:#052A2F;margin:0;">1</p>
+      <p style="font-size:9px;color:#5F5E5A;margin:3px 0 0;">Contrato activo</p>
+    </div>
+    <div style="flex:1;background:#FFFFFF;border:0.5px solid #D8EEEF;border-radius:12px;padding:10px 6px;text-align:center;">
+      <p style="font-size:14px;font-weight:700;color:#052A2F;margin:0;">Activa</p>
+      <p style="font-size:9px;color:#5F5E5A;margin:3px 0 0;">Estado de cuenta</p>
+    </div>
+  </div>
+
+  <div style="padding:6px 16px 16px;background:#F5FDFE;">
+    <p style="font-size:12px;font-weight:600;color:#0F2226;margin:8px 0;">Información de contacto</p>
+    <div style="background:#FFFFFF;border:0.5px solid #D8EEEF;border-radius:14px;padding:4px 14px;">
+      <div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:0.5px solid #D8EEEF;">
+        <i class="ti ti-mail" style="font-size:16px;color:#0D8E9C;" aria-hidden="true"></i>
+        <div>
+          <p style="font-size:10px;color:#888780;margin:0;">Correo</p>
+          <p style="font-size:13px;color:#0F2226;margin:1px 0 0;">marco.vargas@correo.com</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:11px 0;">
+        <i class="ti ti-phone" style="font-size:16px;color:#0D8E9C;" aria-hidden="true"></i>
+        <div>
+          <p style="font-size:10px;color:#888780;margin:0;">Teléfono</p>
+          <p style="font-size:13px;color:#0F2226;margin:1px 0 0;">+506 8888 8888</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:0 16px 16px;background:#F5FDFE;">
+    <div style="background:#FFFFFF;border:0.5px solid #D8EEEF;border-radius:14px;overflow:hidden;">
+      <div onclick="sendPrompt('Quiero editar mi perfil')" style="display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:0.5px solid #D8EEEF;cursor:pointer;">
+        <i class="ti ti-user-edit" style="font-size:17px;color:#08565F;" aria-hidden="true"></i>
+        <span style="flex:1;font-size:13px;color:#0F2226;">Editar perfil</span>
+        <i class="ti ti-chevron-right" style="font-size:14px;color:#B4B2A9;" aria-hidden="true"></i>
+      </div>
+      <div onclick="sendPrompt('Ir a ajustes')" style="display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:0.5px solid #D8EEEF;cursor:pointer;">
+        <i class="ti ti-settings" style="font-size:17px;color:#08565F;" aria-hidden="true"></i>
+        <span style="flex:1;font-size:13px;color:#0F2226;">Ajustes</span>
+        <i class="ti ti-chevron-right" style="font-size:14px;color:#B4B2A9;" aria-hidden="true"></i>
+      </div>
+      <div onclick="sendPrompt('Ir a notificaciones')" style="display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:0.5px solid #D8EEEF;cursor:pointer;position:relative;">
+        <i class="ti ti-bell" style="font-size:17px;color:#08565F;" aria-hidden="true"></i>
+        <span style="flex:1;font-size:13px;color:#0F2226;">Notificaciones</span>
+        <i class="ti ti-chevron-right" style="font-size:14px;color:#B4B2A9;" aria-hidden="true"></i>
+      </div>
+      <div onclick="sendPrompt('Necesito ayuda y soporte')" style="display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:0.5px solid #D8EEEF;cursor:pointer;">
+        <i class="ti ti-help-circle" style="font-size:17px;color:#08565F;" aria-hidden="true"></i>
+        <span style="flex:1;font-size:13px;color:#0F2226;">Ayuda y soporte</span>
+        <i class="ti ti-chevron-right" style="font-size:14px;color:#B4B2A9;" aria-hidden="true"></i>
+      </div>
+      <div onclick="sendPrompt('Quiero cerrar sesión')" style="display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;">
+        <i class="ti ti-logout" style="font-size:17px;color:#E24B4A;" aria-hidden="true"></i>
+        <span style="flex:1;font-size:13px;color:#E24B4A;font-weight:500;">Cerrar sesión</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="border-top:0.5px solid #D8EEEF;padding:10px 22px;display:flex;justify-content:space-between;background:#fff;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2px;color:#888780;"><i class="ti ti-home" style="font-size:18px;" aria-hidden="true"></i><span style="font-size:9px;">Inicio</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2px;color:#888780;"><i class="ti ti-heart" style="font-size:18px;" aria-hidden="true"></i><span style="font-size:9px;">Guardados</span></div>
+    <div onclick="sendPrompt('Ir a notificaciones')" style="display:flex;flex-direction:column;align-items:center;gap:2px;color:#888780;cursor:pointer;"><i class="ti ti-bell" style="font-size:18px;" aria-hidden="true"></i><span style="font-size:9px;">Notificaciones</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2px;color:#0D8E9C;"><i class="ti ti-user" style="font-size:18px;" aria-hidden="true"></i><span style="font-size:9px;">Perfil</span></div>
+  </div>
+
+</div>
+</body>
+</html>
