@@ -40,6 +40,18 @@ El comando `link` solicita la contraseña de la base de datos. Pedirla por un ca
 
 No es necesario ejecutar `db push` tras el clon: la base ya tiene todas las migraciones aplicadas.
 
+## Modelo de acceso
+
+Cada cuenta elige **un solo rol** al registrarse (`users.role`): `propietario`, `inquilino` o `gestor`. No se puede cambiar después; para operar con otro rol se usa otra cuenta.
+
+El gestor es quien atiende propiedades ajenas (encargado de mantenimiento, coadministrador de condominio). Su acceso no viene del rol, sino de una asignación **por propiedad**:
+
+- `property_manager_roles` es el catálogo de subroles, con un arreglo `permissions`. Hoy existen `mantenimiento` (`{tickets}`) y `coadministrador` (`{tickets,contrato,pagos}`).
+- `property_managers` asigna a un gestor a una propiedad con un subrol, un `status` (`pendiente`, `activo`, `rechazado`, `revocado`) y un `is_default` que indica quién recibe los tickets nuevos de esa propiedad.
+- `has_property_permission(property_id, permiso)` resuelve todo el control de acceso: devuelve true si el usuario es el dueño o un gestor activo cuyo subrol incluye ese permiso.
+
+**Agregar un nivel de acceso nuevo es insertar una fila en el catálogo, no modificar el esquema ni las políticas.** Por eso ninguna política debe comparar contra `owner_id` directamente cuando lo que evalúa es un permiso; debe llamar a la función.
+
 ## Base de datos
 
 Se trabaja sobre un único proyecto de Supabase compartido. El esquema se versiona con archivos de migración en `supabase/migrations/`, nunca editando la base directamente desde el dashboard.
@@ -64,14 +76,58 @@ Luego commitear el archivo. El otro colaborador solo necesita `git pull`, ya que
 
 - **RLS está habilitada en todas las tablas.** Una tabla sin políticas está completamente cerrada y no devuelve datos desde el cliente. Toda tabla nueva debe incluir `alter table ... enable row level security` en su migración.
 - **Los enums se amplían, no se editan.** Agregar un valor es `alter type ... add value 'nuevo'`. Si en la misma migración se inserta un registro que usa ese valor nuevo, hay que separarlo en dos archivos: PostgreSQL no permite usar un valor de enum en la misma transacción donde se creó.
+- **Al agregar un valor a un enum, revisar los triggers que lo usan en un `case`.** Varias funciones arman el título del evento de bitácora a partir del estado; una rama faltante devuelve null y rompe el `insert` por el `not null` de `contract_events.title`.
 - **Los campos de estado usan enums, no `text`.** Mantener esa convención en tablas nuevas.
+
+## Bitácora
+
+`contract_events` es la línea de tiempo del contrato y es **inmutable**: no se actualiza ni se borra.
+
+- Los eventos derivados (contratos, tickets, pagos) los escriben triggers `security definer`, que registran el `actor_id` desde `auth.uid()`. Cuando es nulo, se muestra como "Sistema".
+- Los eventos manuales son los que inserta el propietario desde "Agregar evento", y son los únicos que entran con `event_type = 'evento'`.
+- **Toda acción nueva que deba quedar registrada se implementa como trigger, no escribiendo desde el cliente.**
+
+## Tickets
+
+- El estado de un ticket no se cambia con un `update` directo: se inserta una fila en `ticket_updates` con `new_status`, y un trigger actualiza el ticket y registra el evento en la bitácora. Un `update` directo dejaría el cambio sin autor ni rastro.
+- `ticket_attachments` guarda las imágenes del reporte y de las respuestas, con la ruta del bucket en `storage_path`, no una URL pública.
+- Un ticket nuevo se asigna automáticamente al gestor marcado como `is_default` en su propiedad; si no hay ninguno, queda sin responsable.
+
+## Políticas RLS
+
+Las políticas aplican igual desde la app y desde la API, porque ambas usan el JWT del usuario. `service_role` solo se usa donde no hay usuario, como el webhook de la pasarela de pago.
+
+- **Funciones auxiliares.** La lógica que cruza tablas vive en funciones `security definer`, que no pasan por RLS y evitan la recursión entre políticas:
+  - `is_property_member`, `can_view_property` y `can_view_user`;
+  - `has_contract_permission`, `has_contract_property_permission` y `can_view_contract`;
+  - `can_view_ticket`, `has_ticket_permission` y `user_role_of`.
+
+  Todas se apoyan en `has_property_permission`.
+- **Grants por columna.** RLS limita filas, no columnas. Donde un usuario puede editar su fila pero no todos sus campos, se retira el `update` general y se otorga solo sobre las columnas permitidas:
+
+  | Tabla | Qué protege |
+  |---|---|
+  | `users` | el `role` no se cambia |
+  | `properties` | ni `owner_id` ni el destacado |
+  | `tickets` | ni estado ni fechas |
+  | `notifications` | solo se edita `is_read` |
+
+  Al agregar una columna editable a estas tablas, hay que otorgarla explícitamente.
+- **Triggers de guardia.** Cubren lo que ni la política ni el grant distinguen:
+  - el gestor que responde su invitación solo cambia el `status`;
+  - el inquilino no cambia la prioridad ni el responsable de su ticket.
+- **Funciones para acciones parciales.** El aviso de pago del inquilino entra por `report_payment` y no por un `update`.
+- **Búsqueda de cuentas.** Para invitar a un gestor o crear un contrato se usa `find_user_by_email(correo, rol)`, que solo devuelve datos básicos de coincidencias exactas.
+- **Catálogo público.** Sin sesión (`anon`) se ven las propiedades publicadas, sus fotos, su ubicación y el perfil del dueño.
 
 ## Estado actual
 
 - [x] Esquema completo de base de datos
 - [x] Buckets de Storage con políticas de acceso
-- [ ] Políticas RLS de las tablas
-- [ ] Datos semilla (`plans`, `locations`)
+- [x] Modelo de gestores por propiedad y triggers de bitácora
+- [x] Políticas RLS de las tablas
+- [x] Aviso de pago del inquilino (estado `por_confirmar` y función `report_payment`)
+- [ ] Datos semilla (`plans`, `locations`, `property_manager_roles`)
 - [ ] Cliente en Expo
 - [ ] API en Express
 
@@ -81,6 +137,10 @@ Dos buckets públicos en lectura, con escritura restringida por políticas:
 
 - `property-photos/{property_id}/{archivo}`
 - `profile-photos/{user_id}/{archivo}`
+
+Y uno privado, cuyo contenido se sirve con URLs firmadas:
+
+- `ticket-attachments/{ticket_id}/{archivo}`
 
 Respetar esa estructura de carpetas: las políticas de acceso validan permisos leyendo el primer segmento de la ruta.
 
