@@ -1,0 +1,35 @@
+# Roadmap del cliente (app/)
+
+Plan de trabajo del cliente Expo. Se marca cada etapa al terminarla. La guía de pantallas, rutas y permisos está en [app/README.md](../app/README.md).
+
+## Foundation (rama `feat/app-foundation`)
+
+- [x] **Etapa 0 — Proyecto Expo.** SDK 57, Expo Router en `src/app`, alias `@/`, `.env.example`.
+- [ ] **Etapa 1 — Base compartida.**
+  - Cliente de Supabase (`src/lib/supabase.ts`) y tipos generados (`src/types/database.ts`).
+  - Tema a partir de `docs/mockups/prop-design-tokens.ts`, con las fuentes Plus Jakarta Sans e Inter.
+  - i18n: `i18next`, `react-i18next` y `expo-localization`, con los namespaces `common` y `auth`.
+  - Formularios con `react-hook-form` y `zod`.
+  - Componentes de UI mínimos: `Screen`, `Button`, `TextField` y `SegmentedControl`.
+- [ ] **Etapa 2 — Sesión.**
+  - `AuthProvider` y `useAuth()`: sesión, perfil con rol, y cierre de sesión.
+  - Splash nativo mientras cargan las fuentes y la sesión.
+  - Guards de rutas: sin sesión → `(auth)`; con sesión → `(tabs)`.
+  - Placeholder de inicio con el nombre, el rol y el botón de cerrar sesión.
+- [ ] **Etapa 3 — Pantallas de acceso** (mockups de `4. Login/`).
+  - Bienvenida `(auth)/index`.
+  - Login `(auth)/login`: correo y contraseña; los errores de Supabase se traducen.
+  - Registro `(auth)/register`: rol inquilino, propietario o gestor; teléfono +506; confirmación de correo.
+  - Migración `handle_new_user_phone`, para que el trigger guarde el teléfono.
+
+## Siguientes bloques
+
+- [ ] Pestañas por rol y pantallas de inicio.
+- [ ] Google OAuth: development build, elección de rol en el primer inicio y la función `set_initial_role`.
+- [ ] Recuperar contraseña: deep link y pantalla de nueva contraseña.
+
+## Decisiones tomadas
+
+- Registro con confirmación de correo.
+- Google queda fuera de Foundation.
+- Textos en `es`, con tuteo, y en `en`.

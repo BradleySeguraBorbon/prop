@@ -2,6 +2,26 @@
 
 Cliente en React Native + Expo (Expo Router). El modelo de datos, los roles, RLS y los planes están en el [README raíz](../README.md). Este documento define **qué pantallas existen, dónde van y quién puede hacer qué en cada una**.
 
+## Desarrollo
+
+Expo SDK 57. Todos los comandos se ejecutan dentro de `app/`.
+
+```bash
+npm install
+cp .env.example .env        # completar la URL y la publishable key de Supabase
+npx expo start              # abrir con Expo Go escaneando el QR
+npx expo install <paquete>  # siempre en lugar de npm install, para respetar la versión del SDK
+npx tsc --noEmit            # typecheck antes de dar algo por terminado
+```
+
+Tipos del esquema, que se regeneran tras cada migración. Se ejecuta desde la raíz del repo:
+
+```bash
+npx supabase gen types typescript --linked > app/src/types/database.ts
+```
+
+[AGENTS.md](AGENTS.md) contiene las reglas de Expo para agentes de IA: consultar la documentación de la versión exacta del SDK y usar `npx expo install`.
+
 ## Fuentes de diseño
 
 - **Mockups**: [docs/mockups/HTML](../docs/mockups/HTML). Cada archivo es una pantalla. Son la referencia visual.
@@ -45,6 +65,7 @@ src/
 
 Reglas:
 
+- **El español va en tuteo** ("Inicia sesión", "¿No tienes cuenta?"), aunque los mockups usen voseo.
 - **Ningún texto visible queda fijo en el código**, tampoco los títulos de pantallas ni los mensajes de error.
 - **Toda clave existe en `es` y en `en`.** Las claves van en `camelCase` y se agrupan por pantalla, por ejemplo `tickets.detail.title`.
 - **Los namespaces se registran de forma explícita en `lib/i18n/index.ts`.** Una feature nueva agrega ahí su línea.
