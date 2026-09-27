@@ -115,7 +115,7 @@ Permisos: `contrato`, `pagos` y `tickets` son los del subrol del gestor. El prop
 
 | Pantalla | Ruta | Mockup | Quién |
 |---|---|---|---|
-| Bienvenida (splash) | `(auth)/index` | `4. Login/prop_splash` | Sin sesión |
+| Bienvenida (splash) | `(auth)/welcome` | `4. Login/prop_splash` | Sin sesión |
 | Inicio de sesión | `(auth)/login` | `4. Login/prop_login` | Sin sesión. Correo o Google |
 | Registro | `(auth)/register` | `4. Login/prop_registro` | Sin sesión. Rol: inquilino, propietario o gestor |
 | Inicio | `(tabs)/index` | `0. Global/Home/*` (4 variantes) | Todos. Variante por rol y por contrato activo |

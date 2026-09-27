@@ -5,19 +5,19 @@ Plan de trabajo del cliente Expo. Se marca cada etapa al terminarla. La guía de
 ## Foundation (rama `feat/app-foundation`)
 
 - [x] **Etapa 0 — Proyecto Expo.** SDK 57, Expo Router en `src/app`, alias `@/`, `.env.example`.
-- [x] **Etapa 1 — Base compartida.** `(auth)/index` quedó como una vitrina temporal de verificación, que la etapa 3 reemplaza.
+- [x] **Etapa 1 — Base compartida.** `(auth)/welcome` quedó como una vitrina temporal de verificación, que la etapa 3 reemplaza.
   - Cliente de Supabase (`src/lib/supabase.ts`) y tipos generados (`src/types/database.ts`).
   - Tema a partir de `docs/mockups/prop-design-tokens.ts`, con las fuentes Plus Jakarta Sans e Inter.
   - i18n: `i18next`, `react-i18next` y `expo-localization`, con los namespaces `common` y `auth`.
   - Formularios con `react-hook-form` y `zod`.
   - Componentes de UI mínimos: `Screen`, `Button`, `TextField` y `SegmentedControl`.
-- [ ] **Etapa 2 — Sesión.**
-  - `AuthProvider` y `useAuth()`: sesión, perfil con rol, y cierre de sesión.
+- [x] **Etapa 2 — Sesión.** Mientras no exista el login, el botón "Iniciar sesión" de la vitrina entra con `propietario@prop.test`.
+  - `AuthProvider` y `useAuth()`: sesión y perfil con rol. Cerrar sesión va en el hook `useSignOut()`.
   - Splash nativo mientras cargan las fuentes y la sesión.
   - Guards de rutas: sin sesión → `(auth)`; con sesión → `(tabs)`.
   - Placeholder de inicio con el nombre, el rol y el botón de cerrar sesión.
 - [ ] **Etapa 3 — Pantallas de acceso** (mockups de `4. Login/`).
-  - Bienvenida `(auth)/index`.
+  - Bienvenida `(auth)/welcome`.
   - Login `(auth)/login`: correo y contraseña; los errores de Supabase se traducen.
   - Registro `(auth)/register`: rol inquilino, propietario o gestor; teléfono +506; confirmación de correo.
   - Migración `handle_new_user_phone`, para que el trigger guarde el teléfono.

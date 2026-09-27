@@ -20,7 +20,7 @@ declare
 begin
   for v_user in
     select * from (values
-      ('propietario@prop.test',   'Pablo', 'Propietario',   'propietario'),
+      ('propietario@prop.test',   'Bradley', 'Propietario', 'propietario'),
       ('inquilino@prop.test',     'Irene', 'Inquilina',     'inquilino'),
       ('mantenimiento@prop.test', 'Mario', 'Mantenimiento', 'gestor'),
       ('coadmin@prop.test',       'Carla', 'Coadmin',       'gestor')

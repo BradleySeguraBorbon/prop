@@ -9,7 +9,7 @@ import { useTheme } from '@/theme';
 
 type Role = 'inquilino' | 'propietario' | 'gestor';
 
-// TEMPORAL (etapa 1): vitrina para verificar tema, fuentes, i18n y conexión.
+// TEMPORAL (etapas 1 y 2): vitrina para verificar tema, fuentes, i18n, conexión y sesión.
 // La etapa 3 la reemplaza por la pantalla de bienvenida.
 export default function Welcome() {
   const { t, i18n } = useTranslation('auth');
@@ -52,7 +52,15 @@ export default function Welcome() {
       <TextField label={t('login.password')} secureTextEntry error={t('validation.passwordMin', { ns: 'common', min: 8 })} />
 
       <View style={styles.actions}>
-        <Button label={t('welcome.signIn')} />
+        {/* TEMPORAL (etapa 2): entra con la cuenta de prueba hasta que exista el login */}
+        <Button
+          label={t('welcome.signIn')}
+          onPress={() =>
+            supabase.auth
+              .signInWithPassword({ email: 'propietario@prop.test', password: 'Prueba123!' })
+              .then(({ error }) => error && console.log('[auth]', error.message))
+          }
+        />
         <Button label={t('welcome.createAccount')} variant="secondary" />
         <Button label={t('login.forgotPassword')} variant="text" />
       </View>
