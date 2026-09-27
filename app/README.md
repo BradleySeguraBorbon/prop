@@ -70,6 +70,10 @@ Convenciones de componentes:
 - Los de `components/ui/` se importan desde el barrel: `import { Button, Text } from '@/components/ui'`.
 - **Un archivo por componente** mientras sea pequeño. Si supera ~150 líneas, pasa a una carpeta con `Component.tsx`, `Component.styles.ts` e `index.ts`.
 - **Un hook por acción** en `features/<dominio>/hooks/` (`useLogin`, `useRegister`, `useSignOut`). La pantalla solo llama al hook y renderiza.
+- **Íconos:** Tabler Icons, los mismos de los mockups (`ti ti-eye` → `IconEye`). Cada uno se agrega en `components/ui/icons.ts` y se importa desde `@/components/ui`. ESLint impide importar el paquete completo, que pesa varios MB.
+- **Formularios:** `react-hook-form` + `zod`, con el esquema en `features/<dominio>/schemas.ts`. Los mensajes de error del esquema son claves de i18n (`'validation.required'`), y la pantalla los traduce con `useFieldError()` de `@/lib/forms`. Ejemplo completo: `(auth)/register.tsx`.
+- **Errores de la base:** se traducen con `translateError(error)` de `@/lib/errors`.
+- **Sesión:** `useAuth()` de `features/auth/AuthProvider` devuelve `session` y `profile`, con el rol. Los guards de `src/app/_layout.tsx` redirigen solos al entrar o salir; ninguna pantalla navega manualmente tras el login.
 
 ## Idiomas (i18n)
 
@@ -88,7 +92,7 @@ Reglas:
 - **El español va en tuteo** ("Inicia sesión", "¿No tienes cuenta?"), aunque los mockups usen voseo.
 - **Ningún texto visible queda fijo en el código**, tampoco los títulos de pantallas ni los mensajes de error.
 - **Toda clave existe en `es` y en `en`.** Las claves van en `camelCase` y se agrupan por pantalla, por ejemplo `tickets.detail.title`.
-- **Los namespaces se registran de forma explícita en `lib/i18n/index.ts`.** Una feature nueva agrega ahí su línea.
+- **Los namespaces se registran de forma explícita en `lib/i18n/index.ts`**, y su tipo en `lib/i18n/i18next.d.ts`. Una feature nueva agrega ahí su línea en ambos archivos. Las claves quedan tipadas: una clave inexistente falla en el typecheck.
 - **Los valores de enums nunca se muestran tal cual.** Cada uno tiene su clave: `payments.status.pendiente` es "Pendiente" en `es` y "Pending" en `en`.
 - **Montos y fechas se formatean con `Intl` según el idioma activo.** Ningún formato va escrito a mano.
 - **La bitácora se traduce por código.** Cada `event_code` es una clave, por ejemplo `logbook.events.payment.paid` → "Pago registrado: {{month}}", que se completa con `event_data`. Si la fila no tiene código (eventos manuales o anteriores a los códigos), se muestra su `title`.

@@ -145,7 +145,7 @@ Las políticas aplican igual desde la app y desde la API, porque ambas usan el J
 - [x] Políticas RLS de las tablas
 - [x] Aviso de pago del inquilino (estado `por_confirmar` y función `report_payment`)
 - [x] Datos semilla (`plans`, `locations`, `property_manager_roles`)
-- [ ] Cliente en Expo
+- [ ] Cliente en Expo: base, sesión y acceso listos. El avance por etapas está en [docs/roadmap-app.md](docs/roadmap-app.md).
   - [ ] Aviso de propiedad congelada. Consultar `is_property_active(property_id)` y, si es false, explicar al usuario que la propiedad no tiene un plan vigente, en vez de mostrar el error genérico de RLS. Aplica en especial al inquilino cuando no puede abrir tickets ni avisar pagos.
 - [ ] API en Express
 

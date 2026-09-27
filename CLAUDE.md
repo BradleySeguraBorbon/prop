@@ -17,6 +17,7 @@ Plan de trabajo del cliente y en qué etapa va: ver [docs/roadmap-app.md](docs/r
 - Comentarios SQL: **en español**.
 - Textos visibles al usuario: **siempre por i18n** (`es` por defecto y `en`), nunca fijos en el código. Ver la sección "Idiomas" de [app/README.md](app/README.md).
 - Commits con el formato del README: `type (where): title` y viñetas.
+- Pull requests: título en inglés con el mismo formato de commit (con squash merge se vuelve el commit en `main`); descripción en español, como el resto de la documentación.
 
 ## Base de datos
 
