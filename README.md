@@ -90,7 +90,8 @@ Luego commitear el archivo. El otro colaborador solo necesita `git pull`, ya que
 - **RLS está habilitada en todas las tablas.** Una tabla sin políticas está completamente cerrada y no devuelve datos desde el cliente. Toda tabla nueva debe incluir `alter table ... enable row level security` en su migración.
 - **Los enums se amplían, no se editan.** Agregar un valor es `alter type ... add value 'nuevo'`. Si en la misma migración se inserta un registro que usa ese valor nuevo, hay que separarlo en dos archivos: PostgreSQL no permite usar un valor de enum en la misma transacción donde se creó.
 - **Toda tabla nueva de la parte de pago necesita sus políticas restrictivas de `insert` y `update`** con `is_property_active` (ver "Planes y acceso de pago"). Toda función `security definer` que escriba en ella debe verificarlo por su cuenta, porque no pasa por RLS.
-- **Al agregar un valor a un enum, revisar los triggers que lo usan en un `case`.** Varias funciones arman el título del evento de bitácora a partir del estado; una rama faltante devuelve null y rompe el `insert` por el `not null` de `contract_events.title`.
+- **Al agregar un valor a un enum, agregar su traducción en la app** (claves `es` y `en`), y revisar los triggers que lo usan en un `case`, como `log_payment_event`, que asigna un `event_code` por estado.
+- **La base no guarda frases para el usuario.** La bitácora usa códigos (ver "Bitácora"), y los errores se lanzan con un código estable en MAYÚSCULAS y sus datos en `detail` como JSON, por ejemplo `raise exception 'PLAN_UNIT_LIMIT' using detail = '{"limit": 3}'`. La app los traduce.
 - **Los campos de estado usan enums, no `text`.** Mantener esa convención en tablas nuevas.
 
 ## Bitácora
@@ -98,7 +99,9 @@ Luego commitear el archivo. El otro colaborador solo necesita `git pull`, ya que
 `contract_events` es la línea de tiempo del contrato y es **inmutable**: no se actualiza ni se borra.
 
 - Los eventos derivados (contratos, tickets, pagos) los escriben triggers `security definer`, que registran el `actor_id` desde `auth.uid()`. Cuando es nulo, se muestra como "Sistema".
-- Los eventos manuales son los que inserta el propietario desde "Agregar evento", y son los únicos que entran con `event_type = 'evento'`.
+- **Los eventos derivados se guardan con código**, no con frase. Llevan `event_code` (por ejemplo `payment.paid` o `ticket.status_changed`) y `event_data`, un JSON con los datos para armar el texto; la app los traduce según el idioma. La lista de códigos válidos está en el check `contract_events_event_code_check`. El texto que escribe el usuario, como la descripción de un ticket o el mensaje de una respuesta, va en `description`.
+- Los eventos manuales son los que inserta el propietario desde "Agregar evento". Son los únicos que entran con `event_type = 'evento'`, llevan `title` y nunca `event_code`.
+- Las filas anteriores a los códigos conservan su `title` en español y tienen `event_code` en null. La app muestra el título cuando no hay código.
 - **Toda acción nueva que deba quedar registrada se implementa como trigger, no escribiendo desde el cliente.**
 
 ## Tickets

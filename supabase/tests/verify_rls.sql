@@ -424,6 +424,35 @@ end $$;
 reset role;
 
 -- =====================================================================
+-- Bitácora con códigos: los triggers guardan código y no frase
+-- =====================================================================
+do $$
+begin
+  perform pg_temp.ok('Bitácora. Contrato creado y editado con código',
+    exists (select 1 from contract_events where contract_id = pg_temp.uid('contract') and event_code = 'contract.created' and title is null)
+    and exists (select 1 from contract_events where contract_id = pg_temp.uid('contract') and event_code = 'contract.edited'));
+  perform pg_temp.ok('Bitácora. Ticket creado y respuesta con código',
+    exists (select 1 from contract_events where contract_id = pg_temp.uid('contract') and event_code = 'ticket.created')
+    and exists (select 1 from contract_events where contract_id = pg_temp.uid('contract') and event_code = 'ticket.updated'));
+  perform pg_temp.ok('Bitácora. Aviso de pago con código y mes',
+    exists (select 1 from contract_events where contract_id = pg_temp.uid('contract')
+            and event_code = 'payment.reported' and event_data ? 'month'));
+end $$;
+
+select pg_temp.login('owner');
+do $$
+begin
+  begin
+    insert into contract_events (contract_id, event_type, title, event_code)
+    values (pg_temp.uid('contract'), 'evento', 'Falso', 'payment.paid');
+    perform pg_temp.ok('Bitácora. Un evento manual no puede llevar código', false);
+  exception when others then
+    perform pg_temp.ok('Bitácora. Un evento manual no puede llevar código', true);
+  end;
+end $$;
+reset role;
+
+-- =====================================================================
 -- Extra: catálogo público sin sesión
 -- =====================================================================
 select set_config('request.jwt.claims', '{"role":"anon"}', true),

@@ -25,11 +25,33 @@ src/
 
 Reglas:
 
-- **Rutas, archivos y código en inglés; textos visibles en español.** Por ejemplo, la ruta `contracts/[id]/logbook` muestra el título "Bitácora".
+- **Rutas, archivos y código en inglés; textos visibles siempre por i18n** (ver [Idiomas](#idiomas-i18n)). Por ejemplo, la ruta `contracts/[id]/logbook` muestra `t('logbook.title')`, que es "Bitácora" o "Logbook".
 - **En `src/app/` solo van rutas.** Expo Router convierte cualquier archivo de esa carpeta en una pantalla.
 - **Una ruta por pantalla, aunque cambie según el rol.** La ruta elige qué componente mostrar.
 - **Los modales son componentes de su feature, no rutas.**
 - **La UI no reimplementa permisos.** Oculta lo que el usuario no puede hacer, pero la regla real está en RLS. Si hace falta saber si el usuario tiene un permiso, se llama a `has_property_permission` por RPC.
+
+## Idiomas (i18n)
+
+Idiomas: español (`es`, por defecto) e inglés (`en`). Se usan `i18next` + `react-i18next` para las traducciones y `expo-localization` para detectar el idioma del teléfono. El usuario puede cambiarlo en Ajustes, y la preferencia se guarda en el dispositivo.
+
+```
+src/
+  features/<dominio>/i18n/es.json, en.json   ← cada feature es dueña de sus textos
+  lib/i18n/
+    index.ts                                 ← configuración y registro explícito de namespaces
+    common.es.json, common.en.json           ← solo lo que comparten 2+ features
+```
+
+Reglas:
+
+- **Ningún texto visible queda fijo en el código**, tampoco los títulos de pantallas ni los mensajes de error.
+- **Toda clave existe en `es` y en `en`.** Las claves van en `camelCase` y se agrupan por pantalla, por ejemplo `tickets.detail.title`.
+- **Los namespaces se registran de forma explícita en `lib/i18n/index.ts`.** Una feature nueva agrega ahí su línea.
+- **Los valores de enums nunca se muestran tal cual.** Cada uno tiene su clave: `payments.status.pendiente` es "Pendiente" en `es` y "Pending" en `en`.
+- **Montos y fechas se formatean con `Intl` según el idioma activo.** Ningún formato va escrito a mano.
+- **La bitácora se traduce por código.** Cada `event_code` es una clave, por ejemplo `logbook.events.payment.paid` → "Pago registrado: {month}", que se completa con `event_data`. Si la fila no tiene código (eventos manuales o anteriores a los códigos), se muestra su `title`.
+- **Los errores de la base se traducen por código.** `error.message` trae el código (por ejemplo `PLAN_UNIT_LIMIT`) y `error.details` sus datos en JSON. Viven en `common` bajo `errors.<CODIGO>`, y uno desconocido muestra un error genérico.
 
 ## Navegación por rol
 

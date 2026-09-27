@@ -12,7 +12,8 @@ Pantallas, rutas, mockups y permisos por rol del cliente: ver [app/README.md](ap
 ## Convenciones
 
 - Nombres de archivos (incluidas migraciones), políticas RLS y commits: **en inglés**.
-- Comentarios SQL y textos visibles al usuario (títulos de bitácora, mensajes de error): **en español**.
+- Comentarios SQL: **en español**.
+- Textos visibles al usuario: **siempre por i18n** (`es` por defecto y `en`), nunca fijos en el código. Ver la sección "Idiomas" de [app/README.md](app/README.md).
 - Commits con el formato del README: `type (where): title` y viñetas.
 
 ## Base de datos
@@ -23,5 +24,6 @@ Pantallas, rutas, mockups y permisos por rol del cliente: ver [app/README.md](ap
 - En políticas y funciones nuevas, usar `(select auth.uid())`.
 - RLS no limita columnas: si un rol solo debe editar algunos campos, usar grants por columna (`revoke` de la tabla + `grant` de columnas) y, si hace falta distinguir entre usuarios del mismo rol, un trigger de guardia o una función RPC.
 - Acceso de pago: la verificación de plan (`is_property_active`) va separada de `has_property_permission`, solo en escrituras (políticas `restrictive` de insert/update) y nunca en lecturas. Toda tabla nueva de la parte de pago la necesita, igual que toda función `security definer` que escriba en ella.
+- La base nunca guarda ni lanza frases para el usuario. La bitácora usa `event_code` + `event_data`. Los errores se lanzan con un código en MAYÚSCULAS y sus datos en `detail` (JSON). Todo código nuevo necesita su traducción en la app.
 - Un trigger o función que lea tablas de otros usuarios debe ser `security definer`; si no, RLS lo bloquea.
 - Funciones nuevas: `revoke execute … from public, anon` y `grant … to authenticated` (y `anon` solo si sirve al catálogo público).
