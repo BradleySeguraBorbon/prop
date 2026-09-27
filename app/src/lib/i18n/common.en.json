@@ -1,0 +1,37 @@
+{
+  "actions": {
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "save": "Save",
+    "back": "Back",
+    "retry": "Retry",
+    "signOut": "Sign out",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "roles": {
+    "propietario": "Owner",
+    "inquilino": "Tenant",
+    "gestor": "Manager"
+  },
+  "validation": {
+    "required": "This field is required",
+    "invalidEmail": "Enter a valid email",
+    "passwordMin": "Password must be at least {{min}} characters",
+    "passwordsMismatch": "Passwords don't match",
+    "invalidPhone": "Enter an 8-digit phone number",
+    "acceptTerms": "You must accept the terms to continue"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "No connection. Check your internet and try again.",
+    "propertyInactive": "This property has no active plan: its information is read-only.",
+    "PLAN_REQUIRED": "You need an active subscription to manage properties.",
+    "PLAN_UNIT_LIMIT": "Your plan allows {{limit}} managed properties.",
+    "PAYMENT_REPORT_NOT_ALLOWED": "This payment can't be reported.",
+    "MANAGER_NOT_GESTOR": "That account is not a manager account.",
+    "INVITATION_RESPONSE_OWNER_FORBIDDEN": "Only the manager can accept or decline the invitation.",
+    "INVITATION_RESPONSE_STATUS_ONLY": "When responding to the invitation you can only change its status.",
+    "TICKET_TENANT_FIELD_FORBIDDEN": "Only the owner or a manager can change the priority or assignee."
+  }
+}

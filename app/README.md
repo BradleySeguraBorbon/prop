@@ -2,6 +2,26 @@
 
 Cliente en React Native + Expo (Expo Router). El modelo de datos, los roles, RLS y los planes están en el [README raíz](../README.md). Este documento define **qué pantallas existen, dónde van y quién puede hacer qué en cada una**.
 
+## Desarrollo
+
+Expo SDK 57. Todos los comandos se ejecutan dentro de `app/`.
+
+```bash
+npm install
+cp .env.example .env        # completar la URL y la publishable key de Supabase
+npx expo start              # abrir con Expo Go escaneando el QR
+npx expo install <paquete>  # siempre en lugar de npm install, para respetar la versión del SDK
+npx tsc --noEmit            # typecheck antes de dar algo por terminado
+```
+
+Tipos del esquema, que se regeneran tras cada migración. Se ejecuta desde la raíz del repo:
+
+```bash
+npx supabase gen types typescript --linked > app/src/types/database.ts
+```
+
+[AGENTS.md](AGENTS.md) contiene las reglas de Expo para agentes de IA: consultar la documentación de la versión exacta del SDK y usar `npx expo install`.
+
 ## Fuentes de diseño
 
 - **Mockups**: [docs/mockups/HTML](../docs/mockups/HTML). Cada archivo es una pantalla. Son la referencia visual.
@@ -31,6 +51,30 @@ Reglas:
 - **Los modales son componentes de su feature, no rutas.**
 - **La UI no reimplementa permisos.** Oculta lo que el usuario no puede hacer, pero la regla real está en RLS. Si hace falta saber si el usuario tiene un permiso, se llama a `has_property_permission` por RPC.
 
+## Tema y componentes
+
+Hoy la app solo tiene modo claro (`userInterfaceStyle: "light"`), pero está preparada para el modo oscuro:
+
+- **Colores y sombras se leen del tema activo**, con `useTheme()` o `useStyles(createStyles)`. Nunca se importan de `theme/tokens.ts`; ESLint lo impide fuera de `src/theme/`.
+- **Radios, espaciados y fuentes son iguales en ambos modos** y se importan directo de `@/theme`.
+- **Estilos que dependen del tema:**
+  ```tsx
+  const createStyles = ({ colors }: Theme) => StyleSheet.create({ card: { backgroundColor: colors.surface.card } });
+  // dentro del componente:
+  const styles = useStyles(createStyles);
+  ```
+- **Para agregar el modo oscuro**, se siguen los pasos documentados en `theme/ThemeProvider.tsx`. Las pantallas no se tocan.
+
+Convenciones de componentes:
+
+- Los de `components/ui/` se importan desde el barrel: `import { Button, Text } from '@/components/ui'`.
+- **Un archivo por componente** mientras sea pequeño. Si supera ~150 líneas, pasa a una carpeta con `Component.tsx`, `Component.styles.ts` e `index.ts`.
+- **Un hook por acción** en `features/<dominio>/hooks/` (`useLogin`, `useRegister`, `useSignOut`). La pantalla solo llama al hook y renderiza.
+- **Íconos:** Tabler Icons, los mismos de los mockups (`ti ti-eye` → `IconEye`). Cada uno se agrega en `components/ui/icons.ts` y se importa desde `@/components/ui`. ESLint impide importar el paquete completo, que pesa varios MB.
+- **Formularios:** `react-hook-form` + `zod`, con el esquema en `features/<dominio>/schemas.ts`. Los mensajes de error del esquema son claves de i18n (`'validation.required'`), y la pantalla los traduce con `useFieldError()` de `@/lib/forms`. Ejemplo completo: `(auth)/register.tsx`.
+- **Errores de la base:** se traducen con `translateError(error)` de `@/lib/errors`.
+- **Sesión:** `useAuth()` de `features/auth/AuthProvider` devuelve `session` y `profile`, con el rol. Los guards de `src/app/_layout.tsx` redirigen solos al entrar o salir; ninguna pantalla navega manualmente tras el login.
+
 ## Idiomas (i18n)
 
 Idiomas: español (`es`, por defecto) e inglés (`en`). Se usan `i18next` + `react-i18next` para las traducciones y `expo-localization` para detectar el idioma del teléfono. El usuario puede cambiarlo en Ajustes, y la preferencia se guarda en el dispositivo.
@@ -45,12 +89,13 @@ src/
 
 Reglas:
 
+- **El español va en tuteo** ("Inicia sesión", "¿No tienes cuenta?"), aunque los mockups usen voseo.
 - **Ningún texto visible queda fijo en el código**, tampoco los títulos de pantallas ni los mensajes de error.
 - **Toda clave existe en `es` y en `en`.** Las claves van en `camelCase` y se agrupan por pantalla, por ejemplo `tickets.detail.title`.
-- **Los namespaces se registran de forma explícita en `lib/i18n/index.ts`.** Una feature nueva agrega ahí su línea.
+- **Los namespaces se registran de forma explícita en `lib/i18n/index.ts`**, y su tipo en `lib/i18n/i18next.d.ts`. Una feature nueva agrega ahí su línea en ambos archivos. Las claves quedan tipadas: una clave inexistente falla en el typecheck.
 - **Los valores de enums nunca se muestran tal cual.** Cada uno tiene su clave: `payments.status.pendiente` es "Pendiente" en `es` y "Pending" en `en`.
 - **Montos y fechas se formatean con `Intl` según el idioma activo.** Ningún formato va escrito a mano.
-- **La bitácora se traduce por código.** Cada `event_code` es una clave, por ejemplo `logbook.events.payment.paid` → "Pago registrado: {month}", que se completa con `event_data`. Si la fila no tiene código (eventos manuales o anteriores a los códigos), se muestra su `title`.
+- **La bitácora se traduce por código.** Cada `event_code` es una clave, por ejemplo `logbook.events.payment.paid` → "Pago registrado: {{month}}", que se completa con `event_data`. Si la fila no tiene código (eventos manuales o anteriores a los códigos), se muestra su `title`.
 - **Los errores de la base se traducen por código.** `error.message` trae el código (por ejemplo `PLAN_UNIT_LIMIT`) y `error.details` sus datos en JSON. Viven en `common` bajo `errors.<CODIGO>`, y uno desconocido muestra un error genérico.
 
 ## Navegación por rol
@@ -74,7 +119,7 @@ Permisos: `contrato`, `pagos` y `tickets` son los del subrol del gestor. El prop
 
 | Pantalla | Ruta | Mockup | Quién |
 |---|---|---|---|
-| Bienvenida (splash) | `(auth)/index` | `4. Login/prop_splash` | Sin sesión |
+| Bienvenida (splash) | `(auth)/welcome` | `4. Login/prop_splash` | Sin sesión |
 | Inicio de sesión | `(auth)/login` | `4. Login/prop_login` | Sin sesión. Correo o Google |
 | Registro | `(auth)/register` | `4. Login/prop_registro` | Sin sesión. Rol: inquilino, propietario o gestor |
 | Inicio | `(tabs)/index` | `0. Global/Home/*` (4 variantes) | Todos. Variante por rol y por contrato activo |
