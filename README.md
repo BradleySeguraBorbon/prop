@@ -6,17 +6,30 @@ Aplicación móvil de búsqueda y gestión de alquileres residenciales de largo 
 
 ```
 prop/
-  app/        Cliente móvil (React Native + Expo)
+  app/        Cliente móvil (React Native + Expo) — ver app/README.md
   api/        API de lógica compleja (Express)
-  supabase/   Migraciones del esquema de base de datos
+  supabase/   Migraciones, datos de prueba y test de RLS
+  docs/       Mockups HTML y tokens de diseño
 ```
 
 ## Stack
 
-- **Cliente:** React Native + Expo
+- **Cliente:** React Native + Expo (Expo Router), publicado con EAS
 - **Base de datos:** PostgreSQL en Supabase
-- **Auth y Storage:** Supabase
-- **API:** Express (por desarrollar)
+- **Auth y Storage:** Supabase (correo y Google)
+- **API:** Express en Render (por desarrollar)
+- **Servicios externos:** Google Maps Platform (mapa y geocoding), un LLM para la búsqueda en lenguaje natural y una pasarela de pago (proveedor por definir)
+
+## Arquitectura
+
+El cliente usa dos vías, con el mismo JWT de Supabase Auth en ambas:
+
+- **Directo a Supabase**, con el SDK, para auth, CRUD simple y Storage. RLS decide qué puede hacer cada usuario.
+- **API en Express** para lo complejo, y todo servicio externo pasa por ella:
+  - generar el calendario de pagos;
+  - la búsqueda avanzada y la búsqueda en lenguaje natural con el LLM;
+  - Google Maps;
+  - la pasarela de pago. El webhook de la pasarela es el único que usa `service_role`.
 
 ## Requisitos previos
 

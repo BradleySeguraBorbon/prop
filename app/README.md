@@ -1,0 +1,120 @@
+# Prop — Cliente móvil
+
+Cliente en React Native + Expo (Expo Router). El modelo de datos, los roles, RLS y los planes están en el [README raíz](../README.md). Este documento define **qué pantallas existen, dónde van y quién puede hacer qué en cada una**.
+
+## Fuentes de diseño
+
+- **Mockups**: [docs/mockups/HTML](../docs/mockups/HTML). Cada archivo es una pantalla. Son la referencia visual.
+- **Tokens de diseño**: [docs/mockups/prop-design-tokens.ts](../docs/mockups/prop-design-tokens.ts). Se trasladan a `src/theme/`.
+- **Si un mockup contradice el esquema o este documento, mandan el esquema y este documento.** Ver [Diferencias con los mockups](#diferencias-con-los-mockups).
+
+## Estructura
+
+```
+src/
+  app/              Rutas (Expo Router). Solo pantallas delgadas: leen parámetros y componen features.
+  features/<dominio>/
+    components/     Componentes del dominio, incluidas las variantes por rol y los modales
+    hooks/          Consultas y mutaciones del dominio
+    api.ts          Acceso a Supabase o a la API de Express
+  components/ui/    Componentes visuales compartidos, sin lógica de negocio
+  lib/              Cliente de Supabase y utilidades
+  theme/            Tokens de diseño
+  types/            Tipos generados del esquema (supabase gen types)
+```
+
+Reglas:
+
+- **Rutas, archivos y código en inglés; textos visibles en español.** Por ejemplo, la ruta `contracts/[id]/logbook` muestra el título "Bitácora".
+- **En `src/app/` solo van rutas.** Expo Router convierte cualquier archivo de esa carpeta en una pantalla.
+- **Una ruta por pantalla, aunque cambie según el rol.** La ruta elige qué componente mostrar.
+- **Los modales son componentes de su feature, no rutas.**
+- **La UI no reimplementa permisos.** Oculta lo que el usuario no puede hacer, pero la regla real está en RLS. Si hace falta saber si el usuario tiene un permiso, se llama a `has_property_permission` por RPC.
+
+## Navegación por rol
+
+Las pestañas cambian según `users.role` y, en el caso del inquilino, según si tiene un contrato activo:
+
+| Rol | Pestañas |
+|---|---|
+| Propietario | Inicio · Propiedades · Notificaciones · Perfil |
+| Gestor | Inicio · Propiedades · Notificaciones · Perfil |
+| Inquilino con contrato activo | Inicio · Contrato · Notificaciones · Perfil |
+| Inquilino sin contrato | Inicio · Guardados · Notificaciones · Perfil |
+
+La búsqueda se abre desde el inicio del inquilino; no es una pestaña.
+
+## Pantallas
+
+Permisos: `contrato`, `pagos` y `tickets` son los del subrol del gestor. El propietario los tiene todos. "Gestor" sin permiso indica cualquier gestor activo de la propiedad.
+
+### Global y acceso
+
+| Pantalla | Ruta | Mockup | Quién |
+|---|---|---|---|
+| Bienvenida (splash) | `(auth)/index` | `4. Login/prop_splash` | Sin sesión |
+| Inicio de sesión | `(auth)/login` | `4. Login/prop_login` | Sin sesión. Correo o Google |
+| Registro | `(auth)/register` | `4. Login/prop_registro` | Sin sesión. Rol: inquilino, propietario o gestor |
+| Inicio | `(tabs)/index` | `0. Global/Home/*` (4 variantes) | Todos. Variante por rol y por contrato activo |
+| Notificaciones | `(tabs)/notifications` | `0. Global/prop_notificaciones` | Todos |
+
+### Descubrimiento
+
+| Pantalla | Ruta | Mockup | Quién |
+|---|---|---|---|
+| Búsqueda (lista y mapa) | `search` | `prop_busqueda`, `prop_busqueda_mapa` | Inquilino. Una pantalla con un selector entre lista y mapa. La búsqueda con IA va por la API |
+| Detalle de propiedad | `properties/[id]` | `prop_detalle_propiedad` | Cualquiera, para propiedades publicadas |
+| Guardados | `(tabs)/saved` | `prop_lista_favoritos` | Inquilino |
+
+### Propiedades
+
+| Pantalla | Ruta | Mockup | Quién |
+|---|---|---|---|
+| Panel de propiedades | `(tabs)/properties` | `prop_panel_propiedades`, `prop_panel_propiedades_gestor` | Propietario: las suyas. Gestor: las asignadas |
+| Detalle (gestión) | `properties/[id]` | `prop_detalle_propiedad_propietario` | Dueño y gestores. Misma ruta que el detalle público, con otra variante |
+| Publicar propiedad | `properties/new` | `prop_publicar_propiedad_formulario` | Propietario. Gratis, sin plan |
+| Editar propiedad | `properties/[id]/edit` | `prop_editar_propiedad` | Solo el dueño |
+| Administrar gestores | `properties/[id]/managers` | `prop_gestores_propiedad` + modal `prop_modal_asignar_gestor_propiedad` | Solo el dueño. Invitación por correo con `find_user_by_email` |
+
+### Contrato (requiere plan: ver [Acceso de pago](#acceso-de-pago))
+
+| Pantalla | Ruta | Mockup | Quién |
+|---|---|---|---|
+| Gestión de contrato | `contracts/[id]` | `prop_gestion_contrato_propietario`, `prop_gestion_contrato_inquilino` | Ver: inquilino, dueño y gestores. Editar (modal `prop_modal_editar_detalles_contrato`) y agregar evento (modal `prop_modal_agregar_evento`): `contrato` |
+| Seguimiento de pagos | `contracts/[id]/payments` | `prop_seguimiento_pagos_propietario`, `prop_seguimiento_pagos_inquilino` | Ver: todos. Registrar, confirmar o rechazar: `pagos`. Inquilino: solo avisar un pago (`report_payment`) |
+| Tickets | `contracts/[id]/tickets` | `prop_tickets_propietario`, `prop_tickets_inquilino`, `prop_tickets_gestor` | Ver y crear: inquilino y `tickets`. El gestor filtra por los asignados a él |
+| Detalle de ticket | `contracts/[id]/tickets/[ticketId]` | `prop_detalle_ticket_propietario`, `prop_detalle_ticket_inquilino` | Mismos que la lista (ver abajo) |
+| Bitácora | `contracts/[id]/logbook` | `prop_bitacora` | Ver: todos. Agregar evento: `contrato` |
+| Reseñas | `contracts/[id]/review` | `prop_resenas` | Inquilino y dueño de un contrato finalizado, una sobre el otro |
+| Historial de contratos | `contracts/history` | `prop_historial_contratos_propietario`, `prop_historial_contratos_inquilino` | Propietario, inquilino y gestor |
+
+Acciones dentro del detalle de ticket (el estado solo cambia al publicar una actualización, nunca con un update directo):
+
+| Acción | Modal | Quién |
+|---|---|---|
+| Crear o editar ticket (título, categoría, prioridad, descripción, fotos) | `prop_modal_editar_ticket` | Crear: inquilino y `tickets`. Editar: `tickets`, o el inquilino que lo reportó mientras esté abierto (sin prioridad ni responsable) |
+| Actualizar: estado, responsable, fecha, mensaje, fotos | `prop_modal_actualizar_ticket_propietario` | Dueño y coadministrador |
+| Actualizar: estado, fecha, mensaje, fotos | `prop_modal_actualizar_ticket_gestor_mantenimiento` | Gestor de mantenimiento |
+| Responder: mensaje y fotos | `prop_modal_actualizar_ticket_inquilino` | Inquilino |
+
+### Cuenta y plataforma
+
+| Pantalla | Ruta | Mockup | Quién |
+|---|---|---|---|
+| Perfil | `(tabs)/profile` | `prop_perfil` | Todos |
+| Editar perfil | `profile/edit` | `prop_editar_perfil` | Todos |
+| Ajustes | `settings` | `prop_ajustes` | Todos |
+| Planes | `plans` | `prop_planes_propietario` | Propietario |
+| Selección de propiedades del plan | `plans/properties` | Sin mockup | Propietario. Marca y desmarca `is_managed`, hasta el límite del plan |
+| Checkout | `checkout` | `prop_checkout` | Propietario. El pago va por la API; la pasarela está por definir |
+
+## Acceso de pago
+
+Contratos, pagos, tickets, bitácora y gestores **solo se escriben** en propiedades con `is_property_active(property_id) = true`: la propiedad está incluida en el plan y el dueño tiene una suscripción vigente. Si no se cumple, todo sigue siendo visible pero en solo lectura, y la app debe explicarlo ("Esta propiedad no tiene un plan activo") en lugar de mostrar el error de RLS. Esto aplica también al inquilino.
+
+## Diferencias con los mockups
+
+- **Planes**: los mockups comparan "Básico gratuito vs Pro". Los planes reales son Básico, Pro y Max, todos de pago y por cantidad de propiedades (ver el README raíz). Publicar es gratis y no es un plan.
+- **Planes del inquilino** (`prop_planes_inquilino`): **descartado**. El inquilino no paga nada por ahora, así que no tiene pantallas de planes ni de checkout.
+- **Registro**: el selector de rol debe incluir **gestor**, además de inquilino y propietario. Hay dos mockups de registro; el vigente es el de `4. Login/`.
+- **Selección de propiedades del plan**: no tiene mockup. Se diseña siguiendo el estilo del panel de propiedades.

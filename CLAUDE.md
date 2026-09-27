@@ -2,6 +2,8 @@
 
 Contexto del proyecto, modelo de acceso, bitácora, tickets y flujo de migraciones: ver [README.md](README.md). Leerlo antes de tocar el esquema.
 
+Pantallas, rutas, mockups y permisos por rol del cliente: ver [app/README.md](app/README.md). Leerlo antes de crear o modificar pantallas.
+
 ## Permisos
 
 - **Nunca** ejecutar `npx supabase db push`, commits, pushes ni otra acción sobre la base compartida o el repo remoto sin permiso explícito. Crear archivos de migración con `npx supabase migration new` sí está permitido.
