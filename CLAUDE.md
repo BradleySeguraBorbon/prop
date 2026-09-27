@@ -1,0 +1,25 @@
+# Prop
+
+Contexto del proyecto, modelo de acceso, bitácora, tickets y flujo de migraciones: ver [README.md](README.md). Leerlo antes de tocar el esquema.
+
+## Permisos
+
+- **Nunca** ejecutar `npx supabase db push`, commits, pushes ni otra acción sobre la base compartida o el repo remoto sin permiso explícito. Crear archivos de migración con `npx supabase migration new` sí está permitido.
+- Si un punto del diseño de la app no está claro, preguntar antes de implementar.
+
+## Convenciones
+
+- Nombres de archivos (incluidas migraciones), políticas RLS y commits: **en inglés**.
+- Comentarios SQL y textos visibles al usuario (títulos de bitácora, mensajes de error): **en español**.
+- Commits con el formato del README: `type (where): title` y viñetas.
+
+## Base de datos
+
+- El esquema solo cambia por migración, nunca desde el dashboard. No editar migraciones ya aplicadas: crear una nueva.
+- El acceso por permiso se evalúa con `has_property_permission` (y sus derivadas), nunca comparando `owner_id = auth.uid()` directamente.
+- La lógica que cruza tablas en políticas va en funciones `security definer set search_path = public`, para evitar recursión de RLS.
+- En políticas y funciones nuevas, usar `(select auth.uid())`.
+- RLS no limita columnas: si un rol solo debe editar algunos campos, usar grants por columna (`revoke` de la tabla + `grant` de columnas) y, si hace falta distinguir entre usuarios del mismo rol, un trigger de guardia o una función RPC.
+- Acceso de pago: la verificación de plan (`is_property_active`) va separada de `has_property_permission`, solo en escrituras (políticas `restrictive` de insert/update) y nunca en lecturas. Toda tabla nueva de la parte de pago la necesita, igual que toda función `security definer` que escriba en ella.
+- Un trigger o función que lea tablas de otros usuarios debe ser `security definer`; si no, RLS lo bloquea.
+- Funciones nuevas: `revoke execute … from public, anon` y `grant … to authenticated` (y `anon` solo si sirve al catálogo público).

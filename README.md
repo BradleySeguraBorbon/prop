@@ -76,6 +76,7 @@ Luego commitear el archivo. El otro colaborador solo necesita `git pull`, ya que
 
 - **RLS está habilitada en todas las tablas.** Una tabla sin políticas está completamente cerrada y no devuelve datos desde el cliente. Toda tabla nueva debe incluir `alter table ... enable row level security` en su migración.
 - **Los enums se amplían, no se editan.** Agregar un valor es `alter type ... add value 'nuevo'`. Si en la misma migración se inserta un registro que usa ese valor nuevo, hay que separarlo en dos archivos: PostgreSQL no permite usar un valor de enum en la misma transacción donde se creó.
+- **Toda tabla nueva de la parte de pago necesita sus políticas restrictivas de `insert` y `update`** con `is_property_active` (ver "Planes y acceso de pago"). Toda función `security definer` que escriba en ella debe verificarlo por su cuenta, porque no pasa por RLS.
 - **Al agregar un valor a un enum, revisar los triggers que lo usan en un `case`.** Varias funciones arman el título del evento de bitácora a partir del estado; una rama faltante devuelve null y rompe el `insert` por el `not null` de `contract_events.title`.
 - **Los campos de estado usan enums, no `text`.** Mantener esa convención en tablas nuevas.
 
@@ -127,9 +128,48 @@ Las políticas aplican igual desde la app y desde la API, porque ambas usan el J
 - [x] Modelo de gestores por propiedad y triggers de bitácora
 - [x] Políticas RLS de las tablas
 - [x] Aviso de pago del inquilino (estado `por_confirmar` y función `report_payment`)
-- [ ] Datos semilla (`plans`, `locations`, `property_manager_roles`)
+- [x] Datos semilla (`plans`, `locations`, `property_manager_roles`)
 - [ ] Cliente en Expo
+  - [ ] Aviso de propiedad congelada. Consultar `is_property_active(property_id)` y, si es false, explicar al usuario que la propiedad no tiene un plan vigente, en vez de mostrar el error genérico de RLS. Aplica en especial al inquilino cuando no puede abrir tickets ni avisar pagos.
 - [ ] API en Express
+
+## Planes y acceso de pago
+
+Publicar propiedades es gratis. La parte de pago (contratos, pagos, tickets, bitácora y gestores) requiere un plan, y el precio depende de cuántas propiedades se gestionan:
+
+| Plan | Propiedades | Mensual | Anual | Unidad adicional |
+|---|---|---|---|---|
+| Básico | 1 | ₡4.900 | ₡49.000 | — |
+| Pro | 3 | ₡9.900 | ₡99.000 | — |
+| Max | 6 | ₡16.900 | ₡169.000 | ₡2.500/mes o ₡25.000/año |
+
+- **Qué se gestiona.** El propietario elige qué propiedades incluye (`properties.is_managed`). Puede tener más propiedades creadas o publicadas de las que su plan cubre.
+- **Límite.** El trigger `properties_check_unit_limit` impide marcar más propiedades que las unidades del plan más las adicionales contratadas (`subscriptions.extra_units`). Desmarcar siempre se permite.
+- **Vigencia.** Una suscripción está vigente si está `activa` y lleva menos de 7 días vencida (período de gracia). Se define solo en `owner_active_units`.
+- **Bloqueo.** Es por propiedad y solo afecta a las escrituras. Si una propiedad no está incluida o su plan no está vigente, nadie crea ni edita nada en su parte de pago: ni el dueño, ni los gestores, ni el inquilino. Todo lo existente se sigue leyendo; queda congelado, no se pierde.
+  - Se implementa con políticas `restrictive`, que se suman a las existentes sin modificarlas, y con `is_property_active` dentro de `report_payment`.
+- **Sin cambios de estado al vencer.** Cuando la suscripción vence, nadie desmarca las propiedades; al renovar, vuelven activas las mismas.
+- **Reseñas.** No se bloquean, para que un propietario no pueda evitar una reseña negativa dejando vencer su plan.
+- **Separación de preguntas.** Esta verificación está separada de `has_property_permission`: una responde quién eres; la otra, si la propiedad está pagada.
+
+## Datos semilla y pruebas
+
+- **Catálogos reales** (`plans`, `property_manager_roles`): van por migración.
+- **Datos de prueba**: [supabase/scripts/seed_test_data.sql](supabase/scripts/seed_test_data.sql) crea 4 cuentas, una suscripción Pro anual para el propietario y algunas ubicaciones de la Zona Sur. Se ejecuta una vez en el SQL Editor y no duplica datos si se repite. No es una migración: no debe llegar a producción.
+
+  | Correo | Rol |
+  |---|---|
+  | `propietario@prop.test` | propietario |
+  | `inquilino@prop.test` | inquilino |
+  | `mantenimiento@prop.test` | gestor |
+  | `coadmin@prop.test` | gestor |
+
+  Contraseña de todas: `Prueba123!`.
+- **Test de RLS**: [supabase/tests/verify_rls.sql](supabase/tests/verify_rls.sql).
+  - Se pega completo en el SQL Editor y se ejecuta.
+  - Usa las cuentas de prueba, crea sus propios datos y los descarta al terminar.
+  - El resultado sale como un error final, "Resultados RLS", con un `PASS` o `FAIL` por caso.
+  - Conviene ejecutarlo tras cada cambio de políticas.
 
 ## Storage
 
