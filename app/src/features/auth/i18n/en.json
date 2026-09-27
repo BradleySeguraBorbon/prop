@@ -1,0 +1,55 @@
+{
+  "welcome": {
+    "tagline": "Find your next rental or list your property, all in one place",
+    "signIn": "Sign in",
+    "createAccount": "Create account",
+    "legal": "By continuing you accept the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>"
+  },
+  "login": {
+    "title": "Sign in",
+    "heading": "Welcome back",
+    "subtitle": "Sign in to your account",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot your password?",
+    "submit": "Sign in",
+    "orContinueWith": "or continue with",
+    "google": "Continue with Google",
+    "noAccount": "Don't have an account?",
+    "createAccount": "Create account",
+    "errors": {
+      "invalidCredentials": "Incorrect email or password",
+      "emailNotConfirmed": "Confirm your email before signing in"
+    }
+  },
+  "register": {
+    "title": "Create account",
+    "roleQuestion": "What do you want to do on Prop?",
+    "roleHelp": {
+      "inquilino": "As a tenant you can search for and rent properties.",
+      "propietario": "As an owner you can list and manage your properties.",
+      "gestor": "As a manager you look after the properties you're invited to."
+    },
+    "name": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone",
+    "phonePrefix": "+506",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "acceptTerms": "I accept the <terms>Terms and Conditions</terms> and the <privacy>Privacy Policy</privacy>",
+    "submit": "Create account",
+    "orRegisterWith": "or sign up with",
+    "google": "Continue with Google",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "checkEmail": {
+      "title": "Check your email",
+      "body": "We sent a link to {{email}} to confirm your account.",
+      "backToLogin": "Go to sign in"
+    },
+    "errors": {
+      "emailTaken": "An account with this email already exists"
+    }
+  }
+}

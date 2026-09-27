@@ -1,0 +1,35 @@
+{
+  "actions": {
+    "continue": "Continuar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "back": "Volver",
+    "retry": "Reintentar",
+    "signOut": "Cerrar sesión"
+  },
+  "roles": {
+    "propietario": "Propietario",
+    "inquilino": "Inquilino",
+    "gestor": "Gestor"
+  },
+  "validation": {
+    "required": "Este campo es obligatorio",
+    "invalidEmail": "Ingresa un correo válido",
+    "passwordMin": "La contraseña debe tener al menos {{min}} caracteres",
+    "passwordsMismatch": "Las contraseñas no coinciden",
+    "invalidPhone": "Ingresa un teléfono de 8 dígitos",
+    "acceptTerms": "Debes aceptar los términos para continuar"
+  },
+  "errors": {
+    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "network": "No hay conexión. Revisa tu internet e inténtalo de nuevo.",
+    "propertyInactive": "Esta propiedad no tiene un plan activo: su información está en solo lectura.",
+    "PLAN_REQUIRED": "Necesitas una suscripción activa para gestionar propiedades.",
+    "PLAN_UNIT_LIMIT": "Tu plan permite {{limit}} propiedades gestionadas.",
+    "PAYMENT_REPORT_NOT_ALLOWED": "No se puede reportar este pago.",
+    "MANAGER_NOT_GESTOR": "Esa cuenta no es de tipo gestor.",
+    "INVITATION_RESPONSE_OWNER_FORBIDDEN": "Solo el gestor puede aceptar o rechazar la invitación.",
+    "INVITATION_RESPONSE_STATUS_ONLY": "Al responder la invitación solo puedes cambiar su estado.",
+    "TICKET_TENANT_FIELD_FORBIDDEN": "Solo el propietario o un gestor pueden cambiar la prioridad o el responsable."
+  }
+}

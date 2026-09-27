@@ -1,0 +1,41 @@
+import { getLocales } from 'expo-localization';
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+import authEn from '@/features/auth/i18n/en.json';
+import authEs from '@/features/auth/i18n/es.json';
+
+import commonEn from './common.en.json';
+import commonEs from './common.es.json';
+
+export const SUPPORTED_LANGUAGES = ['es', 'en'] as const;
+export type Language = (typeof SUPPORTED_LANGUAGES)[number];
+export const DEFAULT_LANGUAGE: Language = 'es';
+
+/**
+ * Registro explícito de namespaces: una feature nueva agrega aquí su línea
+ * en ambos idiomas (y su tipo en i18next.d.ts).
+ */
+export const resources = {
+  es: { common: commonEs, auth: authEs },
+  en: { common: commonEn, auth: authEn },
+} as const;
+
+// Idioma del teléfono si está soportado; si no, español
+function deviceLanguage(): Language {
+  const code = getLocales()[0]?.languageCode;
+  return SUPPORTED_LANGUAGES.find((language) => language === code) ?? DEFAULT_LANGUAGE;
+}
+
+// Patrón oficial de react-i18next: se configura la instancia por defecto
+// eslint-disable-next-line import/no-named-as-default-member
+i18n.use(initReactI18next).init({
+  resources,
+  lng: deviceLanguage(),
+  fallbackLng: DEFAULT_LANGUAGE,
+  defaultNS: 'common',
+  ns: ['common', 'auth'],
+  interpolation: { escapeValue: false }, // React ya escapa
+});
+
+export default i18n;

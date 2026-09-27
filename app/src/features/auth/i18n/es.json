@@ -1,0 +1,55 @@
+{
+  "welcome": {
+    "tagline": "Encuentra tu próximo alquiler o publica tu propiedad, todo en un solo lugar",
+    "signIn": "Iniciar sesión",
+    "createAccount": "Crear cuenta",
+    "legal": "Al continuar aceptas los <terms>Términos</terms> y la <privacy>Política de Privacidad</privacy>"
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "heading": "Bienvenido de nuevo",
+    "subtitle": "Inicia sesión en tu cuenta",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "submit": "Iniciar sesión",
+    "orContinueWith": "o continúa con",
+    "google": "Continuar con Google",
+    "noAccount": "¿No tienes cuenta?",
+    "createAccount": "Crear cuenta",
+    "errors": {
+      "invalidCredentials": "Correo o contraseña incorrectos",
+      "emailNotConfirmed": "Confirma tu correo antes de iniciar sesión"
+    }
+  },
+  "register": {
+    "title": "Crear cuenta",
+    "roleQuestion": "¿Qué quieres hacer en Prop?",
+    "roleHelp": {
+      "inquilino": "Como inquilino puedes buscar y alquilar propiedades.",
+      "propietario": "Como propietario puedes publicar y administrar tus propiedades.",
+      "gestor": "Como gestor atiendes las propiedades a las que te inviten."
+    },
+    "name": "Nombre",
+    "lastName": "Apellido",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "phonePrefix": "+506",
+    "password": "Contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "acceptTerms": "Acepto los <terms>Términos y Condiciones</terms> y la <privacy>Política de Privacidad</privacy>",
+    "submit": "Crear cuenta",
+    "orRegisterWith": "o regístrate con",
+    "google": "Continuar con Google",
+    "haveAccount": "¿Ya tienes cuenta?",
+    "signIn": "Iniciar sesión",
+    "checkEmail": {
+      "title": "Revisa tu correo",
+      "body": "Te enviamos un enlace a {{email}} para confirmar tu cuenta.",
+      "backToLogin": "Ir a iniciar sesión"
+    },
+    "errors": {
+      "emailTaken": "Ya existe una cuenta con este correo"
+    }
+  }
+}

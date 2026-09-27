@@ -5,7 +5,7 @@ Plan de trabajo del cliente Expo. Se marca cada etapa al terminarla. La guía de
 ## Foundation (rama `feat/app-foundation`)
 
 - [x] **Etapa 0 — Proyecto Expo.** SDK 57, Expo Router en `src/app`, alias `@/`, `.env.example`.
-- [ ] **Etapa 1 — Base compartida.**
+- [x] **Etapa 1 — Base compartida.** `(auth)/index` quedó como una vitrina temporal de verificación, que la etapa 3 reemplaza.
   - Cliente de Supabase (`src/lib/supabase.ts`) y tipos generados (`src/types/database.ts`).
   - Tema a partir de `docs/mockups/prop-design-tokens.ts`, con las fuentes Plus Jakarta Sans e Inter.
   - i18n: `i18next`, `react-i18next` y `expo-localization`, con los namespaces `common` y `auth`.
@@ -27,6 +27,8 @@ Plan de trabajo del cliente Expo. Se marca cada etapa al terminarla. La guía de
 - [ ] Pestañas por rol y pantallas de inicio.
 - [ ] Google OAuth: development build, elección de rol en el primer inicio y la función `set_initial_role`.
 - [ ] Recuperar contraseña: deep link y pantalla de nueva contraseña.
+- [ ] Idioma elegido en Ajustes: guardar la preferencia en el dispositivo. Hoy se usa el idioma del teléfono.
+- [ ] Reseñas con revelación mutua: según los tokens de diseño, la reseña de la otra parte queda oculta hasta que ambas partes envíen la suya. La política RLS actual no lo hace, así que requiere una migración.
 
 ## Decisiones tomadas
 

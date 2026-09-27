@@ -51,6 +51,26 @@ Reglas:
 - **Los modales son componentes de su feature, no rutas.**
 - **La UI no reimplementa permisos.** Oculta lo que el usuario no puede hacer, pero la regla real está en RLS. Si hace falta saber si el usuario tiene un permiso, se llama a `has_property_permission` por RPC.
 
+## Tema y componentes
+
+Hoy la app solo tiene modo claro (`userInterfaceStyle: "light"`), pero está preparada para el modo oscuro:
+
+- **Colores y sombras se leen del tema activo**, con `useTheme()` o `useStyles(createStyles)`. Nunca se importan de `theme/tokens.ts`; ESLint lo impide fuera de `src/theme/`.
+- **Radios, espaciados y fuentes son iguales en ambos modos** y se importan directo de `@/theme`.
+- **Estilos que dependen del tema:**
+  ```tsx
+  const createStyles = ({ colors }: Theme) => StyleSheet.create({ card: { backgroundColor: colors.surface.card } });
+  // dentro del componente:
+  const styles = useStyles(createStyles);
+  ```
+- **Para agregar el modo oscuro**, se siguen los pasos documentados en `theme/ThemeProvider.tsx`. Las pantallas no se tocan.
+
+Convenciones de componentes:
+
+- Los de `components/ui/` se importan desde el barrel: `import { Button, Text } from '@/components/ui'`.
+- **Un archivo por componente** mientras sea pequeño. Si supera ~150 líneas, pasa a una carpeta con `Component.tsx`, `Component.styles.ts` e `index.ts`.
+- **Un hook por acción** en `features/<dominio>/hooks/` (`useLogin`, `useRegister`, `useSignOut`). La pantalla solo llama al hook y renderiza.
+
 ## Idiomas (i18n)
 
 Idiomas: español (`es`, por defecto) e inglés (`en`). Se usan `i18next` + `react-i18next` para las traducciones y `expo-localization` para detectar el idioma del teléfono. El usuario puede cambiarlo en Ajustes, y la preferencia se guarda en el dispositivo.
@@ -71,7 +91,7 @@ Reglas:
 - **Los namespaces se registran de forma explícita en `lib/i18n/index.ts`.** Una feature nueva agrega ahí su línea.
 - **Los valores de enums nunca se muestran tal cual.** Cada uno tiene su clave: `payments.status.pendiente` es "Pendiente" en `es` y "Pending" en `en`.
 - **Montos y fechas se formatean con `Intl` según el idioma activo.** Ningún formato va escrito a mano.
-- **La bitácora se traduce por código.** Cada `event_code` es una clave, por ejemplo `logbook.events.payment.paid` → "Pago registrado: {month}", que se completa con `event_data`. Si la fila no tiene código (eventos manuales o anteriores a los códigos), se muestra su `title`.
+- **La bitácora se traduce por código.** Cada `event_code` es una clave, por ejemplo `logbook.events.payment.paid` → "Pago registrado: {{month}}", que se completa con `event_data`. Si la fila no tiene código (eventos manuales o anteriores a los códigos), se muestra su `title`.
 - **Los errores de la base se traducen por código.** `error.message` trae el código (por ejemplo `PLAN_UNIT_LIMIT`) y `error.details` sus datos en JSON. Viven en `common` bajo `errors.<CODIGO>`, y uno desconocido muestra un error genérico.
 
 ## Navegación por rol
