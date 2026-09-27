@@ -4,7 +4,11 @@ import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
 import { Text } from './Text';
 
-type Variant = 'primary' | 'secondary' | 'text';
+/**
+ * primary / secondary / text: sobre fondos claros.
+ * onBrand / onBrandSubtle: sobre fondo sólido de marca (ej. bienvenida).
+ */
+type Variant = 'primary' | 'secondary' | 'text' | 'onBrand' | 'onBrandSubtle';
 
 type ButtonProps = Omit<PressableProps, 'style' | 'children'> & {
   label: string;
@@ -17,7 +21,14 @@ export function Button({ label, variant = 'primary', loading = false, disabled, 
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
   const isDisabled = disabled || loading;
-  const textColor = variant === 'primary' ? colors.text.onBrand : colors.text.link;
+
+  const textColor = {
+    primary: colors.text.onBrand,
+    secondary: colors.text.link,
+    text: colors.text.link,
+    onBrand: colors.brand[700],
+    onBrandSubtle: colors.text.onBrand,
+  }[variant];
 
   return (
     <Pressable
@@ -47,7 +58,7 @@ export function Button({ label, variant = 'primary', loading = false, disabled, 
 const createStyles = ({ colors, shadows }: Theme) =>
   StyleSheet.create({
     base: {
-      minHeight: 48,
+      minHeight: 50,
       borderRadius: radii.control,
       alignItems: 'center',
       justifyContent: 'center',
@@ -56,6 +67,8 @@ const createStyles = ({ colors, shadows }: Theme) =>
     primary: { backgroundColor: colors.brand[500], boxShadow: shadows.chip },
     secondary: { backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.default },
     text: { minHeight: 36, backgroundColor: 'transparent' },
+    onBrand: { backgroundColor: colors.surface.card },
+    onBrandSubtle: { backgroundColor: colors.overlayOnBrand.medium },
     pressed: { opacity: 0.85 },
     disabled: { opacity: 0.5 },
   });

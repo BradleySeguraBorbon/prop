@@ -1,74 +1,71 @@
-import { useEffect, useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { setStatusBarStyle } from 'expo-status-bar';
+import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Screen, SegmentedControl, Text, TextField } from '@/components/ui';
-import { SUPPORTED_LANGUAGES, type Language } from '@/lib/i18n';
-import { supabase } from '@/lib/supabase';
-import { useTheme } from '@/theme';
+import { Button, IconHome, Screen, Text } from '@/components/ui';
+import { LegalText } from '@/features/auth/components/LegalText';
+import { fontSizes, fonts, useStyles, useTheme, type Theme } from '@/theme';
 
-type Role = 'inquilino' | 'propietario' | 'gestor';
-
-// TEMPORAL (etapas 1 y 2): vitrina para verificar tema, fuentes, i18n, conexión y sesión.
-// La etapa 3 la reemplaza por la pantalla de bienvenida.
+// Bienvenida (mockup 4. Login/prop_splash): marca y accesos a iniciar sesión o crear cuenta
 export default function Welcome() {
-  const { t, i18n } = useTranslation('auth');
-  const { colors } = useTheme();
-  const [role, setRole] = useState<Role>('inquilino');
+  const { t } = useTranslation('auth');
+  const { colors, statusBar } = useTheme();
+  const styles = useStyles(createStyles);
 
-  // La conexión con Supabase se reporta en la terminal de `npx expo start`
-  useEffect(() => {
-    supabase
-      .from('locations')
-      .select('id', { count: 'exact', head: true })
-      .then(({ count, error }) => console.log('[supabase]', error ? error.message : `ok, ${count} locations`));
-  }, []);
+  // Fondo de marca: barra de estado clara solo mientras esta pantalla está enfocada,
+  // porque sigue montada debajo del login y del registro
+  useFocusEffect(
+    useCallback(() => {
+      setStatusBarStyle('light');
+      return () => setStatusBarStyle(statusBar);
+    }, [statusBar]),
+  );
 
   return (
-    <Screen scroll style={styles.content}>
-      <Text variant="h1">Prop</Text>
-      <Text variant="bodyLarge">{t('welcome.tagline')}</Text>
-
-      <SegmentedControl
-        options={SUPPORTED_LANGUAGES.map((language) => ({ value: language, label: language.toUpperCase() }))}
-        value={i18n.language as Language}
-        onChange={(language) => i18n.changeLanguage(language)}
-      />
-
-      <SegmentedControl
-        options={(['inquilino', 'propietario', 'gestor'] as const).map((value) => ({
-          value,
-          label: t(`roles.${value}`, { ns: 'common' }),
-        }))}
-        value={role}
-        onChange={setRole}
-      />
-      <Text variant="body" color={colors.text.secondary}>
-        {t(`register.roleHelp.${role}`)}
-      </Text>
-
-      <TextField label={t('login.email')} keyboardType="email-address" autoCapitalize="none" />
-      <TextField label={t('register.phone')} prefix={t('register.phonePrefix')} keyboardType="phone-pad" />
-      <TextField label={t('login.password')} secureTextEntry error={t('validation.passwordMin', { ns: 'common', min: 8 })} />
+    <Screen surface="brand">
+      <View style={styles.brand}>
+        <View style={styles.logo}>
+          <IconHome size={36} color={colors.brand[500]} />
+        </View>
+        <Text style={styles.name} accessibilityRole="header">
+          Prop
+        </Text>
+        <Text variant="bodyLarge" color={colors.brand[100]} style={styles.tagline}>
+          {t('welcome.tagline')}
+        </Text>
+      </View>
 
       <View style={styles.actions}>
-        {/* TEMPORAL (etapa 2): entra con la cuenta de prueba hasta que exista el login */}
-        <Button
-          label={t('welcome.signIn')}
-          onPress={() =>
-            supabase.auth
-              .signInWithPassword({ email: 'propietario@prop.test', password: 'Prueba123!' })
-              .then(({ error }) => error && console.log('[auth]', error.message))
-          }
+        <Button label={t('welcome.signIn')} variant="onBrand" onPress={() => router.push('/login')} />
+        <Button label={t('welcome.createAccount')} variant="onBrandSubtle" onPress={() => router.push('/register')} />
+        <LegalText
+          i18nKey="welcome.legal"
+          color={colors.brand[100]}
+          linkColor={colors.text.onBrand}
+          variant="bodySmall"
+          align="center"
         />
-        <Button label={t('welcome.createAccount')} variant="secondary" />
-        <Button label={t('login.forgotPassword')} variant="text" />
       </View>
     </Screen>
   );
 }
 
-const styles = StyleSheet.create({
-  content: { gap: 14 },
-  actions: { gap: 10, marginTop: 8 },
-});
+const createStyles = ({ colors }: Theme) =>
+  StyleSheet.create({
+    brand: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10 },
+    logo: {
+      width: 88,
+      height: 88,
+      borderRadius: 44,
+      backgroundColor: colors.surface.card,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginBottom: 8,
+    },
+    // El nombre de la marca no se traduce
+    name: { fontFamily: fonts.heading.bold, fontSize: fontSizes.h1 * 2, color: colors.text.onBrand, letterSpacing: -0.5 },
+    tagline: { textAlign: 'center', maxWidth: 290, lineHeight: 24 },
+    actions: { gap: 10 },
+  });

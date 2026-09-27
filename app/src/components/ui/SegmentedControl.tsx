@@ -1,10 +1,13 @@
+import type { ComponentType } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
 import { Text } from './Text';
 
-type Option<T extends string> = { value: T; label: string };
+type IconComponent = ComponentType<{ size?: number; color?: string }>;
+
+type Option<T extends string> = { value: T; label: string; icon?: IconComponent };
 
 type SegmentedControlProps<T extends string> = {
   options: Option<T>[];
@@ -12,28 +15,30 @@ type SegmentedControlProps<T extends string> = {
   onChange: (value: T) => void;
 };
 
+// Selector en forma de píldora (ej. rol en el registro)
 export function SegmentedControl<T extends string>({ options, value, onChange }: SegmentedControlProps<T>) {
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
 
   return (
     <View style={styles.track} accessibilityRole="radiogroup">
-      {options.map((option) => {
-        const selected = option.value === value;
+      {options.map(({ value: optionValue, label, icon: Icon }) => {
+        const selected = optionValue === value;
         return (
           <Pressable
-            key={option.value}
+            key={optionValue}
             accessibilityRole="radio"
             accessibilityState={{ selected }}
-            onPress={() => onChange(option.value)}
+            onPress={() => onChange(optionValue)}
             style={[styles.segment, selected && styles.selected]}
           >
+            {Icon ? <Icon size={18} color={selected ? colors.brand[500] : colors.text.muted} /> : null}
             <Text
               variant="body"
               weight={selected ? 'semibold' : 'medium'}
-              color={selected ? colors.text.heading : colors.text.secondary}
+              color={selected ? colors.text.primary : colors.text.muted}
             >
-              {option.label}
+              {label}
             </Text>
           </Pressable>
         );
@@ -46,17 +51,19 @@ const createStyles = ({ colors, shadows }: Theme) =>
   StyleSheet.create({
     track: {
       flexDirection: 'row',
-      padding: 4,
-      gap: 4,
-      borderRadius: radii.control,
+      padding: 3,
+      gap: 2,
+      borderRadius: radii.pill,
       backgroundColor: colors.surface.neutralChip,
     },
     segment: {
       flex: 1,
-      minHeight: 40,
+      flexDirection: 'row',
+      gap: 6,
+      minHeight: 42,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: radii.chip,
+      borderRadius: radii.pill,
     },
     selected: { backgroundColor: colors.surface.card, boxShadow: shadows.chip },
   });

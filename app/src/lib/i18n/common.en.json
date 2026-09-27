@@ -5,7 +5,9 @@
     "save": "Save",
     "back": "Back",
     "retry": "Retry",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "roles": {
     "propietario": "Owner",

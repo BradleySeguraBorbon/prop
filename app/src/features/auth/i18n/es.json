@@ -20,7 +20,8 @@
     "errors": {
       "invalidCredentials": "Correo o contraseña incorrectos",
       "emailNotConfirmed": "Confirma tu correo antes de iniciar sesión"
-    }
+    },
+    "emailPlaceholder": "tu@correo.com"
   },
   "register": {
     "title": "Crear cuenta",
@@ -50,6 +51,10 @@
     },
     "errors": {
       "emailTaken": "Ya existe una cuenta con este correo"
-    }
+    },
+    "emailPlaceholder": "tu@correo.com",
+    "phonePlaceholder": "8888 8888",
+    "passwordPlaceholder": "Mínimo 8 caracteres",
+    "confirmPasswordPlaceholder": "Repite tu contraseña"
   }
 }

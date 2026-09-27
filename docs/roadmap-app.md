@@ -5,18 +5,18 @@ Plan de trabajo del cliente Expo. Se marca cada etapa al terminarla. La guía de
 ## Foundation (rama `feat/app-foundation`)
 
 - [x] **Etapa 0 — Proyecto Expo.** SDK 57, Expo Router en `src/app`, alias `@/`, `.env.example`.
-- [x] **Etapa 1 — Base compartida.** `(auth)/welcome` quedó como una vitrina temporal de verificación, que la etapa 3 reemplaza.
+- [x] **Etapa 1 — Base compartida.**
   - Cliente de Supabase (`src/lib/supabase.ts`) y tipos generados (`src/types/database.ts`).
   - Tema a partir de `docs/mockups/prop-design-tokens.ts`, con las fuentes Plus Jakarta Sans e Inter.
   - i18n: `i18next`, `react-i18next` y `expo-localization`, con los namespaces `common` y `auth`.
   - Formularios con `react-hook-form` y `zod`.
   - Componentes de UI mínimos: `Screen`, `Button`, `TextField` y `SegmentedControl`.
-- [x] **Etapa 2 — Sesión.** Mientras no exista el login, el botón "Iniciar sesión" de la vitrina entra con `propietario@prop.test`.
+- [x] **Etapa 2 — Sesión.**
   - `AuthProvider` y `useAuth()`: sesión y perfil con rol. Cerrar sesión va en el hook `useSignOut()`.
   - Splash nativo mientras cargan las fuentes y la sesión.
   - Guards de rutas: sin sesión → `(auth)`; con sesión → `(tabs)`.
   - Placeholder de inicio con el nombre, el rol y el botón de cerrar sesión.
-- [ ] **Etapa 3 — Pantallas de acceso** (mockups de `4. Login/`).
+- [x] **Etapa 3 — Pantallas de acceso** (mockups de `4. Login/`). Íconos: Tabler, importados uno por uno. "¿Olvidaste tu contraseña?" y Google quedan ocultos hasta sus bloques.
   - Bienvenida `(auth)/welcome`.
   - Login `(auth)/login`: correo y contraseña; los errores de Supabase se traducen.
   - Registro `(auth)/register`: rol inquilino, propietario o gestor; teléfono +506; confirmación de correo.
@@ -27,6 +27,7 @@ Plan de trabajo del cliente Expo. Se marca cada etapa al terminarla. La guía de
 - [ ] Pestañas por rol y pantallas de inicio.
 - [ ] Google OAuth: development build, elección de rol en el primer inicio y la función `set_initial_role`.
 - [ ] Recuperar contraseña: deep link y pantalla de nueva contraseña.
+- [ ] Enlace de confirmación de correo: hoy abre la "Site URL" de Supabase en el navegador (la cuenta sí queda confirmada). Con el deep link de recuperar contraseña, hacer que abra la app.
 - [ ] Idioma elegido en Ajustes: guardar la preferencia en el dispositivo. Hoy se usa el idioma del teléfono.
 - [ ] Reseñas con revelación mutua: según los tokens de diseño, la reseña de la otra parte queda oculta hasta que ambas partes envíen la suya. La política RLS actual no lo hace, así que requiere una migración.
 

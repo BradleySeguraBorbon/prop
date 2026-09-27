@@ -1,8 +1,10 @@
-import { useState } from 'react';
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { forwardRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { fontSizes, fonts, radii, useStyles, useTheme, type Theme } from '@/theme';
 
+import { IconEye, IconEyeOff } from './icons';
 import { Text } from './Text';
 
 type TextFieldProps = TextInputProps & {
@@ -13,10 +15,17 @@ type TextFieldProps = TextInputProps & {
   prefix?: string;
 };
 
-export function TextField({ label, error, prefix, onFocus, onBlur, ...props }: TextFieldProps) {
+// Con secureTextEntry muestra el botón para ver u ocultar la contraseña
+export const TextField = forwardRef<TextInput, TextFieldProps>(function TextField(
+  { label, error, prefix, secureTextEntry, onFocus, onBlur, ...props },
+  ref,
+) {
+  const { t } = useTranslation();
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
   const [focused, setFocused] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const RevealIcon = revealed ? IconEyeOff : IconEye;
 
   return (
     <View style={styles.container}>
@@ -25,13 +34,15 @@ export function TextField({ label, error, prefix, onFocus, onBlur, ...props }: T
       </Text>
       <View style={[styles.field, focused && styles.focused, !!error && styles.invalid]}>
         {prefix ? (
-          <Text variant="bodyLarge" color={colors.text.secondary} style={styles.prefix}>
+          <Text variant="bodyLarge" color={colors.text.muted} style={styles.prefix}>
             {prefix}
           </Text>
         ) : null}
         <TextInput
+          ref={ref}
           accessibilityLabel={label}
           placeholderTextColor={colors.text.mutedIcon}
+          secureTextEntry={secureTextEntry && !revealed}
           style={styles.input}
           onFocus={(event) => {
             setFocused(true);
@@ -43,6 +54,16 @@ export function TextField({ label, error, prefix, onFocus, onBlur, ...props }: T
           }}
           {...props}
         />
+        {secureTextEntry ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t(revealed ? 'actions.hidePassword' : 'actions.showPassword')}
+            hitSlop={10}
+            onPress={() => setRevealed((value) => !value)}
+          >
+            <RevealIcon size={20} color={colors.text.muted} />
+          </Pressable>
+        ) : null}
       </View>
       {error ? (
         <Text variant="bodySmall" color={colors.semantic.danger.solid}>
@@ -51,7 +72,7 @@ export function TextField({ label, error, prefix, onFocus, onBlur, ...props }: T
       ) : null}
     </View>
   );
-}
+});
 
 const createStyles = ({ colors }: Theme) =>
   StyleSheet.create({

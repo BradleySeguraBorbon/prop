@@ -5,7 +5,9 @@
     "save": "Guardar",
     "back": "Volver",
     "retry": "Reintentar",
-    "signOut": "Cerrar sesión"
+    "signOut": "Cerrar sesión",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña"
   },
   "roles": {
     "propietario": "Propietario",
