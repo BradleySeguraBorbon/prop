@@ -1,0 +1,50 @@
+import { Image } from 'expo-image';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import { Text } from '@/components/ui';
+import { useFormatters } from '@/lib/format';
+import { radii, useStyles, useTheme, type Theme } from '@/theme';
+
+import type { RecommendedProperty } from '../api';
+
+// Tarjeta compacta de "Recomendados para ti": foto, título y precio mensual
+export function PropertyCard({ property }: { property: RecommendedProperty }) {
+  const { t } = useTranslation('home');
+  const { colors } = useTheme();
+  const styles = useStyles(createStyles);
+  const format = useFormatters();
+
+  return (
+    <View style={styles.card}>
+      {property.photoUrl ? (
+        <Image source={property.photoUrl} style={styles.photo} contentFit="cover" transition={150} />
+      ) : (
+        <View style={[styles.photo, styles.placeholder]} />
+      )}
+      <View style={styles.body}>
+        <Text variant="body" weight="medium" numberOfLines={1}>
+          {property.title}
+        </Text>
+        <Text variant="bodySmall" color={colors.text.secondary}>
+          {t('seeker.perMonth', { price: format.currency(property.monthly_price) })}
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+const createStyles = ({ colors }: Theme) =>
+  StyleSheet.create({
+    card: {
+      width: 180,
+      borderRadius: radii.control,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.border.default,
+      backgroundColor: colors.surface.card,
+      overflow: 'hidden',
+    },
+    photo: { height: 100, width: '100%' },
+    placeholder: { backgroundColor: colors.imagePlaceholder.cyan200 },
+    body: { padding: 10, gap: 4 },
+  });

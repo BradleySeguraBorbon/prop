@@ -1,0 +1,75 @@
+import { router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { ScrollView, StyleSheet, View } from 'react-native';
+
+import { IconHeart, IconHistory, IconMap, IconSparkles, IconStar, Text } from '@/components/ui';
+import { spacing, useTheme } from '@/theme';
+
+import { useRecommendedProperties } from '../hooks/useRecommendedProperties';
+import { HeroCard, HeroLink } from './HeroCard';
+import { HomeScaffold } from './HomeScaffold';
+import { PropertyCard } from './PropertyCard';
+import { QuickActions } from './QuickActions';
+
+// Inicio del inquilino sin contrato (mockup 0. Global/Home/prop_home_inquilino_sin_contrato)
+export function SeekerHome() {
+  const { t } = useTranslation('home');
+  const { colors } = useTheme();
+  const { data, error, isLoading, refetch } = useRecommendedProperties();
+
+  return (
+    <HomeScaffold title={t('seeker.title')} isLoading={isLoading} error={error} hasData={!!data} onRetry={refetch}>
+      {data ? (
+        <>
+          <HeroCard>
+            <Text variant="body" color={colors.brand[100]}>
+              {t('seeker.prompt')}
+            </Text>
+            {/* Destino: search, cuando exista */}
+            <HeroLink icon={IconSparkles} label={t('seeker.search')} />
+            <Text variant="bodySmall" color={colors.brand[100]}>
+              {t('seeker.example')}
+            </Text>
+          </HeroCard>
+
+          {/* Mapa abrirá search en modo mapa; Historial y Reseñas se conectan cuando existan sus pantallas */}
+          <QuickActions
+            actions={[
+              { key: 'map', icon: IconMap, label: t('quickActions.map') },
+              { key: 'saved', icon: IconHeart, label: t('quickActions.saved'), onPress: () => router.navigate('/saved') },
+              { key: 'history', icon: IconHistory, label: t('quickActions.history') },
+              { key: 'reviews', icon: IconStar, label: t('quickActions.reviews') },
+            ]}
+          />
+
+          <View style={styles.section}>
+            <Text variant="sectionTitle" weight="semibold">
+              {t('seeker.recommended')}
+            </Text>
+            {data.length === 0 ? (
+              <Text variant="body" color={colors.text.secondary}>
+                {t('seeker.noRecommendations')}
+              </Text>
+            ) : (
+              // Carrusel horizontal que llega hasta los bordes de la pantalla
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.carousel} contentContainerStyle={styles.cards}>
+                {data.map((property) => (
+                  <PropertyCard key={property.id} property={property} />
+                ))}
+              </ScrollView>
+            )}
+          </View>
+        </>
+      ) : null}
+    </HomeScaffold>
+  );
+}
+
+// El mismo margen lateral de Screen, para que el carrusel ocupe todo el ancho
+const SCREEN_X = spacing.screenX * 1.5;
+
+const styles = StyleSheet.create({
+  section: { gap: 10 },
+  carousel: { marginHorizontal: -SCREEN_X },
+  cards: { gap: 12, paddingHorizontal: SCREEN_X },
+});

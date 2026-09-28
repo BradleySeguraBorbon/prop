@@ -9,6 +9,40 @@
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña"
   },
+  "tabs": {
+    "home": "Inicio",
+    "properties": "Propiedades",
+    "contract": "Contrato",
+    "saved": "Guardados",
+    "notifications": "Notificaciones",
+    "profile": "Perfil"
+  },
+  "comingSoon": {
+    "title": "Próximamente",
+    "message": "Esta sección todavía está en construcción."
+  },
+  "contracts": {
+    "status": {
+      "activo": "Activo",
+      "finalizado": "Finalizado",
+      "cancelado": "Cancelado"
+    }
+  },
+  "tickets": {
+    "status": {
+      "abierto": "Abierto",
+      "en_progreso": "En progreso",
+      "resuelto": "Resuelto"
+    }
+  },
+  "payments": {
+    "status": {
+      "pendiente": "Pendiente",
+      "pagado": "Pagado",
+      "atrasado": "Atrasado",
+      "por_confirmar": "Por confirmar"
+    }
+  },
   "roles": {
     "propietario": "Propietario",
     "inquilino": "Inquilino",

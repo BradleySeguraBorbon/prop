@@ -2,13 +2,16 @@ import i18n from '@/lib/i18n';
 
 type DbError = { message?: string; details?: string | null };
 
+const isDbError = (error: unknown): error is DbError => typeof error === 'object' && error !== null;
+
 /**
  * Traduce un error de la base. Las funciones lanzan un código en MAYÚSCULAS
  * (error.message) con sus datos en JSON (error.details); ver README raíz.
- * Un código sin traducción cae en el error genérico.
+ * Un código sin traducción, o algo que no es un error de la base, cae en el error genérico.
  */
-export function translateError(error: DbError | null | undefined): string {
-  const code = error?.message ?? '';
+export function translateError(reason: unknown): string {
+  const error = isDbError(reason) ? reason : null;
+  const code = typeof error?.message === 'string' ? error.message : '';
   const key = `errors.${code}`;
 
   if (!/^[A-Z_]+$/.test(code) || !i18n.exists(key, { ns: 'common' })) {

@@ -1,7 +1,66 @@
 import { Tabs } from 'expo-router';
+import type { ComponentType } from 'react';
+import type { ColorValue } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
-// Provisional (etapa 2): una sola pestaña y sin barra.
-// Las pestañas por rol (ver app/README.md) llegan en el siguiente bloque.
+import { IconBell, IconBuilding, IconFileText, IconHeart, IconHome, IconUser } from '@/components/ui';
+import { useAuth } from '@/features/auth/AuthProvider';
+import { useActiveContract } from '@/features/contracts/ActiveContractProvider';
+import { fontSizes, fonts, useTheme } from '@/theme';
+
+type IconComponent = ComponentType<{ size?: number; color?: string }>;
+
+function tabIcon(Icon: IconComponent) {
+  return function TabIcon({ color }: { color: ColorValue }) {
+    return <Icon size={24} color={typeof color === 'string' ? color : undefined} />;
+  };
+}
+
+/**
+ * Pestañas por rol (ver app/README.md, "Navegación por rol"):
+ *   Propietario y gestor: Inicio · Propiedades · Notificaciones · Perfil
+ *   Inquilino con contrato activo: Inicio · Contrato · Notificaciones · Perfil
+ *   Inquilino sin contrato: Inicio · Guardados · Notificaciones · Perfil
+ * Todas las rutas existen siempre; las que no corresponden se ocultan con href: null.
+ */
 export default function TabsLayout() {
-  return <Tabs screenOptions={{ headerShown: false, tabBarStyle: { display: 'none' } }} />;
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const { profile } = useAuth();
+  const { contract, isLoading } = useActiveContract();
+
+  const managesProperties = profile?.role === 'propietario' || profile?.role === 'gestor';
+  const isTenant = profile?.role === 'inquilino';
+  const visibleIf = (visible: boolean) => (visible ? {} : { href: null });
+
+  // Recién iniciada la sesión el splash ya no está: se espera el contrato para no cambiar la barra a la vista
+  if (isLoading) return null;
+
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: colors.brand[500],
+        tabBarInactiveTintColor: colors.text.muted,
+        tabBarStyle: { backgroundColor: colors.surface.card, borderTopColor: colors.border.default },
+        tabBarLabelStyle: { fontFamily: fonts.body.medium, fontSize: fontSizes.caption },
+      }}
+    >
+      <Tabs.Screen name="index" options={{ title: t('tabs.home'), tabBarIcon: tabIcon(IconHome) }} />
+      <Tabs.Screen
+        name="properties"
+        options={{ title: t('tabs.properties'), tabBarIcon: tabIcon(IconBuilding), ...visibleIf(managesProperties) }}
+      />
+      <Tabs.Screen
+        name="contract"
+        options={{ title: t('tabs.contract'), tabBarIcon: tabIcon(IconFileText), ...visibleIf(isTenant && !!contract) }}
+      />
+      <Tabs.Screen
+        name="saved"
+        options={{ title: t('tabs.saved'), tabBarIcon: tabIcon(IconHeart), ...visibleIf(isTenant && !contract) }}
+      />
+      <Tabs.Screen name="notifications" options={{ title: t('tabs.notifications'), tabBarIcon: tabIcon(IconBell) }} />
+      <Tabs.Screen name="profile" options={{ title: t('tabs.profile'), tabBarIcon: tabIcon(IconUser) }} />
+    </Tabs>
+  );
 }

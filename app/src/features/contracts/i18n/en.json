@@ -1,0 +1,27 @@
+{
+  "logbook": {
+    "untitled": "Event",
+    "events": {
+      "contract": {
+        "created": "Contract created",
+        "edited": "Contract terms updated",
+        "statusChanged": "Contract status: {{status}}"
+      },
+      "ticket": {
+        "created": "Ticket reported: {{title}}",
+        "assigned": "Ticket assigned: {{title}}",
+        "unassigned": "Ticket unassigned: {{title}}",
+        "edited": "Ticket edited: {{title}}",
+        "statusChanged": "Ticket {{title}}: {{status}}",
+        "updated": "New ticket update: {{title}}"
+      },
+      "payment": {
+        "paid": "Payment recorded: {{month}}",
+        "overdue": "Payment overdue: {{month}}",
+        "pending": "Payment pending: {{month}}",
+        "reported": "Payment reported, awaiting confirmation: {{month}}",
+        "changed": "Payment updated: {{month}}"
+      }
+    }
+  }
+}

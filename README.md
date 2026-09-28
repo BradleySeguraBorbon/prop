@@ -6,30 +6,17 @@ Aplicación móvil de búsqueda y gestión de alquileres residenciales de largo 
 
 ```
 prop/
-  app/        Cliente móvil (React Native + Expo) — ver app/README.md
+  app/        Cliente móvil (React Native + Expo)
   api/        API de lógica compleja (Express)
-  supabase/   Migraciones, datos de prueba y test de RLS
-  docs/       Mockups HTML y tokens de diseño
+  supabase/   Migraciones del esquema de base de datos
 ```
 
 ## Stack
 
-- **Cliente:** React Native + Expo (Expo Router), publicado con EAS
+- **Cliente:** React Native + Expo
 - **Base de datos:** PostgreSQL en Supabase
-- **Auth y Storage:** Supabase (correo y Google)
-- **API:** Express en Render (por desarrollar)
-- **Servicios externos:** Google Maps Platform (mapa y geocoding), un LLM para la búsqueda en lenguaje natural y una pasarela de pago (proveedor por definir)
-
-## Arquitectura
-
-El cliente usa dos vías, con el mismo JWT de Supabase Auth en ambas:
-
-- **Directo a Supabase**, con el SDK, para auth, CRUD simple y Storage. RLS decide qué puede hacer cada usuario.
-- **API en Express** para lo complejo, y todo servicio externo pasa por ella:
-  - generar el calendario de pagos;
-  - la búsqueda avanzada y la búsqueda en lenguaje natural con el LLM;
-  - Google Maps;
-  - la pasarela de pago. El webhook de la pasarela es el único que usa `service_role`.
+- **Auth y Storage:** Supabase
+- **API:** Express (por desarrollar)
 
 ## Requisitos previos
 
@@ -89,9 +76,7 @@ Luego commitear el archivo. El otro colaborador solo necesita `git pull`, ya que
 
 - **RLS está habilitada en todas las tablas.** Una tabla sin políticas está completamente cerrada y no devuelve datos desde el cliente. Toda tabla nueva debe incluir `alter table ... enable row level security` en su migración.
 - **Los enums se amplían, no se editan.** Agregar un valor es `alter type ... add value 'nuevo'`. Si en la misma migración se inserta un registro que usa ese valor nuevo, hay que separarlo en dos archivos: PostgreSQL no permite usar un valor de enum en la misma transacción donde se creó.
-- **Toda tabla nueva de la parte de pago necesita sus políticas restrictivas de `insert` y `update`** con `is_property_active` (ver "Planes y acceso de pago"). Toda función `security definer` que escriba en ella debe verificarlo por su cuenta, porque no pasa por RLS.
-- **Al agregar un valor a un enum, agregar su traducción en la app** (claves `es` y `en`), y revisar los triggers que lo usan en un `case`, como `log_payment_event`, que asigna un `event_code` por estado.
-- **La base no guarda frases para el usuario.** La bitácora usa códigos (ver "Bitácora"), y los errores se lanzan con un código estable en MAYÚSCULAS y sus datos en `detail` como JSON, por ejemplo `raise exception 'PLAN_UNIT_LIMIT' using detail = '{"limit": 3}'`. La app los traduce.
+- **Al agregar un valor a un enum, revisar los triggers que lo usan en un `case`.** Varias funciones arman el título del evento de bitácora a partir del estado; una rama faltante devuelve null y rompe el `insert` por el `not null` de `contract_events.title`.
 - **Los campos de estado usan enums, no `text`.** Mantener esa convención en tablas nuevas.
 
 ## Bitácora
@@ -99,9 +84,7 @@ Luego commitear el archivo. El otro colaborador solo necesita `git pull`, ya que
 `contract_events` es la línea de tiempo del contrato y es **inmutable**: no se actualiza ni se borra.
 
 - Los eventos derivados (contratos, tickets, pagos) los escriben triggers `security definer`, que registran el `actor_id` desde `auth.uid()`. Cuando es nulo, se muestra como "Sistema".
-- **Los eventos derivados se guardan con código**, no con frase. Llevan `event_code` (por ejemplo `payment.paid` o `ticket.status_changed`) y `event_data`, un JSON con los datos para armar el texto; la app los traduce según el idioma. La lista de códigos válidos está en el check `contract_events_event_code_check`. El texto que escribe el usuario, como la descripción de un ticket o el mensaje de una respuesta, va en `description`.
-- Los eventos manuales son los que inserta el propietario desde "Agregar evento". Son los únicos que entran con `event_type = 'evento'`, llevan `title` y nunca `event_code`.
-- Las filas anteriores a los códigos conservan su `title` en español y tienen `event_code` en null. La app muestra el título cuando no hay código.
+- Los eventos manuales son los que inserta el propietario desde "Agregar evento", y son los únicos que entran con `event_type = 'evento'`.
 - **Toda acción nueva que deba quedar registrada se implementa como trigger, no escribiendo desde el cliente.**
 
 ## Tickets
@@ -144,9 +127,8 @@ Las políticas aplican igual desde la app y desde la API, porque ambas usan el J
 - [x] Modelo de gestores por propiedad y triggers de bitácora
 - [x] Políticas RLS de las tablas
 - [x] Aviso de pago del inquilino (estado `por_confirmar` y función `report_payment`)
-- [x] Datos semilla (`plans`, `locations`, `property_manager_roles`)
-- [ ] Cliente en Expo: base, sesión y acceso listos. El avance por etapas está en [docs/roadmap-app.md](docs/roadmap-app.md).
-  - [ ] Aviso de propiedad congelada. Consultar `is_property_active(property_id)` y, si es false, explicar al usuario que la propiedad no tiene un plan vigente, en vez de mostrar el error genérico de RLS. Aplica en especial al inquilino cuando no puede abrir tickets ni avisar pagos.
+- [ ] Datos semilla (`plans`, `locations`, `property_manager_roles`)
+- [ ] Cliente en Expo
 - [ ] API en Express
 
 ## Planes y acceso de pago
@@ -181,6 +163,7 @@ Publicar propiedades es gratis. La parte de pago (contratos, pagos, tickets, bit
   | `coadmin@prop.test` | gestor |
 
   Contraseña de todas: `Prueba123!`.
+- **Escenario de los inicios**: [supabase/scripts/seed_home_scenario.sql](supabase/scripts/seed_home_scenario.sql) se ejecuta después del anterior. Crea propiedades, un contrato activo con pagos (uno atrasado y uno por confirmar), dos tickets y asignaciones de gestores, para que cada cuenta vea su inicio con datos. Al inicio del archivo dice qué debe ver cada cuenta; al final trae, comentados, el bloque para ver el inquilino sin contrato y la limpieza.
 - **Test de RLS**: [supabase/tests/verify_rls.sql](supabase/tests/verify_rls.sql).
   - Se pega completo en el SQL Editor y se ejecuta.
   - Usa las cuentas de prueba, crea sus propios datos y los descarta al terminar.

@@ -1,0 +1,32 @@
+import { useTranslation } from 'react-i18next';
+
+import { parseISODate } from './dates';
+
+/**
+ * Montos y fechas con Intl según el idioma activo (ver "Idiomas" en app/README.md).
+ * Las fechas aceptan un Date o una fecha de la base ("YYYY-MM-DD").
+ */
+export function useFormatters() {
+  const { i18n } = useTranslation();
+  const locale = i18n.language;
+
+  const toDate = (value: Date | string) => (typeof value === 'string' ? parseISODate(value) : value);
+
+  return {
+    /** Colones sin decimales: ₡220 000 */
+    currency: (amount: number) =>
+      new Intl.NumberFormat(locale, { style: 'currency', currency: 'CRC', maximumFractionDigits: 0 }).format(amount),
+
+    /** Día y mes: "5 de septiembre" / "September 5" */
+    dayMonth: (value: Date | string) =>
+      new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(toDate(value)),
+
+    /** Día y mes abreviado: "5 sept" / "Sep 5" */
+    shortDate: (value: Date | string) =>
+      new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }).format(toDate(value)),
+
+    /** Mes y año de un "YYYY-MM": "julio de 2026" / "July 2026" */
+    month: (yearMonth: string) =>
+      new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(parseISODate(`${yearMonth}-01`)),
+  };
+}
