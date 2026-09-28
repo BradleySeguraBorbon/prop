@@ -1,31 +1,26 @@
-import { useTranslation } from 'react-i18next';
-import { StyleSheet } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 
-import { Button, Screen, Text } from '@/components/ui';
 import { useAuth } from '@/features/auth/AuthProvider';
-import { useSignOut } from '@/features/auth/hooks/useSignOut';
-import { useTheme } from '@/theme';
+import { useActiveContract } from '@/features/contracts/ActiveContractProvider';
+import { ManagerHome } from '@/features/home/components/ManagerHome';
+import { OwnerHome } from '@/features/home/components/OwnerHome';
+import { SeekerHome } from '@/features/home/components/SeekerHome';
+import { TenantHome } from '@/features/home/components/TenantHome';
 
-// PROVISIONAL (etapa 2): confirma la sesión y el rol. Se reemplaza por el inicio de cada rol.
+// Inicio: una variante por rol y, para el inquilino, según si tiene contrato activo
 export default function Home() {
-  const { t } = useTranslation();
-  const { colors } = useTheme();
-  const { session, profile } = useAuth();
-  const { signOut, isSigningOut } = useSignOut();
+  const { profile } = useAuth();
+  const { contract, refresh } = useActiveContract();
 
-  return (
-    <Screen style={styles.content}>
-      <Text variant="h1">{profile ? `${profile.name} ${profile.last_name}` : session?.user.email}</Text>
-      {profile ? (
-        <Text variant="bodyLarge" color={colors.text.secondary}>
-          {t(`roles.${profile.role}`)}
-        </Text>
-      ) : null}
-      <Button label={t('actions.signOut')} variant="secondary" loading={isSigningOut} onPress={signOut} />
-    </Screen>
-  );
+  // Al volver al inicio se revisa si el contrato cambió (el dueño pudo crearlo o finalizarlo)
+  useFocusEffect(refresh);
+
+  switch (profile?.role) {
+    case 'propietario':
+      return <OwnerHome ownerId={profile.id} />;
+    case 'gestor':
+      return <ManagerHome managerId={profile.id} />;
+    default:
+      return contract ? <TenantHome contract={contract} /> : <SeekerHome />;
+  }
 }
-
-const styles = StyleSheet.create({
-  content: { gap: 12, justifyContent: 'center' },
-});

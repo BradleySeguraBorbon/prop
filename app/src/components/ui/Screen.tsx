@@ -14,13 +14,16 @@ type ScreenProps = {
   surface?: Surface;
   /** Elemento fijo arriba, fuera del scroll (ej. <Header />) */
   header?: ReactNode;
+  /** Bordes con margen seguro; dentro de las pestañas se omite 'bottom', que ya cubre la barra */
+  edges?: Edge[];
   style?: ViewStyle;
 };
 
+const ALL_EDGES: Edge[] = ['top', 'bottom', 'left', 'right'];
+
 // Contenedor base de pantalla: fondo, márgenes seguros y teclado
-export function Screen({ children, scroll = false, surface = 'app', header, style }: ScreenProps) {
+export function Screen({ children, scroll = false, surface = 'app', header, edges = ALL_EDGES, style }: ScreenProps) {
   const styles = useStyles(createStyles);
-  const edges: Edge[] = ['top', 'bottom', 'left', 'right'];
 
   const content = scroll ? (
     <ScrollView contentContainerStyle={[styles.content, style]} keyboardShouldPersistTaps="handled">

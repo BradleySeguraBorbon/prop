@@ -1,6 +1,8 @@
 import 'i18next';
 
 import type auth from '@/features/auth/i18n/es.json';
+import type contracts from '@/features/contracts/i18n/es.json';
+import type home from '@/features/home/i18n/es.json';
 
 import type common from './common.es.json';
 
@@ -11,6 +13,8 @@ declare module 'i18next' {
     resources: {
       common: typeof common;
       auth: typeof auth;
+      contracts: typeof contracts;
+      home: typeof home;
     };
   }
 }

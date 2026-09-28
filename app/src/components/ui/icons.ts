@@ -3,12 +3,26 @@
  * Se importan uno por uno: el paquete completo pesa varios MB y Metro no descarta
  * lo que no se usa. Para un ícono nuevo, agregar aquí su línea.
  */
+export { default as IconAlertCircle } from '@tabler/icons-react-native/IconAlertCircle';
 export { default as IconArrowLeft } from '@tabler/icons-react-native/IconArrowLeft';
+export { default as IconArrowRight } from '@tabler/icons-react-native/IconArrowRight';
+export { default as IconBell } from '@tabler/icons-react-native/IconBell';
 export { default as IconBuilding } from '@tabler/icons-react-native/IconBuilding';
+export { default as IconCalendar } from '@tabler/icons-react-native/IconCalendar';
 export { default as IconCheck } from '@tabler/icons-react-native/IconCheck';
+export { default as IconClock } from '@tabler/icons-react-native/IconClock';
+export { default as IconCrown } from '@tabler/icons-react-native/IconCrown';
 export { default as IconEye } from '@tabler/icons-react-native/IconEye';
 export { default as IconEyeOff } from '@tabler/icons-react-native/IconEyeOff';
+export { default as IconFileText } from '@tabler/icons-react-native/IconFileText';
+export { default as IconHeart } from '@tabler/icons-react-native/IconHeart';
+export { default as IconHistory } from '@tabler/icons-react-native/IconHistory';
 export { default as IconHome } from '@tabler/icons-react-native/IconHome';
+export { default as IconHomePlus } from '@tabler/icons-react-native/IconHomePlus';
 export { default as IconMailCheck } from '@tabler/icons-react-native/IconMailCheck';
+export { default as IconMap } from '@tabler/icons-react-native/IconMap';
 export { default as IconSearch } from '@tabler/icons-react-native/IconSearch';
+export { default as IconSparkles } from '@tabler/icons-react-native/IconSparkles';
+export { default as IconStar } from '@tabler/icons-react-native/IconStar';
 export { default as IconTool } from '@tabler/icons-react-native/IconTool';
+export { default as IconUser } from '@tabler/icons-react-native/IconUser';

@@ -4,6 +4,10 @@ import { initReactI18next } from 'react-i18next';
 
 import authEn from '@/features/auth/i18n/en.json';
 import authEs from '@/features/auth/i18n/es.json';
+import contractsEn from '@/features/contracts/i18n/en.json';
+import contractsEs from '@/features/contracts/i18n/es.json';
+import homeEn from '@/features/home/i18n/en.json';
+import homeEs from '@/features/home/i18n/es.json';
 
 import commonEn from './common.en.json';
 import commonEs from './common.es.json';
@@ -17,8 +21,8 @@ export const DEFAULT_LANGUAGE: Language = 'es';
  * en ambos idiomas (y su tipo en i18next.d.ts).
  */
 export const resources = {
-  es: { common: commonEs, auth: authEs },
-  en: { common: commonEn, auth: authEn },
+  es: { common: commonEs, auth: authEs, contracts: contractsEs, home: homeEs },
+  en: { common: commonEn, auth: authEn, contracts: contractsEn, home: homeEn },
 } as const;
 
 // Idioma del teléfono si está soportado; si no, español
@@ -34,7 +38,7 @@ i18n.use(initReactI18next).init({
   lng: deviceLanguage(),
   fallbackLng: DEFAULT_LANGUAGE,
   defaultNS: 'common',
-  ns: ['common', 'auth'],
+  ns: ['common', 'auth', 'contracts', 'home'],
   interpolation: { escapeValue: false }, // React ya escapa
 });
 

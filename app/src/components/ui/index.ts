@@ -1,5 +1,8 @@
+export { Avatar } from './Avatar';
 export { Button } from './Button';
 export { Checkbox } from './Checkbox';
+export { ComingSoon } from './ComingSoon';
+export { EmptyState } from './EmptyState';
 export { Header } from './Header';
 export * from './icons';
 export { Screen } from './Screen';

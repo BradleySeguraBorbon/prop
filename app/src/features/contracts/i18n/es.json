@@ -1,0 +1,27 @@
+{
+  "logbook": {
+    "untitled": "Evento",
+    "events": {
+      "contract": {
+        "created": "Contrato creado",
+        "edited": "Términos del contrato actualizados",
+        "statusChanged": "Estado del contrato: {{status}}"
+      },
+      "ticket": {
+        "created": "Ticket reportado: {{title}}",
+        "assigned": "Ticket asignado: {{title}}",
+        "unassigned": "Ticket sin responsable: {{title}}",
+        "edited": "Ticket editado: {{title}}",
+        "statusChanged": "Ticket {{title}}: {{status}}",
+        "updated": "Nueva actualización del ticket: {{title}}"
+      },
+      "payment": {
+        "paid": "Pago registrado: {{month}}",
+        "overdue": "Pago atrasado: {{month}}",
+        "pending": "Pago pendiente: {{month}}",
+        "reported": "Pago avisado, por confirmar: {{month}}",
+        "changed": "Pago actualizado: {{month}}"
+      }
+    }
+  }
+}

@@ -5,9 +5,10 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 
 import { AuthProvider, useAuth } from '@/features/auth/AuthProvider';
+import { ActiveContractProvider, useActiveContract } from '@/features/contracts/ActiveContractProvider';
 import { fontAssets, ThemeProvider } from '@/theme';
 
-// El splash nativo se mantiene hasta tener fuentes, sesión y perfil
+// El splash nativo se mantiene hasta tener fuentes, sesión, perfil y, si es inquilino, su contrato activo
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -20,17 +21,21 @@ export default function RootLayout() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <SplashScreenController />
-        <RootNavigator />
+        <ActiveContractProvider>
+          <SplashScreenController />
+          <RootNavigator />
+        </ActiveContractProvider>
       </AuthProvider>
     </ThemeProvider>
   );
 }
 
+// Las pestañas del inquilino dependen del contrato: esperarlo evita que la barra cambie al abrir
 function SplashScreenController() {
-  const { isLoading } = useAuth();
+  const { isLoading: authLoading } = useAuth();
+  const { isLoading: contractLoading } = useActiveContract();
 
-  if (!isLoading) {
+  if (!authLoading && !contractLoading) {
     SplashScreen.hide();
   }
 
