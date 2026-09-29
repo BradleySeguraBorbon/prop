@@ -130,16 +130,18 @@ Permisos: `contrato`, `pagos` y `tickets` son los del subrol del gestor. El prop
 | Pantalla | Ruta | Mockup | Quién |
 |---|---|---|---|
 | Búsqueda (lista y mapa) | `search` | `prop_busqueda`, `prop_busqueda_mapa` | Inquilino. Una pantalla con un selector entre lista y mapa. La búsqueda con IA va por la API |
-| Detalle de propiedad | `properties/[id]` | `prop_detalle_propiedad` | Cualquiera, para propiedades publicadas |
+| Detalle de propiedad | `properties/[id]` | `prop_detalle_propiedad` | Cualquiera, para propiedades publicadas. "Contactar propietario" abre un modal con los canales de contacto (ver abajo) |
 | Guardados | `(tabs)/saved` | `prop_lista_favoritos` | Inquilino |
+
+Contacto con el propietario: la app no tiene chat. El modal lista los canales disponibles del dueño; hoy son WhatsApp (abre la app de WhatsApp con su teléfono) y correo (leído con `get_user_emails`). Cada canal es una entrada de una lista, así que agregar otro no cambia el modal. Si un canal no tiene dato (por ejemplo, un dueño sin teléfono), no se muestra.
 
 ### Propiedades
 
 | Pantalla | Ruta | Mockup | Quién |
 |---|---|---|---|
-| Panel de propiedades | `(tabs)/properties` | `prop_panel_propiedades`, `prop_panel_propiedades_gestor` | Propietario: las suyas. Gestor: las asignadas |
+| Panel de propiedades | `(tabs)/properties` | `prop_panel_propiedades`, `prop_panel_propiedades_gestor` | Propietario: las suyas. Gestor: las asignadas, y arriba sus invitaciones pendientes para aceptar o rechazar |
 | Detalle (gestión) | `properties/[id]` | `prop_detalle_propiedad_propietario` | Dueño y gestores. Misma ruta que el detalle público, con otra variante |
-| Publicar propiedad | `properties/new` | `prop_publicar_propiedad_formulario` | Propietario. Gratis, sin plan |
+| Publicar propiedad | `properties/new` | `prop_publicar_propiedad_formulario` | Propietario. Gratis, sin plan. Provincia, cantón y distrito salen del catálogo `admin_divisions` |
 | Editar propiedad | `properties/[id]/edit` | `prop_editar_propiedad` | Solo el dueño |
 | Administrar gestores | `properties/[id]/managers` | `prop_gestores_propiedad` + modal `prop_modal_asignar_gestor_propiedad` | Solo el dueño. Invitación por correo con `find_user_by_email` |
 
@@ -147,6 +149,7 @@ Permisos: `contrato`, `pagos` y `tickets` son los del subrol del gestor. El prop
 
 | Pantalla | Ruta | Mockup | Quién |
 |---|---|---|---|
+| Crear contrato | Modal del detalle de gestión (`properties/[id]`) | Sin mockup | `contrato`. Busca al inquilino por correo con `find_user_by_email(correo, 'inquilino')`; el inquilino da su correo al contactar al dueño |
 | Gestión de contrato | `contracts/[id]` | `prop_gestion_contrato_propietario`, `prop_gestion_contrato_inquilino` | Ver: inquilino, dueño y gestores. Editar (modal `prop_modal_editar_detalles_contrato`) y agregar evento (modal `prop_modal_agregar_evento`): `contrato` |
 | Seguimiento de pagos | `contracts/[id]/payments` | `prop_seguimiento_pagos_propietario`, `prop_seguimiento_pagos_inquilino` | Ver: todos. Registrar, confirmar o rechazar: `pagos`. Inquilino: solo avisar un pago (`report_payment`) |
 | Tickets | `contracts/[id]/tickets` | `prop_tickets_propietario`, `prop_tickets_inquilino`, `prop_tickets_gestor` | Ver y crear: inquilino y `tickets`. El gestor filtra por los asignados a él |
@@ -184,5 +187,8 @@ Contratos, pagos, tickets, bitácora y gestores **solo se escriben** en propieda
 - **Planes**: los mockups comparan "Básico gratuito vs Pro". Los planes reales son Básico, Pro y Max, todos de pago y por cantidad de propiedades (ver el README raíz). Publicar es gratis y no es un plan.
 - **Planes del inquilino** (`prop_planes_inquilino`): **descartado**. El inquilino no paga nada por ahora, así que no tiene pantallas de planes ni de checkout.
 - **Registro**: el selector de rol debe incluir **gestor**, además de inquilino y propietario. Hay dos mockups de registro; el vigente es el de `4. Login/`.
+- **Ubicación en el formulario de propiedad**: el mapa para fijar el punto exacto queda oculto hasta que exista la búsqueda con mapa. Lo demás del formulario se mantiene.
+- **Panel y detalle de gestión**: sin datos en el esquema para "vistas", "Ver estadísticas" ni la calificación de la propiedad, así que no se muestran. "Destacar publicación" es de pago y lo activa el backend: queda fuera hasta el bloque de planes.
+- **Gestores**: quitar el acceso borra la asignación (siempre se permite, con o sin plan); para volver a tenerlo se invita de nuevo.
 - **Selección de propiedades del plan**: no tiene mockup. Se diseña siguiendo el estilo del panel de propiedades.
 - **Accesos rápidos del inicio**: los de los mockups son una referencia inicial, no una regla. Son genéricos y se pueden cambiar libremente editando el arreglo que cada variante de inicio pasa a `QuickActions`. El acceso "Agenda" del gestor se descartó (no tenía pantalla) y lo reemplaza "Tickets".
