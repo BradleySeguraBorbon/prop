@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { IconBell, IconBuilding, IconCalendar, IconHistory, IconTool } from '@/components/ui';
+import { IconBell, IconBuilding, IconHistory, IconTool } from '@/components/ui';
 import { useUnreadCount } from '@/features/notifications/hooks/useUnreadCount';
 
 import { useManagerHome } from '../hooks/useManagerHome';
@@ -31,7 +31,7 @@ export function ManagerHome({ managerId }: { managerId: string }) {
             <HeroLink icon={IconTool} label={t('manager.assignedTickets')} />
           </HeroCard>
 
-          {/* Agenda no tiene pantalla definida; Historial (contracts/history) se conecta cuando exista */}
+          {/* Tickets (lista de asignados) e Historial (contracts/history) se conectan cuando existan */}
           <QuickActions
             actions={[
               { key: 'panel', icon: IconBuilding, label: t('quickActions.panel'), onPress: () => router.navigate('/properties') },
@@ -42,7 +42,7 @@ export function ManagerHome({ managerId }: { managerId: string }) {
                 badge: unread,
                 onPress: () => router.navigate('/notifications'),
               },
-              { key: 'agenda', icon: IconCalendar, label: t('quickActions.agenda') },
+              { key: 'tickets', icon: IconTool, label: t('quickActions.tickets') },
               { key: 'history', icon: IconHistory, label: t('quickActions.history') },
             ]}
           />

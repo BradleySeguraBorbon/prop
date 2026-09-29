@@ -185,3 +185,4 @@ Contratos, pagos, tickets, bitácora y gestores **solo se escriben** en propieda
 - **Planes del inquilino** (`prop_planes_inquilino`): **descartado**. El inquilino no paga nada por ahora, así que no tiene pantallas de planes ni de checkout.
 - **Registro**: el selector de rol debe incluir **gestor**, además de inquilino y propietario. Hay dos mockups de registro; el vigente es el de `4. Login/`.
 - **Selección de propiedades del plan**: no tiene mockup. Se diseña siguiendo el estilo del panel de propiedades.
+- **Accesos rápidos del inicio**: los de los mockups son una referencia inicial, no una regla. Son genéricos y se pueden cambiar libremente editando el arreglo que cada variante de inicio pasa a `QuickActions`. El acceso "Agenda" del gestor se descartó (no tenía pantalla) y lo reemplaza "Tickets".
