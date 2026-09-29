@@ -54,6 +54,7 @@ function RootNavigator() {
       </Stack.Protected>
       <Stack.Protected guard={!!session}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="properties" />
       </Stack.Protected>
     </Stack>
   );

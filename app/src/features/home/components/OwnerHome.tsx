@@ -27,8 +27,7 @@ export function OwnerHome({ ownerId }: { ownerId: string }) {
               <HeroStat value={data.stats.occupied} label={t('owner.stats.occupied')} />
               <HeroStat value={data.stats.available} label={t('owner.stats.available')} />
             </View>
-            {/* Destino: properties/new, cuando exista */}
-            <HeroLink icon={IconHomePlus} label={t('owner.publish')} />
+            <HeroLink icon={IconHomePlus} label={t('owner.publish')} onPress={() => router.push('/properties/new')} />
           </HeroCard>
 
           {/* Historial (contracts/history) y Planes (plans) se conectan cuando existan sus pantallas */}

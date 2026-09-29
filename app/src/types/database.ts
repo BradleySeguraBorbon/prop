@@ -39,6 +39,41 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_divisions: {
+        Row: {
+          code: string
+          country_code: string
+          id: string
+          level: number
+          name: string
+          parent_id: string | null
+        }
+        Insert: {
+          code: string
+          country_code: string
+          id?: string
+          level: number
+          name: string
+          parent_id?: string | null
+        }
+        Update: {
+          code?: string
+          country_code?: string
+          id?: string
+          level?: number
+          name?: string
+          parent_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admin_divisions_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "admin_divisions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contract_events: {
         Row: {
           actor_id: string | null
@@ -150,6 +185,7 @@ export type Database = {
           admin_area_1: string | null
           admin_area_2: string | null
           admin_area_3: string | null
+          admin_division_id: string | null
           country: string
           created_at: string
           formatted_address: string | null
@@ -164,6 +200,7 @@ export type Database = {
           admin_area_1?: string | null
           admin_area_2?: string | null
           admin_area_3?: string | null
+          admin_division_id?: string | null
           country: string
           created_at?: string
           formatted_address?: string | null
@@ -178,6 +215,7 @@ export type Database = {
           admin_area_1?: string | null
           admin_area_2?: string | null
           admin_area_3?: string | null
+          admin_division_id?: string | null
           country?: string
           created_at?: string
           formatted_address?: string | null
@@ -187,7 +225,15 @@ export type Database = {
           locality?: string | null
           longitude?: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "locations_admin_division_id_fkey"
+            columns: ["admin_division_id"]
+            isOneToOne: false
+            referencedRelation: "admin_divisions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       notifications: {
         Row: {
@@ -881,6 +927,13 @@ export type Database = {
           last_name: string
           name: string
           profile_photo: string
+        }[]
+      }
+      get_user_emails: {
+        Args: { p_user_ids: string[] }
+        Returns: {
+          email: string
+          id: string
         }[]
       }
       has_contract_permission: {

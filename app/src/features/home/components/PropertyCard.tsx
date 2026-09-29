@@ -1,8 +1,8 @@
-import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/ui';
+import { PropertyImage } from '@/features/properties/components/PropertyImage';
 import { useFormatters } from '@/lib/format';
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
@@ -18,7 +18,7 @@ export function PropertyCard({ property }: { property: RecommendedProperty }) {
   return (
     <View style={styles.card}>
       {property.photoUrl ? (
-        <Image source={property.photoUrl} style={styles.photo} contentFit="cover" transition={150} />
+        <PropertyImage url={property.photoUrl} thumbnail style={styles.photo} />
       ) : (
         <View style={[styles.photo, styles.placeholder]} />
       )}
