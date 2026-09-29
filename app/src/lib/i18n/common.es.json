@@ -7,7 +7,12 @@
     "retry": "Reintentar",
     "signOut": "Cerrar sesión",
     "showPassword": "Mostrar contraseña",
-    "hidePassword": "Ocultar contraseña"
+    "hidePassword": "Ocultar contraseña",
+    "close": "Cerrar",
+    "decrease": "Disminuir",
+    "increase": "Aumentar",
+    "edit": "Editar",
+    "delete": "Eliminar"
   },
   "tabs": {
     "home": "Inicio",
@@ -48,13 +53,19 @@
     "inquilino": "Inquilino",
     "gestor": "Gestor"
   },
+  "managerRoles": {
+    "mantenimiento": "Mantenimiento",
+    "coadministrador": "Coadministrador"
+  },
   "validation": {
     "required": "Este campo es obligatorio",
     "invalidEmail": "Ingresa un correo válido",
     "passwordMin": "La contraseña debe tener al menos {{min}} caracteres",
     "passwordsMismatch": "Las contraseñas no coinciden",
     "invalidPhone": "Ingresa un teléfono de 8 dígitos",
-    "acceptTerms": "Debes aceptar los términos para continuar"
+    "acceptTerms": "Debes aceptar los términos para continuar",
+    "positiveAmount": "Ingresa un monto mayor que cero",
+    "location": "Completa la ubicación"
   },
   "errors": {
     "generic": "Algo salió mal. Inténtalo de nuevo.",
