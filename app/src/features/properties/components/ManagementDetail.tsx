@@ -20,13 +20,13 @@ type ManagementDetailProps = {
   nextPayment: Date | null;
   openTickets: number;
   managers: { active: PropertyDetail['managers']; pending: PropertyDetail['managers'] };
-  /** El dueño edita, publica y administra gestores; un gestor solo consulta */
-  isOwner: boolean;
+  /** Permiso `propiedad` (hoy, el dueño): editar, publicar y administrar gestores; si no, solo consulta */
+  canManage: boolean;
   onChanged: () => void;
 };
 
 // Detalle de gestión (mockup prop_detalle_propiedad_propietario), para el dueño y sus gestores
-export function ManagementDetail({ property, photos, contract, nextPayment, openTickets, managers, isOwner, onChanged }: ManagementDetailProps) {
+export function ManagementDetail({ property, photos, contract, nextPayment, openTickets, managers, canManage, onChanged }: ManagementDetailProps) {
   const { t } = useTranslation('properties');
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
@@ -89,7 +89,7 @@ export function ManagementDetail({ property, photos, contract, nextPayment, open
           </Text>
         </Text>
 
-        {isOwner ? (
+        {canManage ? (
           <View style={styles.buttons}>
             <Button
               label={t('detail.edit')}
@@ -161,12 +161,12 @@ export function ManagementDetail({ property, photos, contract, nextPayment, open
               {t('detail.contract.empty')}
             </Text>
             {/* Crear contrato: modal de este detalle con find_user_by_email (Etapa 11) */}
-            {isOwner ? <Button label={t('detail.contract.create')} variant="secondary" disabled /> : null}
+            {canManage ? <Button label={t('detail.contract.create')} variant="secondary" disabled /> : null}
           </View>
         )}
       </View>
 
-      {isOwner ? (
+      {canManage ? (
         <View style={styles.section}>
           <Text variant="sectionTitle" weight="semibold">
             {t('detail.managers.title')}

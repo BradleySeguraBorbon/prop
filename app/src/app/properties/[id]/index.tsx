@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 
 import { EmptyState, Header, IconAlertCircle, IconClock, IconHome, Screen } from '@/components/ui';
-import { useAuth } from '@/features/auth/AuthProvider';
 import { ManagementDetail } from '@/features/properties/components/ManagementDetail';
 import { usePropertyDetail } from '@/features/properties/hooks/usePropertyDetail';
 import { translateError } from '@/lib/errors';
@@ -18,7 +17,6 @@ export default function PropertyDetailScreen() {
   const { t } = useTranslation('properties');
   const { t: tCommon } = useTranslation();
   const { colors } = useTheme();
-  const { profile } = useAuth();
   const { data, error, isLoading, refetch } = usePropertyDetail(id);
 
   const header = <Header title={t('detail.title')} fallbackHref="/properties" />;
@@ -50,11 +48,10 @@ export default function PropertyDetailScreen() {
     );
   }
 
-  const isOwner = data.property.owner_id === profile?.id;
-  // Un gestor solo ve su propia asignación: si está activa, es miembro
-  const isManager = data.managers.active.length > 0 && !isOwner;
+  // Miembro: quien administra la propiedad o un gestor activo (un gestor solo ve su propia asignación)
+  const isMember = data.canManage || data.managers.active.length > 0;
 
-  if (!isOwner && !isManager) {
+  if (!isMember) {
     // PROVISIONAL: detalle público, ver Etapa 8 en docs/roadmap-app.md
     return (
       <Screen surface="card" header={header}>
@@ -73,7 +70,7 @@ export default function PropertyDetailScreen() {
           nextPayment={data.nextPayment}
           openTickets={data.openTickets}
           managers={data.managers}
-          isOwner={isOwner}
+          canManage={data.canManage}
           onChanged={refetch}
         />
       </ScrollView>

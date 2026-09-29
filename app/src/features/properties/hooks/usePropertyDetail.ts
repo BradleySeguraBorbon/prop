@@ -10,7 +10,7 @@ import { fetchPropertyDetail } from '../api';
 // Detalle de gestión: la propiedad, su contrato activo con el próximo cobro y el resumen de gestores
 export function usePropertyDetail(propertyId: string) {
   const fetcher = useCallback(async () => {
-    const { property, openTickets } = await fetchPropertyDetail(propertyId);
+    const { property, openTickets, canManage } = await fetchPropertyDetail(propertyId);
     if (!property) return null;
 
     const contract = property.contracts[0] ?? null;
@@ -18,6 +18,7 @@ export function usePropertyDetail(propertyId: string) {
 
     return {
       property,
+      canManage,
       contract,
       nextPayment,
       openTickets,
