@@ -77,6 +77,9 @@
     "MANAGER_NOT_GESTOR": "Esa cuenta no es de tipo gestor.",
     "INVITATION_RESPONSE_OWNER_FORBIDDEN": "Solo el gestor puede aceptar o rechazar la invitación.",
     "INVITATION_RESPONSE_STATUS_ONLY": "Al responder la invitación solo puedes cambiar su estado.",
-    "TICKET_TENANT_FIELD_FORBIDDEN": "Solo el propietario o un gestor pueden cambiar la prioridad o el responsable."
+    "TICKET_TENANT_FIELD_FORBIDDEN": "Solo el propietario o un gestor pueden cambiar la prioridad o el responsable.",
+    "UNAUTHORIZED": "Tu sesión expiró. Inicia sesión de nuevo.",
+    "VALIDATION_FAILED": "Revisa los datos e inténtalo de nuevo.",
+    "NOT_FOUND": "No encontramos lo que buscas."
   }
 }

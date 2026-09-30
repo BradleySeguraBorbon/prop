@@ -77,6 +77,9 @@
     "MANAGER_NOT_GESTOR": "That account is not a manager account.",
     "INVITATION_RESPONSE_OWNER_FORBIDDEN": "Only the manager can accept or decline the invitation.",
     "INVITATION_RESPONSE_STATUS_ONLY": "When responding to the invitation you can only change its status.",
-    "TICKET_TENANT_FIELD_FORBIDDEN": "Only the owner or a manager can change the priority or assignee."
+    "TICKET_TENANT_FIELD_FORBIDDEN": "Only the owner or a manager can change the priority or assignee.",
+    "UNAUTHORIZED": "Your session expired. Please sign in again.",
+    "VALIDATION_FAILED": "Check the information and try again.",
+    "NOT_FOUND": "We couldn't find what you're looking for."
   }
 }
