@@ -171,12 +171,13 @@ Publicar propiedades es gratis. La parte de pago (contratos, pagos, tickets, bit
 
 - **Catálogos reales** (`plans`, `property_manager_roles`, `admin_divisions`): van por migración.
 - **Divisiones territoriales.** `admin_divisions` es un catálogo genérico por país (`country_code`, `level`, `code`, `name`, `parent_id`). En Costa Rica, los niveles 1, 2 y 3 son provincia, cantón y distrito, con los códigos oficiales del IGN. Agregar un país es insertar sus filas en una migración nueva; el nombre de cada nivel lo traduce la app. Cada `locations` guarda la división elegida en `admin_division_id` y conserva los campos de texto como copia legible de la dirección.
-- **Datos de prueba**: [supabase/scripts/seed_test_data.sql](supabase/scripts/seed_test_data.sql) crea 4 cuentas, una suscripción Pro anual para el propietario y algunas ubicaciones de la Zona Sur. Se ejecuta una vez en el SQL Editor y no duplica datos si se repite. No es una migración: no debe llegar a producción.
+- **Datos de prueba**: [supabase/scripts/seed_test_data.sql](supabase/scripts/seed_test_data.sql) crea 5 cuentas, una suscripción Pro anual para el propietario y algunas ubicaciones de la Zona Sur. Se ejecuta una vez en el SQL Editor y no duplica datos si se repite. No es una migración: no debe llegar a producción.
 
   | Correo | Rol |
   |---|---|
   | `propietario@prop.test` | propietario |
   | `inquilino@prop.test` | inquilino |
+  | `buscador@prop.test` | inquilino, sin contrato en ningún escenario |
   | `mantenimiento@prop.test` | gestor |
   | `coadmin@prop.test` | gestor |
 

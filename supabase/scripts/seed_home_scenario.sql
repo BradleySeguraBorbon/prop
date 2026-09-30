@@ -17,7 +17,8 @@
 --   inquilino@prop.test (contrato activo en Apartamento centro)
 --     Pestaña Contrato, "Pago atrasado", próximo pago el día 5 del mes
 --     siguiente, contador de 2 tickets y actividad reciente.
---     Para ver el inicio sin contrato, ver el bloque opcional al final.
+--     Para ver el inicio sin contrato, usar buscador@prop.test (no se toca
+--     en este escenario) o el bloque opcional al final.
 -- =====================================================================
 
 do $$

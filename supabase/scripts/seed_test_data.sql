@@ -7,6 +7,7 @@
 -- Cuentas creadas (contraseña: Prueba123!):
 --   propietario@prop.test    propietario
 --   inquilino@prop.test      inquilino
+--   buscador@prop.test       inquilino (nunca tiene contrato: ver el inicio sin contrato)
 --   mantenimiento@prop.test  gestor
 --   coadmin@prop.test        gestor
 -- =====================================================================
@@ -22,6 +23,7 @@ begin
     select * from (values
       ('propietario@prop.test',   'Bradley', 'Propietario', 'propietario'),
       ('inquilino@prop.test',     'Irene', 'Inquilina',     'inquilino'),
+      ('buscador@prop.test',      'Bruno', 'Buscador',      'inquilino'),
       ('mantenimiento@prop.test', 'Mario', 'Mantenimiento', 'gestor'),
       ('coadmin@prop.test',       'Carla', 'Coadmin',       'gestor')
     ) as t (email, name, last_name, role)
@@ -76,7 +78,7 @@ where not exists (
   select 1 from public.locations l where l.locality = t.locality
 );
 
--- Confirmación: las 4 cuentas con su rol
+-- Confirmación: las 5 cuentas con su rol
 select au.email, u.role
 from auth.users au
 join public.users u on u.id = au.id
