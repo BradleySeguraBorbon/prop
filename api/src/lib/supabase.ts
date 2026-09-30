@@ -1,0 +1,24 @@
+import { createClient } from '@supabase/supabase-js';
+
+import { env } from '../env.js';
+
+const serverAuth = { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false };
+
+/**
+ * Cliente compartido solo para verificar tokens. Reutilizarlo mantiene en caché
+ * las claves públicas (JWKS) del proyecto entre peticiones.
+ */
+export const supabaseAuth = createClient(env.SUPABASE_URL, env.SUPABASE_PUBLISHABLE_KEY, { auth: serverAuth });
+
+/**
+ * Cliente de una petición, con el JWT del usuario: RLS aplica igual que desde la app.
+ * Nunca se usa la secret key (service_role) en rutas con usuario; ver README raíz.
+ */
+export function supabaseForRequest(jwt: string) {
+  return createClient(env.SUPABASE_URL, env.SUPABASE_PUBLISHABLE_KEY, {
+    auth: serverAuth,
+    global: { headers: { Authorization: `Bearer ${jwt}` } },
+  });
+}
+
+export type RequestSupabase = ReturnType<typeof supabaseForRequest>;
