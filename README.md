@@ -16,7 +16,7 @@ prop/
 - **Cliente:** React Native + Expo
 - **Base de datos:** PostgreSQL en Supabase
 - **Auth y Storage:** Supabase
-- **API:** Express (por desarrollar)
+- **API:** Express + TypeScript
 
 ## Requisitos previos
 
@@ -131,7 +131,22 @@ Las políticas aplican igual desde la app y desde la API, porque ambas usan el J
 - [x] Aviso de pago del inquilino (estado `por_confirmar` y función `report_payment`)
 - [x] Datos semilla de catálogos (`plans`, `property_manager_roles`, `admin_divisions`)
 - [ ] Cliente en Expo
-- [ ] API en Express
+- [ ] API en Express: esqueleto listo (autenticación, errores y `/health`); los endpoints llegan con cada etapa
+
+## API
+
+La API de Express (`api/`) **solo hace lo que necesita secretos o servicios externos**: por ejemplo, geocodificación, la búsqueda con IA o el webhook de la pasarela de pago. Todo lo demás va directo a Supabase desde la app, protegido por RLS.
+
+- **Autenticación.** Es solo la de Supabase; la API no tiene login, usuarios ni tokens propios:
+  - la app manda en `Authorization: Bearer` el access token de su sesión;
+  - `requireAuth` lo verifica con `getClaims()` contra las claves públicas del proyecto;
+  - con ese mismo token crea el cliente de Supabase de la petición, así RLS aplica igual que desde la app.
+- **Sin `service_role`** en rutas con usuario. Solo se usará donde no hay usuario, como el webhook de pagos.
+- **Errores.** Mismo contrato que la base: `{ code, details }`, con el código en MAYÚSCULAS y los datos en JSON como texto. La app los traduce con `translateError`, y todo código nuevo necesita su traducción en `common`.
+  - Códigos base: `UNAUTHORIZED`, `VALIDATION_FAILED`, `NOT_FOUND` e `INTERNAL`.
+- **Entrada.** Se valida con zod mediante `validate(source, schema)`.
+
+Por ahora se corre local; el deploy está por definir. Cómo correrla: [api/README.md](api/README.md).
 
 ## Planes y acceso de pago
 

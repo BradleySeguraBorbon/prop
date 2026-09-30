@@ -50,11 +50,33 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
   - Migración `user_emails`: `get_user_emails` devuelve el correo con la misma visibilidad que el perfil (`can_view_user`), como el teléfono.
   - Accesos del detalle que dependen de otras etapas se ven pero no navegan: gestionar y crear contrato (11), tickets (14) y bitácora (12).
 
+## Preparación de Descubrimiento (en `develop`)
+
+- [x] **API de Express** (`api/`): esqueleto en TypeScript con `/health`.
+  - Autenticación con el token de Supabase (`requireAuth`, `getClaims`).
+  - Validación con zod y errores `{ code, details }` con el mismo contrato que la base.
+- [x] **Conexión de la app con la API:** `apiFetch` en `lib/api.ts`, con `EXPO_PUBLIC_API_URL`.
+  - Los errores de la API se traducen con `translateError`.
+  - Códigos nuevos: `UNAUTHORIZED`, `VALIDATION_FAILED`, `NOT_FOUND` y `NETWORK`.
+- [x] **Mapas:** `react-native-maps`, envuelto en `MapView` y `MapMarker` de `components/ui`, con Costa Rica como región inicial.
+- [ ] **Development build con clave propia de Google Maps.**
+  - Problema: en Expo Go para Android el mapa sale gris y sin imágenes. Google rechaza la clave de Maps que trae Expo Go ([expo#49323](https://github.com/expo/expo/issues/49323), SDK 57, sin solución). En iOS, Expo Go usa Apple Maps y no tiene el problema.
+  - Pasos:
+    - crear un proyecto en Google Cloud con "Maps SDK for Android" y facturación registrada;
+    - crear una clave restringida al paquete de Android y al SHA-1 del build;
+    - agregar el plugin `react-native-maps` en `app.json` con `androidGoogleMapsApiKey` y fijar `android.package`;
+    - compilar el development build (EAS o local) e instalarlo;
+    - usar `provider={PROVIDER_GOOGLE}` en `MapView`.
+  - Se adelanta el development build de la etapa 25. Desde ahí la app se prueba con ese build, no con Expo Go.
+  - Verificar el mapa en Android antes de crear `feat/discovery`.
+
 ## Descubrimiento (rama `feat/discovery`)
 
 - [ ] **Etapa 8 — Detalle público** en `properties/[id]` (misma ruta que el de gestión, con otra variante), para propiedades publicadas.
   - "Contactar propietario" abre un modal con los canales de contacto: WhatsApp (abre la app de WhatsApp con el teléfono) y correo (`get_user_emails`). La lista de canales es extensible.
-- [ ] **Etapa 9 — Búsqueda** `search`: una pantalla con selector entre lista y mapa; la búsqueda con IA va por la API. Conecta "Buscar" y "Mapa".
+- [ ] **Etapa 9 — Búsqueda** `search`: una pantalla con selector entre lista y mapa, con filtros. Conecta "Buscar" y "Mapa".
+  - Muestra "Seleccionar ubicación en mapa" en el formulario de propiedad, para guardar las coordenadas.
+  - La búsqueda con IA queda pendiente.
 - [ ] **Etapa 10 — Guardados** `(tabs)/saved`.
 
 ## Contrato y pagos (rama `feat/contracts`)
@@ -105,3 +127,6 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 - Agenda (inicio del gestor) se descarta; en su lugar va un acceso a Tickets.
 - El correo vive solo en `auth.users` y se lee con `get_user_emails`, con la misma visibilidad que el teléfono: el dueño de una propiedad publicada es contactable desde el catálogo.
 - El inquilino contacta al dueño por fuera de la app (WhatsApp o correo); el contrato lo crea el dueño buscando al inquilino por correo.
+- La API de Express solo hace lo que necesita secretos o servicios externos; lo demás va directo a Supabase con RLS. Usa la misma autenticación de Supabase. Por ahora corre local.
+- Mapas con `react-native-maps` en lugar de `expo-maps`. Se eligió porque funcionaba en Expo Go, pero en Android el mapa no carga ahí (ver la preparación de Descubrimiento). Por eso se adelanta el development build.
+- La búsqueda con IA queda pendiente, sin proveedor elegido.

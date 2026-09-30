@@ -72,7 +72,14 @@ Convenciones de componentes:
 - **Un hook por acción** en `features/<dominio>/hooks/` (`useLogin`, `useRegister`, `useSignOut`). La pantalla solo llama al hook y renderiza.
 - **Íconos:** Tabler Icons, los mismos de los mockups (`ti ti-eye` → `IconEye`). Cada uno se agrega en `components/ui/icons.ts` y se importa desde `@/components/ui`. ESLint impide importar el paquete completo, que pesa varios MB.
 - **Formularios:** `react-hook-form` + `zod`, con el esquema en `features/<dominio>/schemas.ts`. Los mensajes de error del esquema son claves de i18n (`'validation.required'`), y la pantalla los traduce con `useFieldError()` de `@/lib/forms`. Ejemplo completo: `(auth)/register.tsx`.
-- **Errores de la base:** se traducen con `translateError(error)` de `@/lib/errors`.
+- **Errores de la base y de la API:** se traducen con `translateError(error)` de `@/lib/errors`.
+- **API de Express:** se llama con `apiFetch(path, { method, query, body })` de `@/lib/api`, desde el `api.ts` de la feature.
+  - Manda el token de la sesión de Supabase y lanza los errores con la misma forma que la base.
+  - La URL sale de `EXPO_PUBLIC_API_URL`: en Expo Go es la IP de la PC, no `localhost` (ver [api/README.md](../api/README.md)).
+  - Solo se usa para lo que la API resuelve (secretos o servicios externos); lo demás va directo a Supabase.
+- **Mapas:** `MapView` y `MapMarker` de `@/components/ui`, que envuelven `react-native-maps`. Las features no importan la librería directamente.
+  - En Android no se ven en Expo Go: el mapa sale gris.
+  - Hace falta el development build con clave propia de Google Maps (pendiente; ver [docs/roadmap-app.md](../docs/roadmap-app.md)).
 - **Sesión:** `useAuth()` de `features/auth/AuthProvider` devuelve `session` y `profile`, con el rol. Los guards de `src/app/_layout.tsx` redirigen solos al entrar o salir; ninguna pantalla navega manualmente tras el login.
 
 ## Idiomas (i18n)
@@ -129,7 +136,7 @@ Permisos: `contrato`, `pagos` y `tickets` son los del subrol del gestor. El prop
 
 | Pantalla | Ruta | Mockup | Quién |
 |---|---|---|---|
-| Búsqueda (lista y mapa) | `search` | `prop_busqueda`, `prop_busqueda_mapa` | Inquilino. Una pantalla con un selector entre lista y mapa. La búsqueda con IA va por la API |
+| Búsqueda (lista y mapa) | `search` | `prop_busqueda`, `prop_busqueda_mapa` | Inquilino. Una pantalla con un selector entre lista y mapa. La búsqueda con IA queda pendiente |
 | Detalle de propiedad | `properties/[id]` | `prop_detalle_propiedad` | Cualquiera, para propiedades publicadas. "Contactar propietario" abre un modal con los canales de contacto (ver abajo) |
 | Guardados | `(tabs)/saved` | `prop_lista_favoritos` | Inquilino |
 
