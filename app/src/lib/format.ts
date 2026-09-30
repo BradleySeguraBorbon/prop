@@ -13,9 +13,11 @@ export function useFormatters() {
   const toDate = (value: Date | string) => (typeof value === 'string' ? parseISODate(value) : value);
 
   return {
-    /** Colones sin decimales: ₡220 000 */
-    currency: (amount: number) =>
-      new Intl.NumberFormat(locale, { style: 'currency', currency: 'CRC', maximumFractionDigits: 0 }).format(amount),
+    /**
+     * Colones sin decimales: ₡220 000 / ₡220,000. El símbolo se agrega aquí: con
+     * style 'currency', Hermes en Android muestra "CRC" o "₡" según los datos del teléfono.
+     */
+    currency: (amount: number) => `₡${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(amount)}`,
 
     /** Día y mes: "5 de septiembre" / "September 5" */
     dayMonth: (value: Date | string) =>
@@ -24,6 +26,14 @@ export function useFormatters() {
     /** Día y mes abreviado: "5 sept" / "Sep 5" */
     shortDate: (value: Date | string) =>
       new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }).format(toDate(value)),
+
+    /** Día, mes abreviado y año: "5 sept 2026" / "Sep 5, 2026" */
+    mediumDate: (value: Date | string) =>
+      new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(toDate(value)),
+
+    /** Mes abreviado y año: "ene 2026" / "Jan 2026" */
+    shortMonthYear: (value: Date | string) =>
+      new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' }).format(toDate(value)),
 
     /** Mes y año de un "YYYY-MM": "julio de 2026" / "July 2026" */
     month: (yearMonth: string) =>

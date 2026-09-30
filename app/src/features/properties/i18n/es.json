@@ -1,0 +1,154 @@
+{
+  "status": {
+    "inactiva": "Sin publicar",
+    "publicada": "Publicada",
+    "ocupada": "Ocupada",
+    "pausada": "Pausada"
+  },
+  "badge": {
+    "overdue": "Pago atrasado",
+    "tickets_one": "{{count}} ticket",
+    "tickets_other": "{{count}} tickets",
+    "upToDate": "Al día",
+    "available": "Disponible",
+    "clear": "Sin pendientes"
+  },
+  "panel": {
+    "loadError": "No se pudieron cargar las propiedades",
+    "emptyFilter": "No hay propiedades con este filtro.",
+    "perMonth": "{{price}}/mes",
+    "actions": {
+      "contract": "Contrato",
+      "tickets": "Tickets"
+    },
+    "owner": {
+      "eyebrow": "Tus propiedades",
+      "title_one": "{{count}} unidad registrada",
+      "title_other": "{{count}} unidades registradas",
+      "publish": "Publicar propiedad",
+      "stats": {
+        "occupied": "Ocupadas",
+        "available": "Disponibles",
+        "income": "Ingreso/mes"
+      },
+      "filters": {
+        "all": "Todas",
+        "occupied": "Ocupadas",
+        "available": "Disponibles"
+      },
+      "empty": {
+        "title": "Aún no tienes propiedades",
+        "message": "Publica tu primera propiedad. Publicar es gratis."
+      }
+    },
+    "manager": {
+      "eyebrow": "Propiedades asignadas",
+      "title_one": "{{count}} a tu cargo",
+      "title_other": "{{count}} a tu cargo",
+      "stats": {
+        "open": "Abiertos",
+        "inProgress": "En progreso",
+        "visitsToday": "Visitas hoy"
+      },
+      "filters": {
+        "all": "Todas",
+        "withTickets": "Con tickets",
+        "clear": "Sin pendientes"
+      },
+      "empty": {
+        "title": "Aún no tienes propiedades a cargo",
+        "message": "Cuando un propietario te invite, verás la invitación aquí."
+      }
+    }
+  },
+  "invitations": {
+    "title": "Invitaciones pendientes",
+    "from": "Te invita {{name}}",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "inactive": "Esta propiedad no tiene un plan activo: podrás responder cuando el propietario lo active."
+  },
+  "types": {
+    "apartamento": "Apartamento",
+    "casa": "Casa",
+    "cuarto": "Cuarto"
+  },
+  "location": {
+    "levels": {
+      "CR": {
+        "1": "Provincia",
+        "2": "Cantón",
+        "3": "Distrito"
+      }
+    },
+    "choose": "Elige {{level}}"
+  },
+  "form": {
+    "newTitle": "Publicar propiedad",
+    "editTitle": "Editar propiedad",
+    "publish": "Publicar propiedad",
+    "save": "Guardar cambios",
+    "photos": "Fotos",
+    "addMainPhoto": "Agregar foto principal",
+    "changeMainPhoto": "Cambiar foto principal",
+    "addPhotos": "Agregar fotos",
+    "makeMainPhoto": "Usar como foto principal",
+    "removePhoto": "Quitar foto {{number}}",
+    "removeMainPhoto": "Quitar principal",
+    "title": "Título",
+    "titlePlaceholder": "Apartamento Vista Sur",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Describe la propiedad: distribución, muebles incluidos, cercanías…",
+    "type": "Tipo de propiedad",
+    "capacity": "Capacidad",
+    "people_one": "{{count}} persona",
+    "people_other": "{{count}} personas",
+    "monthlyPrice": "Precio mensual",
+    "location": "Ubicación",
+    "addressLine": "Dirección exacta",
+    "addressLinePlaceholder": "Señas, calle, número de casa u otras referencias",
+    "publication": "Estado de publicación",
+    "publishedOn": "Publicada y visible",
+    "publishedOff": "Pausada, no visible",
+    "occupiedHint": "Tiene un contrato activo: no aparece en el catálogo.",
+    "photosFailed": {
+      "title": "Algunas fotos no se subieron",
+      "message_one": "{{count}} foto no se pudo subir. Puedes agregarla desde Editar.",
+      "message_other": "{{count}} fotos no se pudieron subir. Puedes agregarlas desde Editar."
+    }
+  },
+  "detail": {
+    "title": "Detalle de propiedad",
+    "loadError": "No se pudo cargar la propiedad",
+    "notFound": "Esta propiedad no existe o no tienes acceso.",
+    "featured": "Destacada",
+    "showMore": "Ver más",
+    "showLess": "Ver menos",
+    "perMonth": "/mes",
+    "edit": "Editar propiedad",
+    "publish": "Publicar",
+    "unpublish": "Despublicar",
+    "contract": {
+      "title": "Contrato actual",
+      "tenantSince": "Inquilino desde {{date}}",
+      "active": "Activo",
+      "nextPayment": "Próximo pago",
+      "endsOn": "Vence contrato",
+      "none": "Sin pagos próximos",
+      "noEnd": "Sin fecha de fin",
+      "manage": "Gestionar contrato",
+      "empty": "Esta propiedad no tiene un contrato activo.",
+      "create": "Crear contrato"
+    },
+    "managers": {
+      "title": "Gestores",
+      "summary": "{{active}} activos · {{pending}} pendientes",
+      "hint": "Toca para administrarlos",
+      "empty": "Sin gestores",
+      "emptyHint": "Invita a alguien para que atienda los tickets o el contrato"
+    },
+    "openTickets_one": "{{count}} ticket abierto",
+    "openTickets_other": "{{count}} tickets abiertos",
+    "logbook": "Ver bitácora del contrato"
+  }
+}

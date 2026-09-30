@@ -37,19 +37,31 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 
 ## Propiedades (rama `feat/properties`)
 
-- [ ] **Etapa 5 — Panel de propiedades** `(tabs)/properties`: variante del propietario (las suyas) y del gestor (las asignadas).
-- [ ] **Etapa 6 — Publicar y editar.** Publicar `properties/new` (gratis, sin plan) y editar `properties/[id]/edit` (solo el dueño). Conecta "Publicar" del inicio.
-- [ ] **Etapa 7 — Detalle de gestión y gestores.** Variante de gestión de `properties/[id]` y `properties/[id]/managers`, con invitación por correo mediante `find_user_by_email`.
+- [x] **Etapa 5 — Panel de propiedades** `(tabs)/properties`: variante del propietario (las suyas) y del gestor (las asignadas).
+  - El gestor responde ahí sus invitaciones pendientes (aceptar o rechazar); el pendiente "Invitaciones" de su inicio indica que se responden en Propiedades.
+  - Migración `invited_manager_property_access`: el gestor con invitación pendiente ve la propiedad que lo invita, aunque no esté publicada.
+  - Componentes compartidos nuevos en `components/ui`: `Badge`, `FilterTabs` y `Fab`.
+- [x] **Etapa 6 — Publicar y editar.** Publicar `properties/new` (gratis, sin plan) y editar `properties/[id]/edit` (solo el dueño). Conecta "Publicar" del inicio.
+  - Migración `admin_divisions`: catálogo genérico de divisiones territoriales por país, con la división oficial de Costa Rica (IGN). El formulario elige provincia, cantón y distrito de ahí.
+  - Fotos comprimidas y redimensionadas antes de subirlas (`expo-image-picker` y `expo-image-manipulator`, hasta 1600 px de ancho), más una miniatura de 480 px que usan las listas.
+  - Componentes compartidos nuevos: `Sheet` (hoja inferior), `SelectField`, `ChipSelect`, `Stepper` y `SwitchRow`.
+  - "Seleccionar ubicación en mapa" queda oculto hasta la Etapa 9.
+- [x] **Etapa 7 — Detalle de gestión y gestores.** Variante de gestión de `properties/[id]` y `properties/[id]/managers`, con invitación por correo mediante `find_user_by_email`.
+  - Migración `user_emails`: `get_user_emails` devuelve el correo con la misma visibilidad que el perfil (`can_view_user`), como el teléfono.
+  - Accesos del detalle que dependen de otras etapas se ven pero no navegan: gestionar y crear contrato (11), tickets (14) y bitácora (12).
 
 ## Descubrimiento (rama `feat/discovery`)
 
 - [ ] **Etapa 8 — Detalle público** en `properties/[id]` (misma ruta que el de gestión, con otra variante), para propiedades publicadas.
+  - "Contactar propietario" abre un modal con los canales de contacto: WhatsApp (abre la app de WhatsApp con el teléfono) y correo (`get_user_emails`). La lista de canales es extensible.
 - [ ] **Etapa 9 — Búsqueda** `search`: una pantalla con selector entre lista y mapa; la búsqueda con IA va por la API. Conecta "Buscar" y "Mapa".
 - [ ] **Etapa 10 — Guardados** `(tabs)/saved`.
 
 ## Contrato y pagos (rama `feat/contracts`)
 
 - [ ] **Etapa 11 — Gestión de contrato** `contracts/[id]`, con los modales de editar detalles y agregar evento, y la pestaña Contrato del inquilino. Aviso "Esta propiedad no tiene un plan activo" en lugar del error de RLS.
+  - Crear contrato desde el detalle de gestión de la propiedad (hoy no hay pantalla): se busca al inquilino por correo con `find_user_by_email(correo, 'inquilino')`.
+  - Al crear o finalizar un contrato, la propiedad debe pasar a `ocupada` o volver a estar disponible. Hoy nada lo hace; el panel y el inicio leen ese estado. Va como trigger, según la regla de la base.
 - [ ] **Etapa 12 — Bitácora** `contracts/[id]/logbook`, reutilizando las traducciones por `event_code` del namespace `contracts`.
 - [ ] **Etapa 13 — Seguimiento de pagos** `contracts/[id]/payments`: registrar, confirmar o rechazar con `pagos`; el inquilino solo avisa un pago (`report_payment`). Conecta "Ver pagos".
 
@@ -91,3 +103,5 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 - Textos en `es`, con tuteo, y en `en`.
 - Los accesos rápidos del inicio son genéricos y reemplazables: los de los mockups son solo una referencia inicial.
 - Agenda (inicio del gestor) se descarta; en su lugar va un acceso a Tickets.
+- El correo vive solo en `auth.users` y se lee con `get_user_emails`, con la misma visibilidad que el teléfono: el dueño de una propiedad publicada es contactable desde el catálogo.
+- El inquilino contacta al dueño por fuera de la app (WhatsApp o correo); el contrato lo crea el dueño buscando al inquilino por correo.

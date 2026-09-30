@@ -1,4 +1,4 @@
-import { forwardRef, useState } from 'react';
+import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
@@ -15,9 +15,10 @@ type TextFieldProps = TextInputProps & {
   prefix?: string;
 };
 
-// Con secureTextEntry muestra el botón para ver u ocultar la contraseña
+// Con secureTextEntry muestra el botón para ver u ocultar la contraseña.
+// Tocar cualquier parte del recuadro enfoca el campo, no solo el texto.
 export const TextField = forwardRef<TextInput, TextFieldProps>(function TextField(
-  { label, error, prefix, secureTextEntry, onFocus, onBlur, ...props },
+  { label, error, prefix, secureTextEntry, multiline, style, onFocus, onBlur, ...props },
   ref,
 ) {
   const { t } = useTranslation();
@@ -26,24 +27,31 @@ export const TextField = forwardRef<TextInput, TextFieldProps>(function TextFiel
   const [focused, setFocused] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const RevealIcon = revealed ? IconEyeOff : IconEye;
+  const inputRef = useRef<TextInput>(null);
+  useImperativeHandle(ref, () => inputRef.current as TextInput);
 
   return (
     <View style={styles.container}>
       <Text variant="bodySmall" weight="medium" color={colors.text.secondary}>
         {label}
       </Text>
-      <View style={[styles.field, focused && styles.focused, !!error && styles.invalid]}>
+      <Pressable
+        accessible={false}
+        onPress={() => inputRef.current?.focus()}
+        style={[styles.field, multiline && styles.multilineField, focused && styles.focused, !!error && styles.invalid]}
+      >
         {prefix ? (
           <Text variant="bodyLarge" color={colors.text.muted} style={styles.prefix}>
             {prefix}
           </Text>
         ) : null}
         <TextInput
-          ref={ref}
+          ref={inputRef}
           accessibilityLabel={label}
           placeholderTextColor={colors.text.mutedIcon}
           secureTextEntry={secureTextEntry && !revealed}
-          style={styles.input}
+          multiline={multiline}
+          style={[styles.input, style]}
           onFocus={(event) => {
             setFocused(true);
             onFocus?.(event);
@@ -64,7 +72,7 @@ export const TextField = forwardRef<TextInput, TextFieldProps>(function TextFiel
             <RevealIcon size={20} color={colors.text.muted} />
           </Pressable>
         ) : null}
-      </View>
+      </Pressable>
       {error ? (
         <Text variant="bodySmall" color={colors.semantic.danger.solid}>
           {error}
@@ -87,6 +95,8 @@ const createStyles = ({ colors }: Theme) =>
       borderColor: colors.border.default,
       backgroundColor: colors.surface.card,
     },
+    // El texto de varias líneas empieza arriba, no centrado
+    multilineField: { alignItems: 'flex-start' },
     focused: { borderColor: colors.brand[500] },
     invalid: { borderColor: colors.semantic.danger.solid },
     prefix: { marginRight: 8 },

@@ -1,0 +1,50 @@
+{
+  "title": "Gestores",
+  "loadError": "No se pudieron cargar los gestores",
+  "counts": {
+    "active_one": "{{count}} activo",
+    "active_other": "{{count}} activos",
+    "pending_one": "{{count}} pendiente",
+    "pending_other": "{{count}} pendientes"
+  },
+  "status": {
+    "pendiente": "Pendiente",
+    "activo": "Activo",
+    "rechazado": "Rechazado",
+    "revocado": "Revocado"
+  },
+  "receivesTickets": "Recibe los tickets",
+  "invitedOn": "Invitado el {{date}}",
+  "role": "Subrol",
+  "roleDescriptions": {
+    "mantenimiento": "Atiende los tickets de la propiedad. Ve el contrato en solo lectura.",
+    "coadministrador": "Además gestiona los pagos y edita los detalles del contrato."
+  },
+  "inactivePlan": "Esta propiedad no tiene un plan activo: solo puedes quitar el acceso.",
+  "empty": {
+    "title": "Aún no hay gestores",
+    "message": "Invita a un gestor para que atienda los tickets o administre el contrato."
+  },
+  "invite": {
+    "title": "Invitar gestor",
+    "hint": "Busca la cuenta de gestor por su correo exacto.",
+    "email": "Correo del gestor",
+    "emailPlaceholder": "gestor@correo.com",
+    "search": "Buscar",
+    "submit": "Enviar invitación",
+    "notFound": "No encontramos una cuenta de gestor con ese correo.",
+    "alreadyAssigned": "Esa persona ya es gestora de esta propiedad o tiene una invitación pendiente.",
+    "inactivePlan": "Para invitar gestores, la propiedad debe estar incluida en tu plan activo. Podrás elegir qué propiedades incluir desde Planes."
+  },
+  "edit": {
+    "receivesTickets": "Recibe los tickets nuevos",
+    "receivesTicketsHint": "Se le asignan al crearse; si no, quedan sin responsable.",
+    "save": "Guardar",
+    "remove": "Quitar acceso",
+    "removeConfirm": {
+      "title": "¿Quitar el acceso?",
+      "message": "Dejará de ver y atender esta propiedad. Puedes volver a invitarlo después.",
+      "cancel": "Cancelar"
+    }
+  }
+}

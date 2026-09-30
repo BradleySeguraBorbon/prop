@@ -118,7 +118,9 @@ Las políticas aplican igual desde la app y desde la API, porque ambas usan el J
   - el inquilino no cambia la prioridad ni el responsable de su ticket.
 - **Funciones para acciones parciales.** El aviso de pago del inquilino entra por `report_payment` y no por un `update`.
 - **Búsqueda de cuentas.** Para invitar a un gestor o crear un contrato se usa `find_user_by_email(correo, rol)`, que solo devuelve datos básicos de coincidencias exactas.
+- **Correo.** Vive solo en `auth.users`, sin copia en `public.users`. `get_user_emails(ids)` lo devuelve para los usuarios que `can_view_user` permite ver (la misma visibilidad que el teléfono) y omite los demás.
 - **Catálogo público.** Sin sesión (`anon`) se ven las propiedades publicadas, sus fotos, su ubicación y el perfil del dueño.
+- **Invitaciones.** El gestor con una invitación pendiente ve la propiedad que lo invita y a su dueño (`can_view_property` y `can_view_user`), para decidir si acepta. Sus permisos siguen exigiendo la asignación activa.
 
 ## Estado actual
 
@@ -127,7 +129,7 @@ Las políticas aplican igual desde la app y desde la API, porque ambas usan el J
 - [x] Modelo de gestores por propiedad y triggers de bitácora
 - [x] Políticas RLS de las tablas
 - [x] Aviso de pago del inquilino (estado `por_confirmar` y función `report_payment`)
-- [ ] Datos semilla (`plans`, `locations`, `property_manager_roles`)
+- [x] Datos semilla de catálogos (`plans`, `property_manager_roles`, `admin_divisions`)
 - [ ] Cliente en Expo
 - [ ] API en Express
 
@@ -152,7 +154,8 @@ Publicar propiedades es gratis. La parte de pago (contratos, pagos, tickets, bit
 
 ## Datos semilla y pruebas
 
-- **Catálogos reales** (`plans`, `property_manager_roles`): van por migración.
+- **Catálogos reales** (`plans`, `property_manager_roles`, `admin_divisions`): van por migración.
+- **Divisiones territoriales.** `admin_divisions` es un catálogo genérico por país (`country_code`, `level`, `code`, `name`, `parent_id`). En Costa Rica, los niveles 1, 2 y 3 son provincia, cantón y distrito, con los códigos oficiales del IGN. Agregar un país es insertar sus filas en una migración nueva; el nombre de cada nivel lo traduce la app. Cada `locations` guarda la división elegida en `admin_division_id` y conserva los campos de texto como copia legible de la dirección.
 - **Datos de prueba**: [supabase/scripts/seed_test_data.sql](supabase/scripts/seed_test_data.sql) crea 4 cuentas, una suscripción Pro anual para el propietario y algunas ubicaciones de la Zona Sur. Se ejecuta una vez en el SQL Editor y no duplica datos si se repite. No es una migración: no debe llegar a producción.
 
   | Correo | Rol |
@@ -174,7 +177,7 @@ Publicar propiedades es gratis. La parte de pago (contratos, pagos, tickets, bit
 
 Dos buckets públicos en lectura, con escritura restringida por políticas:
 
-- `property-photos/{property_id}/{archivo}`
+- `property-photos/{property_id}/{archivo}`: cada foto va con su miniatura, `{archivo}-thumb.jpg` (unos 480 px), que es la que descargan las listas. La tabla `property_photos` guarda solo la URL de la original.
 - `profile-photos/{user_id}/{archivo}`
 
 Y uno privado, cuyo contenido se sirve con URLs firmadas:

@@ -6,9 +6,10 @@ import { Text } from './Text';
 
 /**
  * primary / secondary / text: sobre fondos claros.
+ * danger: acción destructiva secundaria (ej. quitar acceso).
  * onBrand / onBrandSubtle: sobre fondo sólido de marca (ej. bienvenida).
  */
-type Variant = 'primary' | 'secondary' | 'text' | 'onBrand' | 'onBrandSubtle';
+type Variant = 'primary' | 'secondary' | 'danger' | 'text' | 'onBrand' | 'onBrandSubtle';
 
 type ButtonProps = Omit<PressableProps, 'style' | 'children'> & {
   label: string;
@@ -25,6 +26,7 @@ export function Button({ label, variant = 'primary', loading = false, disabled, 
   const textColor = {
     primary: colors.text.onBrand,
     secondary: colors.text.link,
+    danger: colors.priority.high.text,
     text: colors.text.link,
     onBrand: colors.brand[700],
     onBrandSubtle: colors.text.onBrand,
@@ -66,6 +68,7 @@ const createStyles = ({ colors, shadows }: Theme) =>
     },
     primary: { backgroundColor: colors.brand[500], boxShadow: shadows.chip },
     secondary: { backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.default },
+    danger: { backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.accent.warmCoral },
     text: { minHeight: 36, backgroundColor: 'transparent' },
     onBrand: { backgroundColor: colors.surface.card },
     onBrandSubtle: { backgroundColor: colors.overlayOnBrand.medium },

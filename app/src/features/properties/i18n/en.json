@@ -1,0 +1,154 @@
+{
+  "status": {
+    "inactiva": "Unpublished",
+    "publicada": "Published",
+    "ocupada": "Occupied",
+    "pausada": "Paused"
+  },
+  "badge": {
+    "overdue": "Overdue payment",
+    "tickets_one": "{{count}} ticket",
+    "tickets_other": "{{count}} tickets",
+    "upToDate": "Up to date",
+    "available": "Available",
+    "clear": "All clear"
+  },
+  "panel": {
+    "loadError": "Couldn't load your properties",
+    "emptyFilter": "No properties match this filter.",
+    "perMonth": "{{price}}/month",
+    "actions": {
+      "contract": "Contract",
+      "tickets": "Tickets"
+    },
+    "owner": {
+      "eyebrow": "Your properties",
+      "title_one": "{{count}} unit listed",
+      "title_other": "{{count}} units listed",
+      "publish": "List a property",
+      "stats": {
+        "occupied": "Occupied",
+        "available": "Available",
+        "income": "Income/month"
+      },
+      "filters": {
+        "all": "All",
+        "occupied": "Occupied",
+        "available": "Available"
+      },
+      "empty": {
+        "title": "You don't have any properties yet",
+        "message": "List your first property. Listing is free."
+      }
+    },
+    "manager": {
+      "eyebrow": "Assigned properties",
+      "title_one": "{{count}} in your care",
+      "title_other": "{{count}} in your care",
+      "stats": {
+        "open": "Open",
+        "inProgress": "In progress",
+        "visitsToday": "Visits today"
+      },
+      "filters": {
+        "all": "All",
+        "withTickets": "With tickets",
+        "clear": "All clear"
+      },
+      "empty": {
+        "title": "No properties in your care yet",
+        "message": "When an owner invites you, you'll see the invitation here."
+      }
+    }
+  },
+  "invitations": {
+    "title": "Pending invitations",
+    "from": "Invited by {{name}}",
+    "accept": "Accept",
+    "reject": "Decline",
+    "inactive": "This property doesn't have an active plan: you can respond once the owner activates it."
+  },
+  "types": {
+    "apartamento": "Apartment",
+    "casa": "House",
+    "cuarto": "Room"
+  },
+  "location": {
+    "levels": {
+      "CR": {
+        "1": "Province",
+        "2": "Canton",
+        "3": "District"
+      }
+    },
+    "choose": "Choose a {{level}}"
+  },
+  "form": {
+    "newTitle": "List a property",
+    "editTitle": "Edit property",
+    "publish": "List property",
+    "save": "Save changes",
+    "photos": "Photos",
+    "addMainPhoto": "Add main photo",
+    "changeMainPhoto": "Change main photo",
+    "addPhotos": "Add photos",
+    "makeMainPhoto": "Use as main photo",
+    "removePhoto": "Remove photo {{number}}",
+    "removeMainPhoto": "Remove main",
+    "title": "Title",
+    "titlePlaceholder": "South View Apartment",
+    "description": "Description",
+    "descriptionPlaceholder": "Describe the property: layout, furniture included, what's nearby…",
+    "type": "Property type",
+    "capacity": "Capacity",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} people",
+    "monthlyPrice": "Monthly price",
+    "location": "Location",
+    "addressLine": "Exact address",
+    "addressLinePlaceholder": "Directions, street, house number or other landmarks",
+    "publication": "Listing status",
+    "publishedOn": "Listed and visible",
+    "publishedOff": "Paused, not visible",
+    "occupiedHint": "It has an active contract: it doesn't appear in the catalog.",
+    "photosFailed": {
+      "title": "Some photos weren't uploaded",
+      "message_one": "{{count}} photo couldn't be uploaded. You can add it from Edit.",
+      "message_other": "{{count}} photos couldn't be uploaded. You can add them from Edit."
+    }
+  },
+  "detail": {
+    "title": "Property details",
+    "loadError": "Couldn't load the property",
+    "notFound": "This property doesn't exist or you don't have access.",
+    "featured": "Featured",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "perMonth": "/month",
+    "edit": "Edit property",
+    "publish": "List",
+    "unpublish": "Unlist",
+    "contract": {
+      "title": "Current contract",
+      "tenantSince": "Tenant since {{date}}",
+      "active": "Active",
+      "nextPayment": "Next payment",
+      "endsOn": "Contract ends",
+      "none": "No upcoming payments",
+      "noEnd": "No end date",
+      "manage": "Manage contract",
+      "empty": "This property doesn't have an active contract.",
+      "create": "Create contract"
+    },
+    "managers": {
+      "title": "Managers",
+      "summary": "{{active}} active · {{pending}} pending",
+      "hint": "Tap to manage them",
+      "empty": "No managers",
+      "emptyHint": "Invite someone to handle tickets or the contract"
+    },
+    "openTickets_one": "{{count}} open ticket",
+    "openTickets_other": "{{count}} open tickets",
+    "logbook": "View contract logbook"
+  }
+}

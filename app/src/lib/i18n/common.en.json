@@ -7,7 +7,12 @@
     "retry": "Retry",
     "signOut": "Sign out",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "close": "Close",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "edit": "Edit",
+    "delete": "Delete"
   },
   "tabs": {
     "home": "Home",
@@ -48,13 +53,19 @@
     "inquilino": "Tenant",
     "gestor": "Manager"
   },
+  "managerRoles": {
+    "mantenimiento": "Maintenance",
+    "coadministrador": "Co-manager"
+  },
   "validation": {
     "required": "This field is required",
     "invalidEmail": "Enter a valid email",
     "passwordMin": "Password must be at least {{min}} characters",
     "passwordsMismatch": "Passwords don't match",
     "invalidPhone": "Enter an 8-digit phone number",
-    "acceptTerms": "You must accept the terms to continue"
+    "acceptTerms": "You must accept the terms to continue",
+    "positiveAmount": "Enter an amount greater than zero",
+    "location": "Complete the location"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

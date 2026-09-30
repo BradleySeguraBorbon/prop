@@ -89,6 +89,15 @@ export const colors = {
     altMint: '#9FE1CB', // tono alterno — solo para variar miniaturas, no usar en UI funcional
   },
 
+  // Hoja inferior (modales de formulario): asa y fondo que oscurece la pantalla
+  sheet: {
+    handle: '#D3D1C7',
+    backdrop: 'rgba(5, 42, 47, 0.35)',
+  },
+
+  // Botones pequeños sobre una foto (ej. quitar una miniatura)
+  overlayOnPhoto: 'rgba(15, 34, 38, 0.5)',
+
   // Overlays sobre fondo sólido de marca (stats en hero cards)
   overlayOnBrand: {
     subtle: 'rgba(255,255,255,0.15)',
