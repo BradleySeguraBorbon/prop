@@ -1,56 +1,23 @@
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { translateError } from '@/lib/errors';
 
-import { findManagerByEmail, inviteManager, type Assignment, type FoundManager, type ManagerRole } from '../api';
+import { inviteManager, type Assignment, type ManagerRole } from '../api';
 
 /**
- * Buscar un gestor por correo e invitarlo. `assignments` son las asignaciones
- * actuales de la propiedad: sirven para avisar si ya está y para reinvitar.
+ * Invitar a un gestor ya encontrado por correo. `assignments` son las
+ * asignaciones actuales de la propiedad: si ya tuvo una, se reutiliza.
  */
 export function useInviteManager(propertyId: string, assignments: Assignment[], onDone: () => void) {
-  const { t } = useTranslation('managers');
-  const [found, setFound] = useState<FoundManager | null>(null);
-  const [isSearching, setIsSearching] = useState(false);
   const [isInviting, setIsInviting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  function reset() {
-    setFound(null);
-    setError(null);
-  }
-
-  async function search(email: string) {
-    setIsSearching(true);
-    reset();
-    try {
-      const manager = await findManagerByEmail(email);
-      if (!manager) {
-        setError(t('invite.notFound'));
-        return;
-      }
-      const current = assignments.find((assignment) => assignment.manager_id === manager.id);
-      if (current?.status === 'activo' || current?.status === 'pendiente') {
-        setError(t('invite.alreadyAssigned'));
-        return;
-      }
-      setFound(manager);
-    } catch (reason) {
-      setError(translateError(reason));
-    } finally {
-      setIsSearching(false);
-    }
-  }
-
-  async function invite(role: ManagerRole) {
-    if (!found) return;
+  async function invite(managerId: string, role: ManagerRole) {
     setIsInviting(true);
     setError(null);
     try {
-      const previous = assignments.find((assignment) => assignment.manager_id === found.id);
-      await inviteManager(propertyId, found.id, role, previous?.id);
-      reset();
+      const previous = assignments.find((assignment) => assignment.manager_id === managerId);
+      await inviteManager(propertyId, managerId, role, previous?.id);
       onDone();
     } catch (reason) {
       setError(translateError(reason));
@@ -59,5 +26,5 @@ export function useInviteManager(propertyId: string, assignments: Assignment[], 
     }
   }
 
-  return { found, search, invite, reset, isSearching, isInviting, error };
+  return { invite, isInviting, error, clearError: () => setError(null) };
 }
