@@ -96,13 +96,13 @@ export function TenantHome({ contract }: { contract: ActiveContract }) {
             </View>
           </HeroCard>
 
-          {/* Tickets, Bitácora, Reseñas y Buscar se conectan cuando existan sus pantallas */}
+          {/* Tickets, Bitácora y Reseñas se conectan cuando existan sus pantallas */}
           <QuickActions
             actions={[
               { key: 'tickets', icon: IconTool, label: t('quickActions.tickets'), badge: data.openTickets, badgeTone: 'alert' },
               { key: 'logbook', icon: IconClock, label: t('quickActions.logbook') },
               { key: 'reviews', icon: IconStar, label: t('quickActions.reviews') },
-              { key: 'search', icon: IconSearch, label: t('quickActions.search'), neutral: true },
+              { key: 'search', icon: IconSearch, label: t('quickActions.search'), neutral: true, onPress: () => router.push('/search') },
             ]}
           />
 

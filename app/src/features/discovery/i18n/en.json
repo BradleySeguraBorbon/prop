@@ -15,5 +15,45 @@
       "whatsapp": "WhatsApp",
       "email": "Email"
     }
+  },
+  "search": {
+    "title": "Search properties",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "list": "List",
+    "map": "Map",
+    "perMonth": "{{price}}/mo",
+    "loadError": "The search couldn't be loaded",
+    "empty": {
+      "title": "No results",
+      "message": "There are no published properties yet.",
+      "withFilters": "No property matches these filters. Try different ones."
+    }
+  },
+  "filters": {
+    "apply": "Apply",
+    "clear": "Clear",
+    "clearAll": "Clear filters",
+    "zone": {
+      "label": "Area",
+      "title": "Area"
+    },
+    "price": {
+      "label": "Price",
+      "title": "Monthly price",
+      "min": "Minimum",
+      "max": "Maximum"
+    },
+    "type": {
+      "label": "Type",
+      "title": "Property type",
+      "all": "All"
+    },
+    "capacity": {
+      "label": "Capacity",
+      "title": "Minimum capacity",
+      "value_one": "{{count}} person or more",
+      "value_other": "{{count}} people or more"
+    }
   }
 }

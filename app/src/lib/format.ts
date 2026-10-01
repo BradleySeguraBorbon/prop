@@ -19,6 +19,17 @@ export function useFormatters() {
      */
     currency: (amount: number) => `₡${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(amount)}`,
 
+    /**
+     * Colones abreviados para espacios chicos (marcadores del mapa): ₡220k, ₡1,2M.
+     * Se arma a mano: la notación compacta de Intl no es confiable en Hermes.
+     */
+    compactCurrency: (amount: number) => {
+      const number = (value: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value);
+      if (amount >= 1_000_000) return `₡${number(amount / 1_000_000)}M`;
+      if (amount >= 1_000) return `₡${number(Math.round(amount / 1_000))}k`;
+      return `₡${number(amount)}`;
+    },
+
     /** Día y mes: "5 de septiembre" / "September 5" */
     dayMonth: (value: Date | string) =>
       new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(toDate(value)),

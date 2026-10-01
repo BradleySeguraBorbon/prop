@@ -1,4 +1,7 @@
+import type { MapBounds } from '@/components/ui';
 import { supabase } from '@/lib/supabase';
+
+import { zoneDivision, type SearchFilters } from './search';
 
 /**
  * Detalle público: una propiedad publicada con sus fotos, ubicación y dueño.
@@ -29,3 +32,35 @@ export async function fetchOwnerEmail(ownerId: string): Promise<string | null> {
   if (error) throw error;
   return data[0]?.email ?? null;
 }
+
+// ---------------------------------------------------------------------
+// Búsqueda
+// ---------------------------------------------------------------------
+
+type SearchParams = {
+  filters: SearchFilters;
+  /** Bordes visibles del mapa; en la lista no se usan */
+  bounds?: MapBounds | null;
+  limit?: number;
+};
+
+/** Propiedades publicadas que cumplen los filtros (función search_properties) */
+export async function searchProperties({ filters, bounds, limit }: SearchParams) {
+  const { data, error } = await supabase.rpc('search_properties', {
+    p_division_id: zoneDivision(filters.zone)?.id,
+    p_min_price: filters.minPrice ?? undefined,
+    p_max_price: filters.maxPrice ?? undefined,
+    p_types: filters.type ? [filters.type] : undefined,
+    p_min_capacity: filters.minCapacity ?? undefined,
+    p_north: bounds?.north,
+    p_south: bounds?.south,
+    p_east: bounds?.east,
+    p_west: bounds?.west,
+    p_limit: limit,
+  });
+
+  if (error) throw error;
+  return { results: data, total: data[0]?.total_count ?? 0 };
+}
+
+export type SearchResult = Awaited<ReturnType<typeof searchProperties>>['results'][number];

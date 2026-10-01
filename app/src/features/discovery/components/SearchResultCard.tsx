@@ -1,0 +1,77 @@
+import { router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
+
+import { IconHome, Text } from '@/components/ui';
+import { PropertyImage } from '@/features/properties/components/PropertyImage';
+import { useFormatters } from '@/lib/format';
+import { radii, useStyles, useTheme, type Theme } from '@/theme';
+
+import type { SearchResult } from '../api';
+
+type SearchResultCardProps = {
+  result: SearchResult;
+  /** list: tarjeta del listado; floating: tarjeta sobre el mapa, con sombra y sin el lugar */
+  variant?: 'list' | 'floating';
+  style?: ViewStyle;
+};
+
+// Resultado de búsqueda (mockups prop_busqueda y prop_busqueda_mapa). Abre el detalle público.
+export function SearchResultCard({ result, variant = 'list', style }: SearchResultCardProps) {
+  const { t } = useTranslation('discovery');
+  const { t: tProperties } = useTranslation('properties');
+  const { colors } = useTheme();
+  const styles = useStyles(createStyles);
+  const format = useFormatters();
+  const floating = variant === 'floating';
+
+  const title = !floating && result.locality ? `${result.title}, ${result.locality}` : result.title;
+  const details = [tProperties('form.people', { count: result.capacity }), tProperties(`types.${result.type}`)].join(' · ');
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={() => router.push({ pathname: '/properties/[id]', params: { id: result.id } })}
+      style={({ pressed }) => [styles.card, floating && styles.floating, pressed && styles.pressed, style]}
+    >
+      {result.photo_url ? (
+        <PropertyImage url={result.photo_url} thumbnail style={[styles.photo, floating && styles.photoSmall]} />
+      ) : (
+        <View style={[styles.photo, floating && styles.photoSmall, styles.placeholder]}>
+          <IconHome size={24} color={colors.brand[500]} />
+        </View>
+      )}
+      <View style={styles.body}>
+        <Text variant={floating ? 'body' : 'bodyLarge'} weight="semibold" numberOfLines={1}>
+          {title}
+        </Text>
+        <Text variant="bodySmall" color={colors.text.secondary} numberOfLines={1}>
+          {details}
+        </Text>
+        <Text variant={floating ? 'body' : 'bodyLarge'} weight="semibold" color={colors.brand[700]} style={styles.price}>
+          {t('search.perMonth', { price: format.currency(result.monthly_price) })}
+        </Text>
+      </View>
+    </Pressable>
+  );
+}
+
+const createStyles = ({ colors, shadows }: Theme) =>
+  StyleSheet.create({
+    card: {
+      flexDirection: 'row',
+      gap: 12,
+      padding: 10,
+      borderRadius: radii.card,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.border.default,
+      backgroundColor: colors.surface.card,
+    },
+    floating: { borderWidth: 0, boxShadow: shadows.floatingBar },
+    photo: { width: 80, height: 80, borderRadius: radii.thumbnail },
+    photoSmall: { width: 66, height: 66 },
+    placeholder: { alignItems: 'center', justifyContent: 'center', backgroundColor: colors.brand[50] },
+    body: { flex: 1, minWidth: 0, gap: 3, justifyContent: 'center' },
+    price: { marginTop: 3 },
+    pressed: { opacity: 0.85 },
+  });
