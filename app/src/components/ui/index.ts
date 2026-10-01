@@ -9,7 +9,7 @@ export { Fab } from './Fab';
 export { FilterTabs } from './FilterTabs';
 export { Header } from './Header';
 export * from './icons';
-export { COSTA_RICA_REGION, MapMarker, MapView, type MapRegion } from './MapView';
+export * from './map';
 export { Screen } from './Screen';
 export { SegmentedControl } from './SegmentedControl';
 export { SelectField } from './SelectField';
