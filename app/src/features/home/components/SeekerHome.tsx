@@ -25,17 +25,16 @@ export function SeekerHome() {
             <Text variant="body" color={colors.brand[100]}>
               {t('seeker.prompt')}
             </Text>
-            {/* Destino: search, cuando exista */}
-            <HeroLink icon={IconSparkles} label={t('seeker.search')} />
+            <HeroLink icon={IconSparkles} label={t('seeker.search')} onPress={() => router.push('/search')} />
             <Text variant="bodySmall" color={colors.brand[100]}>
               {t('seeker.example')}
             </Text>
           </HeroCard>
 
-          {/* Mapa abrirá search en modo mapa; Historial y Reseñas se conectan cuando existan sus pantallas */}
+          {/* Historial y Reseñas se conectan cuando existan sus pantallas */}
           <QuickActions
             actions={[
-              { key: 'map', icon: IconMap, label: t('quickActions.map') },
+              { key: 'map', icon: IconMap, label: t('quickActions.map'), onPress: () => router.push({ pathname: '/search', params: { view: 'map' } }) },
               { key: 'saved', icon: IconHeart, label: t('quickActions.saved'), onPress: () => router.navigate('/saved') },
               { key: 'history', icon: IconHistory, label: t('quickActions.history') },
               { key: 'reviews', icon: IconStar, label: t('quickActions.reviews') },

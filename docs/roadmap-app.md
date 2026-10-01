@@ -45,7 +45,7 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
   - Migración `admin_divisions`: catálogo genérico de divisiones territoriales por país, con la división oficial de Costa Rica (IGN). El formulario elige provincia, cantón y distrito de ahí.
   - Fotos comprimidas y redimensionadas antes de subirlas (`expo-image-picker` y `expo-image-manipulator`, hasta 1600 px de ancho), más una miniatura de 480 px que usan las listas.
   - Componentes compartidos nuevos: `Sheet` (hoja inferior), `SelectField`, `ChipSelect`, `Stepper` y `SwitchRow`.
-  - "Seleccionar ubicación en mapa" queda oculto hasta la Etapa 13.
+  - "Seleccionar ubicación en mapa" quedó oculto hasta la Etapa 13.
 - [x] **Etapa 7 — Detalle de gestión y gestores.** Variante de gestión de `properties/[id]` y `properties/[id]/managers`, con invitación por correo mediante `find_user_by_email`.
   - Migración `user_emails`: `get_user_emails` devuelve el correo con la misma visibilidad que el perfil (`can_view_user`), como el teléfono.
   - Accesos del detalle que dependen de otras etapas se ven pero no navegan: gestionar y crear contrato (15), tickets (18) y bitácora (16).
@@ -70,12 +70,19 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 
 ## Descubrimiento (rama `feat/discovery`)
 
-- [ ] **Etapa 12 — Detalle público** en `properties/[id]` (misma ruta que el de gestión, con otra variante), para propiedades publicadas.
-  - "Contactar propietario" abre un modal con los canales de contacto: WhatsApp (abre la app de WhatsApp con el teléfono) y correo (`get_user_emails`). La lista de canales es extensible.
-- [ ] **Etapa 13 — Búsqueda** `search`: una pantalla con selector entre lista y mapa, con filtros. Conecta "Buscar" y "Mapa".
-  - Muestra "Seleccionar ubicación en mapa" en el formulario de propiedad, para guardar las coordenadas.
-  - La búsqueda con IA queda pendiente.
-- [ ] **Etapa 14 — Guardados** `(tabs)/saved`.
+- [x] **Etapa 12 — Detalle público** en `properties/[id]` (misma ruta que el de gestión, con otra variante), para propiedades publicadas.
+  - "Contactar propietario" abre un modal con los canales de contacto: WhatsApp (abre la app de WhatsApp con el teléfono) y correo (`get_user_emails`). La lista de canales es extensible (`features/discovery/contact.ts`).
+  - Mapa pequeño de la ubicación (`LocationPreview`), también en el detalle de gestión y en el formulario.
+  - Las fotos grandes muestran primero la miniatura en caché mientras baja la original.
+- [x] **Etapa 13 — Búsqueda** `search`: una pantalla con selector entre lista y mapa, con filtros (zona, precio, tipo y capacidad). Conecta "Buscar" y "Mapa".
+  - Migración `search_properties`: función RPC que busca en el catálogo (solo publicadas) por división, precio, tipo, capacidad y bordes del mapa. Migración `property_photos_index` para la primera foto de cada resultado.
+  - Mapa con burbujas de precio y carrusel de tarjetas. Al moverlo se busca en la zona visible; al elegir una zona, se ajusta a ella.
+  - "Seleccionar ubicación en mapa" en el formulario de propiedad: guarda solo las coordenadas.
+- [x] **Etapa 14 — Guardados** `(tabs)/saved`, con filtros por tipo. El corazón aparece solo al inquilino, en el detalle, en la búsqueda y en Guardados (`features/discovery/saved.ts`).
+
+## Pendiente sin rama asignada
+
+- [ ] **Búsqueda con IA y geocodificación (API).** La API interpreta un texto libre ("cuarto para 2 cerca de la UNA") y lo convierte en filtros de `search_properties`; la geocodificación (Nominatim, gratis y sin clave) convierte lugares en coordenadas y llena la dirección del pin del formulario. Proveedor de IA por elegir.
 
 ## Contrato y pagos (rama `feat/contracts`)
 
@@ -130,4 +137,4 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
   - El proveedor queda aislado en `components/ui/map/`, para poder cambiar a Google Maps si después hay facturación.
   - MapLibre no funciona en Expo Go, así que se adelanta el development build.
 - Google OAuth (etapa 29) no necesita cuenta de facturación: la pantalla de consentimiento y los client IDs de OAuth son gratis.
-- La búsqueda con IA queda pendiente, sin proveedor elegido.
+- La búsqueda con IA y la geocodificación quedan pendientes, juntas, en la API (ver "Pendiente sin rama asignada"). Descubrimiento no usa la API: filtros y mapa van directo a Supabase con `search_properties`.

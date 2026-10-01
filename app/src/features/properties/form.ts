@@ -13,6 +13,7 @@ export const EMPTY_PROPERTY_FORM: PropertyForm = {
   monthlyPrice: '',
   divisions: Array.from({ length: COUNTRY_LEVELS[DEFAULT_COUNTRY] }, () => null),
   addressLine: '',
+  coordinate: null,
   published: true,
 };
 
@@ -32,6 +33,7 @@ export function toLocationInput(values: PropertyForm): LocationInput {
     // El esquema ya validó que no falte ninguna
     divisions: values.divisions.filter((division): division is Division => division !== null),
     addressLine: values.addressLine.trim() || null,
+    coordinate: values.coordinate,
   };
 }
 

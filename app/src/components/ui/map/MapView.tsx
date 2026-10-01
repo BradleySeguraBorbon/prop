@@ -60,6 +60,9 @@ export function MapView({
         ref={mapRef}
         style={[styles.map, style]}
         mapStyle={MAP_STYLE_URL}
+        // Android: el SurfaceView por defecto se dibuja en una capa aparte y tapa de negro
+        // lo que tiene encima (encabezado, hojas modales); TextureView se compone como una vista más
+        androidView="texture"
         // La atribución de OpenStreetMap es obligatoria; el logo de MapLibre no
         logo={false}
         compass={false}

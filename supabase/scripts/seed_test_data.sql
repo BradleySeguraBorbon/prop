@@ -78,6 +78,19 @@ where not exists (
   select 1 from public.locations l where l.locality = t.locality
 );
 
+-- Distrito de cada ubicación de ejemplo (códigos del IGN), para que el filtro
+-- de zona de la búsqueda las encuentre. Requiere el catálogo admin_divisions.
+update public.locations l
+set admin_division_id = d.id
+from (values
+  ('San Isidro de El General', '11901'),
+  ('Buenos Aires',             '60301'),
+  ('Ciudad Cortés',            '60501')
+) as t (locality, code)
+join public.admin_divisions d on d.country_code = 'CR' and d.code = t.code
+where l.locality = t.locality
+  and l.admin_division_id is null;
+
 -- Confirmación: las 5 cuentas con su rol
 select au.email, u.role
 from auth.users au

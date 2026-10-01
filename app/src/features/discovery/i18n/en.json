@@ -1,0 +1,79 @@
+{
+  "detail": {
+    "perMonth": "per month",
+    "owner": "Owner",
+    "description": "Description",
+    "location": "Location",
+    "contact": "Contact owner"
+  },
+  "contact": {
+    "title": "Contact owner",
+    "message": "Reach out to {{name}} however you prefer.",
+    "empty": "This owner has no contact options available yet.",
+    "openError": "The app couldn't be opened. Check that it's installed.",
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "email": "Email"
+    }
+  },
+  "search": {
+    "title": "Search properties",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "list": "List",
+    "map": "Map",
+    "perMonth": "{{price}}/mo",
+    "loadError": "The search couldn't be loaded",
+    "empty": {
+      "title": "No results",
+      "message": "There are no published properties yet.",
+      "withFilters": "No property matches these filters. Try different ones."
+    }
+  },
+  "filters": {
+    "apply": "Apply",
+    "clear": "Clear",
+    "clearAll": "Clear filters",
+    "zone": {
+      "label": "Area",
+      "title": "Area"
+    },
+    "price": {
+      "label": "Price",
+      "title": "Monthly price",
+      "min": "Minimum",
+      "max": "Maximum"
+    },
+    "type": {
+      "label": "Type",
+      "title": "Property type",
+      "all": "All"
+    },
+    "capacity": {
+      "label": "Capacity",
+      "title": "Minimum capacity",
+      "value_one": "{{count}} person or more",
+      "value_other": "{{count}} people or more"
+    }
+  },
+  "saved": {
+    "title": "Saved",
+    "count_one": "{{count}} saved property",
+    "count_other": "{{count}} saved properties",
+    "add": "Save property",
+    "remove": "Remove from saved",
+    "loadError": "Your saved properties couldn't be loaded",
+    "noMatch": "You have no saved properties of this type.",
+    "filters": {
+      "all": "All",
+      "casa": "Houses",
+      "cuarto": "Rooms",
+      "apartamento": "Apartments"
+    },
+    "empty": {
+      "title": "No saved properties yet",
+      "message": "Tap the heart on a property to keep it handy here.",
+      "action": "Search properties"
+    }
+  }
+}

@@ -115,6 +115,16 @@
       "title": "Some photos weren't uploaded",
       "message_one": "{{count}} photo couldn't be uploaded. You can add it from Edit.",
       "message_other": "{{count}} photos couldn't be uploaded. You can add them from Edit."
+    },
+    "map": {
+      "select": "Select location on map",
+      "change": "Change location on map",
+      "set": "Point set on the map",
+      "remove": "Remove",
+      "hint": "This only sets the exact point on the map. It doesn't change the province, canton, district or address written above.",
+      "title": "Location on the map",
+      "instructions": "Move the map until the pin sits on the property.",
+      "confirm": "Use this location"
     }
   },
   "detail": {
@@ -149,6 +159,7 @@
     },
     "openTickets_one": "{{count}} open ticket",
     "openTickets_other": "{{count}} open tickets",
-    "logbook": "View contract logbook"
+    "logbook": "View contract logbook",
+    "location": "Location"
   }
 }

@@ -1,0 +1,79 @@
+{
+  "detail": {
+    "perMonth": "por mes",
+    "owner": "Propietario",
+    "description": "Descripción",
+    "location": "Ubicación",
+    "contact": "Contactar propietario"
+  },
+  "contact": {
+    "title": "Contactar propietario",
+    "message": "Escríbele a {{name}} por el medio que prefieras.",
+    "empty": "Este propietario todavía no tiene medios de contacto disponibles.",
+    "openError": "No se pudo abrir la aplicación. Revisa que esté instalada.",
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "email": "Correo"
+    }
+  },
+  "search": {
+    "title": "Buscar propiedades",
+    "results_one": "{{count}} resultado",
+    "results_other": "{{count}} resultados",
+    "list": "Lista",
+    "map": "Mapa",
+    "perMonth": "{{price}}/mes",
+    "loadError": "No se pudo cargar la búsqueda",
+    "empty": {
+      "title": "Sin resultados",
+      "message": "Todavía no hay propiedades publicadas.",
+      "withFilters": "Ninguna propiedad cumple estos filtros. Prueba con otros."
+    }
+  },
+  "filters": {
+    "apply": "Aplicar",
+    "clear": "Limpiar",
+    "clearAll": "Limpiar filtros",
+    "zone": {
+      "label": "Zona",
+      "title": "Zona"
+    },
+    "price": {
+      "label": "Precio",
+      "title": "Precio mensual",
+      "min": "Mínimo",
+      "max": "Máximo"
+    },
+    "type": {
+      "label": "Tipo",
+      "title": "Tipo de propiedad",
+      "all": "Todos"
+    },
+    "capacity": {
+      "label": "Capacidad",
+      "title": "Capacidad mínima",
+      "value_one": "{{count}} persona o más",
+      "value_other": "{{count}} personas o más"
+    }
+  },
+  "saved": {
+    "title": "Guardados",
+    "count_one": "{{count}} propiedad guardada",
+    "count_other": "{{count}} propiedades guardadas",
+    "add": "Guardar propiedad",
+    "remove": "Quitar de guardados",
+    "loadError": "No se pudieron cargar tus guardados",
+    "noMatch": "No tienes guardados de este tipo.",
+    "filters": {
+      "all": "Todos",
+      "casa": "Casas",
+      "cuarto": "Cuartos",
+      "apartamento": "Apartamentos"
+    },
+    "empty": {
+      "title": "Aún no guardas propiedades",
+      "message": "Toca el corazón de una propiedad para tenerla a mano aquí.",
+      "action": "Buscar propiedades"
+    }
+  }
+}

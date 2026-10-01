@@ -10,6 +10,7 @@ import { useTheme } from '@/theme';
 import { DEFAULT_COUNTRY } from '../divisions';
 import { CAPACITY_MAX, CAPACITY_MIN, PROPERTY_TYPES, propertySchema, type PropertyForm as FormValues } from '../schemas';
 import { LocationFields } from './LocationFields';
+import { LocationPickerField } from './LocationPickerField';
 import { PhotoPicker } from './PhotoPicker';
 
 type PropertyFormProps = {
@@ -161,6 +162,11 @@ export function PropertyForm({ defaultValues, submitLabel, publication, error, o
               style={styles.multiline}
             />
           )}
+        />
+        <Controller
+          control={control}
+          name="coordinate"
+          render={({ field: { value, onChange } }) => <LocationPickerField value={value} onChange={onChange} />}
         />
       </View>
 
