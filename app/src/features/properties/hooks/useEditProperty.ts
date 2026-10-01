@@ -35,6 +35,10 @@ export function useEditProperty(propertyId: string) {
       monthlyPrice: formatAmountInput(property.monthly_price),
       divisions: EMPTY_PROPERTY_FORM.divisions.map((_, index) => path[index] ?? null),
       addressLine: property.location?.address_line ?? '',
+      coordinate:
+        property.location?.latitude != null && property.location.longitude != null
+          ? { latitude: property.location.latitude, longitude: property.location.longitude }
+          : null,
       published: property.status === 'publicada',
     };
     return { property, defaultValues };
@@ -50,7 +54,9 @@ export function useEditProperty(propertyId: string) {
     const location = toLocationInput(values);
     const locationChanged =
       location.divisions.at(-1)?.id !== defaultValues.divisions.at(-1)?.id ||
-      (location.addressLine ?? '') !== defaultValues.addressLine.trim();
+      (location.addressLine ?? '') !== defaultValues.addressLine.trim() ||
+      location.coordinate?.latitude !== defaultValues.coordinate?.latitude ||
+      location.coordinate?.longitude !== defaultValues.coordinate?.longitude;
 
     // Con inquilino el estado no se toca; si no, el interruptor elige entre publicada y pausada
     const nextStatus = property.status === 'ocupada' ? property.status : values.published ? 'publicada' : 'pausada';

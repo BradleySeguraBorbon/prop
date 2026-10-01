@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Avatar, Badge, Button, IconChevronRight, IconClock, IconMapPin, IconTicket, Text } from '@/components/ui';
+import { Avatar, Badge, Button, IconChevronRight, IconClock, IconMapPin, IconTicket, LocationPreview, Text } from '@/components/ui';
 import { useFormatters } from '@/lib/format';
 import { radii, spacing, useStyles, useTheme, type Theme } from '@/theme';
 
@@ -39,6 +39,11 @@ export function ManagementDetail({ property, photos, contract, nextPayment, open
   const place = [property.location?.admin_area_2, property.location?.admin_area_1].filter(Boolean).join(', ');
   const isPublished = property.status === 'publicada';
   const managerCount = managers.active.length + managers.pending.length;
+  const { location } = property;
+  const coordinate =
+    location?.latitude != null && location.longitude != null
+      ? { latitude: location.latitude, longitude: location.longitude }
+      : null;
 
   return (
     <View>
@@ -113,6 +118,15 @@ export function ManagementDetail({ property, photos, contract, nextPayment, open
           </Text>
         ) : null}
       </View>
+
+      {coordinate ? (
+        <View style={styles.section}>
+          <Text variant="sectionTitle" weight="semibold">
+            {t('detail.location')}
+          </Text>
+          <LocationPreview coordinate={coordinate} />
+        </View>
+      ) : null}
 
       <View style={styles.divider} />
 

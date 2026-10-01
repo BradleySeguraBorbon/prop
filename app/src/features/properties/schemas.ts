@@ -31,6 +31,8 @@ export const propertySchema = z.object({
     .array(z.object({ id: z.string(), name: z.string() }).nullable())
     .refine((divisions) => divisions.every(Boolean), 'validation.location'),
   addressLine: z.string().trim(),
+  /** Punto exacto en el mapa (opcional): no cambia las divisiones ni la dirección escrita */
+  coordinate: z.object({ latitude: z.number(), longitude: z.number() }).nullable(),
   /** Solo en edición: publicada (visible en el catálogo) o pausada */
   published: z.boolean(),
 });

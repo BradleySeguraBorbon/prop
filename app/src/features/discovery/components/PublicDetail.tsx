@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Avatar, Button, IconHome, IconMapPin, IconUsers, Text } from '@/components/ui';
+import { Avatar, Button, IconHome, IconMapPin, IconUsers, LocationPreview, Text } from '@/components/ui';
 import { PhotoCarousel } from '@/features/properties/components/PhotoCarousel';
 import { fullName } from '@/features/properties/summary';
 import { useFormatters } from '@/lib/format';
@@ -12,7 +12,6 @@ import { radii, spacing, useStyles, useTheme, type Theme } from '@/theme';
 import type { PublicProperty } from '../api';
 import { buildContactChannels } from '../contact';
 import { ContactSheet } from './ContactSheet';
-import { LocationPreview } from './LocationPreview';
 
 type PublicDetailProps = {
   property: PublicProperty;

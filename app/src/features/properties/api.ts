@@ -1,3 +1,4 @@
+import type { LatLng } from '@/components/ui';
 import { supabase } from '@/lib/supabase';
 import type { Enums } from '@/types/database';
 
@@ -90,6 +91,8 @@ export type LocationInput = {
   /** Divisiones elegidas, de la más general a la más específica */
   divisions: Division[];
   addressLine: string | null;
+  /** Punto elegido en el mapa, si se marcó */
+  coordinate: LatLng | null;
 };
 
 export type PropertyInput = {
@@ -105,7 +108,7 @@ export type PropertyInput = {
  * la dirección se crea una fila nueva. Los campos de texto siguen el nivel
  * (admin_area_1 = nivel 1, …) y locality guarda la división más específica.
  */
-async function insertLocation({ country, divisions, addressLine }: LocationInput): Promise<string> {
+async function insertLocation({ country, divisions, addressLine, coordinate }: LocationInput): Promise<string> {
   const names = divisions.map((division) => division.name);
   const { data, error } = await supabase
     .from('locations')
@@ -118,6 +121,8 @@ async function insertLocation({ country, divisions, addressLine }: LocationInput
       address_line: addressLine,
       formatted_address: [...names].reverse().join(', '),
       admin_division_id: divisions.at(-1)?.id ?? null,
+      latitude: coordinate?.latitude ?? null,
+      longitude: coordinate?.longitude ?? null,
     })
     .select('id')
     .single();
@@ -202,7 +207,7 @@ export async function fetchPropertyForEdit(propertyId: string) {
   const { data, error } = await supabase
     .from('properties')
     .select(
-      'id, title, description, type, capacity, monthly_price, status, published_at, location:locations(address_line, admin_division_id), photos:property_photos(id, url, sort_order)',
+      'id, title, description, type, capacity, monthly_price, status, published_at, location:locations(address_line, admin_division_id, latitude, longitude), photos:property_photos(id, url, sort_order)',
     )
     .eq('id', propertyId)
     .single();
@@ -268,7 +273,7 @@ export async function fetchPropertyDetail(propertyId: string) {
       .from('properties')
       .select(
         `id, owner_id, title, description, type, capacity, monthly_price, status, is_featured, published_at,
-        location:locations(locality, admin_area_1, admin_area_2),
+        location:locations(locality, admin_area_1, admin_area_2, latitude, longitude),
         photos:property_photos(url, sort_order),
         contracts(id, start_date, end_date, payment_day, tenant:users(name, last_name)),
         managers:property_managers(status, manager:users(name, last_name))`,

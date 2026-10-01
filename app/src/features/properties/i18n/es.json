@@ -115,6 +115,16 @@
       "title": "Algunas fotos no se subieron",
       "message_one": "{{count}} foto no se pudo subir. Puedes agregarla desde Editar.",
       "message_other": "{{count}} fotos no se pudieron subir. Puedes agregarlas desde Editar."
+    },
+    "map": {
+      "select": "Seleccionar ubicación en mapa",
+      "change": "Cambiar ubicación en mapa",
+      "set": "Punto marcado en el mapa",
+      "remove": "Quitar",
+      "hint": "Solo fija el punto exacto en el mapa. No cambia la provincia, cantón, distrito ni dirección escritas arriba.",
+      "title": "Ubicación en el mapa",
+      "instructions": "Mueve el mapa hasta que el pin quede sobre la propiedad.",
+      "confirm": "Usar esta ubicación"
     }
   },
   "detail": {
@@ -149,6 +159,7 @@
     },
     "openTickets_one": "{{count}} ticket abierto",
     "openTickets_other": "{{count}} tickets abiertos",
-    "logbook": "Ver bitácora del contrato"
+    "logbook": "Ver bitácora del contrato",
+    "location": "Ubicación"
   }
 }
