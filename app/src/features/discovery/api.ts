@@ -64,3 +64,62 @@ export async function searchProperties({ filters, bounds, limit }: SearchParams)
 }
 
 export type SearchResult = Awaited<ReturnType<typeof searchProperties>>['results'][number];
+
+// ---------------------------------------------------------------------
+// Guardados
+// ---------------------------------------------------------------------
+
+/** Ids de las propiedades que guardó el usuario (RLS: solo las propias) */
+export async function fetchSavedIds(): Promise<string[]> {
+  const { data, error } = await supabase.from('user_saved_properties').select('property_id');
+  if (error) throw error;
+  return data.map((row) => row.property_id);
+}
+
+/**
+ * Propiedades guardadas, de la más reciente a la más antigua. Si una deja de
+ * estar publicada, RLS la oculta: su fila sigue, pero sin propiedad, y se omite.
+ */
+export async function fetchSavedProperties() {
+  const { data, error } = await supabase
+    .from('user_saved_properties')
+    .select(
+      `created_at, property:properties(id, title, type, capacity, monthly_price, status,
+      location:locations(locality), photos:property_photos(url, sort_order))`,
+    )
+    .order('created_at', { ascending: false });
+
+  if (error) throw error;
+  return data.flatMap(({ property }) =>
+    property && property.status === 'publicada'
+      ? [
+          {
+            id: property.id,
+            title: property.title,
+            type: property.type,
+            capacity: property.capacity,
+            monthly_price: property.monthly_price,
+            locality: property.location?.locality ?? null,
+            photo_url: [...property.photos].sort((a, b) => a.sort_order - b.sort_order)[0]?.url ?? null,
+          },
+        ]
+      : [],
+  );
+}
+
+export type SavedProperty = Awaited<ReturnType<typeof fetchSavedProperties>>[number];
+
+export async function saveProperty(userId: string, propertyId: string) {
+  const { error } = await supabase.from('user_saved_properties').insert({ user_id: userId, property_id: propertyId });
+  // Ya estaba guardada (unique): el resultado es el mismo
+  if (error && error.code !== '23505') throw error;
+}
+
+export async function unsaveProperty(userId: string, propertyId: string) {
+  const { error } = await supabase
+    .from('user_saved_properties')
+    .delete()
+    .eq('user_id', userId)
+    .eq('property_id', propertyId);
+  if (error) throw error;
+}

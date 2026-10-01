@@ -1,9 +1,6 @@
-import { useTranslation } from 'react-i18next';
+import { SavedScreen } from '@/features/discovery/components/SavedScreen';
 
-import { ComingSoon } from '@/components/ui';
-
-// PROVISIONAL: propiedades guardadas del inquilino sin contrato, ver app/README.md
+// Propiedades guardadas del inquilino sin contrato (ver app/README.md)
 export default function Saved() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('tabs.saved')} />;
+  return <SavedScreen />;
 }

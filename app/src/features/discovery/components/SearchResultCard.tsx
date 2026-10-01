@@ -8,11 +8,18 @@ import { useFormatters } from '@/lib/format';
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
 import type { SearchResult } from '../api';
+import { SaveButton } from './SaveButton';
+
+/** Datos de la tarjeta: sirven tanto un resultado de búsqueda como una propiedad guardada */
+export type ResultCardData = Pick<SearchResult, 'id' | 'title' | 'type' | 'capacity' | 'monthly_price'> & {
+  locality: string | null;
+  photo_url: string | null;
+};
 
 type SearchResultCardProps = {
-  result: SearchResult;
-  /** list: tarjeta del listado; floating: tarjeta sobre el mapa, con sombra y sin el lugar */
-  variant?: 'list' | 'floating';
+  result: ResultCardData;
+  /** list: tarjeta del listado; floating: tarjeta sobre el mapa; saved: lista de Guardados, con el corazón a la derecha */
+  variant?: 'list' | 'floating' | 'saved';
   style?: ViewStyle;
 };
 
@@ -34,13 +41,20 @@ export function SearchResultCard({ result, variant = 'list', style }: SearchResu
       onPress={() => router.push({ pathname: '/properties/[id]', params: { id: result.id } })}
       style={({ pressed }) => [styles.card, floating && styles.floating, pressed && styles.pressed, style]}
     >
-      {result.photo_url ? (
-        <PropertyImage url={result.photo_url} thumbnail style={[styles.photo, floating && styles.photoSmall]} />
-      ) : (
-        <View style={[styles.photo, floating && styles.photoSmall, styles.placeholder]}>
-          <IconHome size={24} color={colors.brand[500]} />
-        </View>
-      )}
+      <View>
+        {result.photo_url ? (
+          <PropertyImage url={result.photo_url} thumbnail style={[styles.photo, floating && styles.photoSmall]} />
+        ) : (
+          <View style={[styles.photo, floating && styles.photoSmall, styles.placeholder]}>
+            <IconHome size={24} color={colors.brand[500]} />
+          </View>
+        )}
+        {variant === 'list' ? (
+          <View style={styles.save}>
+            <SaveButton propertyId={result.id} size={14} />
+          </View>
+        ) : null}
+      </View>
       <View style={styles.body}>
         <Text variant={floating ? 'body' : 'bodyLarge'} weight="semibold" numberOfLines={1}>
           {title}
@@ -52,6 +66,7 @@ export function SearchResultCard({ result, variant = 'list', style }: SearchResu
           {t('search.perMonth', { price: format.currency(result.monthly_price) })}
         </Text>
       </View>
+      {variant === 'saved' ? <SaveButton propertyId={result.id} variant="tile" size={16} /> : null}
     </Pressable>
   );
 }
@@ -73,5 +88,6 @@ const createStyles = ({ colors, shadows }: Theme) =>
     placeholder: { alignItems: 'center', justifyContent: 'center', backgroundColor: colors.brand[50] },
     body: { flex: 1, minWidth: 0, gap: 3, justifyContent: 'center' },
     price: { marginTop: 3 },
+    save: { position: 'absolute', top: 4, right: 4 },
     pressed: { opacity: 0.85 },
   });

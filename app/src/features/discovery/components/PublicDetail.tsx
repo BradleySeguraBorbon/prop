@@ -12,6 +12,7 @@ import { radii, spacing, useStyles, useTheme, type Theme } from '@/theme';
 import type { PublicProperty } from '../api';
 import { buildContactChannels } from '../contact';
 import { ContactSheet } from './ContactSheet';
+import { SaveButton } from './SaveButton';
 
 type PublicDetailProps = {
   property: PublicProperty;
@@ -43,7 +44,12 @@ export function PublicDetail({ property, photos, ownerEmail }: PublicDetailProps
   return (
     <View style={styles.fill}>
       <ScrollView>
-        <PhotoCarousel photos={photos} />
+        <View>
+          <PhotoCarousel photos={photos} />
+          <View style={styles.save}>
+            <SaveButton propertyId={property.id} size={20} />
+          </View>
+        </View>
 
         <View style={styles.section}>
           <View style={styles.heading}>
@@ -157,6 +163,7 @@ const createStyles = ({ colors }: Theme) =>
     fill: { flex: 1 },
     section: { paddingHorizontal: spacing.screenX * 1.5, paddingTop: 18, gap: 12 },
     last: { paddingBottom: 24 },
+    save: { position: 'absolute', top: 12, right: 16 },
     heading: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
     titleBlock: { gap: 4 },
     price: { alignItems: 'flex-end' },
