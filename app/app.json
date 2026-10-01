@@ -8,9 +8,11 @@
     "scheme": "prop",
     "userInterfaceStyle": "light",
     "ios": {
+      "bundleIdentifier": "com.prop.app",
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.prop.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6FBFC",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -34,7 +36,8 @@
         }
       ],
       "expo-secure-store",
-      "expo-localization"
+      "expo-localization",
+      "@maplibre/maplibre-react-native"
     ],
     "experiments": {
       "typedRoutes": true,
