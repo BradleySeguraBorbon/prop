@@ -23,5 +23,73 @@
         "changed": "Pago actualizado: {{month}}"
       }
     }
+  },
+  "request": {
+    "view": "Ver solicitud",
+    "status": {
+      "pendiente": "Pendiente",
+      "aceptada": "Aceptada",
+      "rechazada": "Rechazada",
+      "cancelada": "Cancelada"
+    },
+    "new": {
+      "title": "Nuevo contrato",
+      "hint": "Busca al inquilino por su correo exacto. Le llegará una solicitud y el contrato se crea cuando la acepte.",
+      "email": "Correo del inquilino",
+      "emailPlaceholder": "inquilino@correo.com",
+      "search": "Buscar",
+      "notFound": "No encontramos una cuenta de inquilino con ese correo.",
+      "changeTenant": "Cambiar inquilino",
+      "terms": "Términos del contrato",
+      "submit": "Enviar solicitud",
+      "loadError": "No se pudo cargar la propiedad",
+      "propertyNotFound": "No encontramos la propiedad",
+      "forbidden": "Solo el propietario o un coadministrador pueden crear contratos.",
+      "hasContract": "Esta propiedad ya tiene un contrato activo.",
+      "hasRequest": "Esta propiedad ya tiene una solicitud pendiente. Cancélala desde el detalle para enviar otra.",
+      "inactivePlan": "Para crear contratos, la propiedad debe estar incluida en un plan activo. Podrás elegir qué propiedades incluir desde Planes."
+    },
+    "detail": {
+      "title": "Solicitud de contrato",
+      "loadError": "No se pudo cargar la solicitud",
+      "notFound": "No encontramos la solicitud",
+      "sentBy": "Enviada por {{name}} el {{date}}",
+      "sentTo": "Para {{name}}",
+      "terms": "Términos propuestos"
+    },
+    "fields": {
+      "monthlyAmount": "Monto mensual",
+      "paymentDay": "Día de pago",
+      "paymentDayValue": "Día {{day}}",
+      "startDate": "Inicio",
+      "endDate": "Fin (opcional)",
+      "datePlaceholder": "Elegir fecha",
+      "noEndDate": "Sin fecha de fin"
+    },
+    "sent": {
+      "sentOn": "Enviada el {{date}}",
+      "cancel": "Cancelar solicitud",
+      "cancelConfirm": {
+        "title": "¿Cancelar la solicitud?",
+        "message": "El inquilino ya no podrá aceptarla. Puedes enviar otra después.",
+        "confirm": "Cancelar solicitud",
+        "keep": "Volver"
+      }
+    },
+    "received": {
+      "title": "Solicitudes de contrato",
+      "from": "Te la envía {{name}}",
+      "more_one": "Ver la otra solicitud",
+      "more_other": "Ver las otras {{count}} solicitudes",
+      "accept": "Aceptar",
+      "reject": "Rechazar",
+      "inactive": "Esta propiedad no tiene un plan activo: podrás responder cuando el propietario lo active.",
+      "rejectConfirm": {
+        "title": "¿Rechazar la solicitud?",
+        "message": "No se creará el contrato. El propietario puede enviarte otra.",
+        "confirm": "Rechazar",
+        "keep": "Volver"
+      }
+    }
   }
 }

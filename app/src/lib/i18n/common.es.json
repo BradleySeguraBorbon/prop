@@ -12,7 +12,9 @@
     "decrease": "Disminuir",
     "increase": "Aumentar",
     "edit": "Editar",
-    "delete": "Eliminar"
+    "delete": "Eliminar",
+    "clear": "Borrar",
+    "select": "Elegir"
   },
   "tabs": {
     "home": "Inicio",
@@ -65,7 +67,8 @@
     "invalidPhone": "Ingresa un teléfono de 8 dígitos",
     "acceptTerms": "Debes aceptar los términos para continuar",
     "positiveAmount": "Ingresa un monto mayor que cero",
-    "location": "Completa la ubicación"
+    "location": "Completa la ubicación",
+    "endAfterStart": "La fecha de fin debe ser posterior al inicio"
   },
   "errors": {
     "generic": "Algo salió mal. Inténtalo de nuevo.",
@@ -78,6 +81,11 @@
     "INVITATION_RESPONSE_OWNER_FORBIDDEN": "Solo el gestor puede aceptar o rechazar la invitación.",
     "INVITATION_RESPONSE_STATUS_ONLY": "Al responder la invitación solo puedes cambiar su estado.",
     "TICKET_TENANT_FIELD_FORBIDDEN": "Solo el propietario o un gestor pueden cambiar la prioridad o el responsable.",
+    "CONTRACT_TENANT_NOT_INQUILINO": "Esa cuenta no es de tipo inquilino.",
+    "PROPERTY_HAS_ACTIVE_CONTRACT": "Esta propiedad ya tiene un contrato activo.",
+    "TENANT_HAS_ACTIVE_CONTRACT": "Esa persona ya tiene un contrato activo.",
+    "CONTRACT_REQUEST_PENDING": "Esta propiedad ya tiene una solicitud de contrato pendiente.",
+    "CONTRACT_REQUEST_NOT_PENDING": "Esta solicitud ya no está pendiente.",
     "UNAUTHORIZED": "Tu sesión expiró. Inicia sesión de nuevo.",
     "VALIDATION_FAILED": "Revisa los datos e inténtalo de nuevo.",
     "NOT_FOUND": "No encontramos lo que buscas."

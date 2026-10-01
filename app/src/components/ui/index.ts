@@ -2,6 +2,7 @@ export { Avatar } from './Avatar';
 export { Badge, type BadgeTone } from './Badge';
 export { Button } from './Button';
 export { Checkbox } from './Checkbox';
+export { DateField } from './DateField';
 export { ChipSelect } from './ChipSelect';
 export { ComingSoon } from './ComingSoon';
 export { EmptyState } from './EmptyState';

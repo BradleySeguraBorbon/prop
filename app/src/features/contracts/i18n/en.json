@@ -23,5 +23,73 @@
         "changed": "Payment updated: {{month}}"
       }
     }
+  },
+  "request": {
+    "view": "View request",
+    "status": {
+      "pendiente": "Pending",
+      "aceptada": "Accepted",
+      "rechazada": "Declined",
+      "cancelada": "Cancelled"
+    },
+    "new": {
+      "title": "New contract",
+      "hint": "Find the tenant by their exact email. They'll get a request, and the contract is created when they accept it.",
+      "email": "Tenant's email",
+      "emailPlaceholder": "tenant@email.com",
+      "search": "Search",
+      "notFound": "We couldn't find a tenant account with that email.",
+      "changeTenant": "Change tenant",
+      "terms": "Contract terms",
+      "submit": "Send request",
+      "loadError": "Couldn't load the property",
+      "propertyNotFound": "We couldn't find the property",
+      "forbidden": "Only the owner or a co-manager can create contracts.",
+      "hasContract": "This property already has an active contract.",
+      "hasRequest": "This property already has a pending request. Cancel it from the details to send another.",
+      "inactivePlan": "To create contracts, the property must be included in an active plan. You can choose which properties to include from Plans."
+    },
+    "detail": {
+      "title": "Contract request",
+      "loadError": "Couldn't load the request",
+      "notFound": "We couldn't find the request",
+      "sentBy": "Sent by {{name}} on {{date}}",
+      "sentTo": "To {{name}}",
+      "terms": "Proposed terms"
+    },
+    "fields": {
+      "monthlyAmount": "Monthly amount",
+      "paymentDay": "Payment day",
+      "paymentDayValue": "Day {{day}}",
+      "startDate": "Start",
+      "endDate": "End (optional)",
+      "datePlaceholder": "Pick a date",
+      "noEndDate": "No end date"
+    },
+    "sent": {
+      "sentOn": "Sent on {{date}}",
+      "cancel": "Cancel request",
+      "cancelConfirm": {
+        "title": "Cancel the request?",
+        "message": "The tenant won't be able to accept it anymore. You can send another one later.",
+        "confirm": "Cancel request",
+        "keep": "Back"
+      }
+    },
+    "received": {
+      "title": "Contract requests",
+      "from": "Sent by {{name}}",
+      "more_one": "View the other request",
+      "more_other": "View the other {{count}} requests",
+      "accept": "Accept",
+      "reject": "Decline",
+      "inactive": "This property doesn't have an active plan: you'll be able to respond once the owner activates it.",
+      "rejectConfirm": {
+        "title": "Decline the request?",
+        "message": "The contract won't be created. The owner can send you another one.",
+        "confirm": "Decline",
+        "keep": "Back"
+      }
+    }
   }
 }

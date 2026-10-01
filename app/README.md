@@ -137,7 +137,7 @@ Permisos: `contrato`, `pagos` y `tickets` son los del subrol del gestor. El prop
 | Bienvenida (splash) | `(auth)/welcome` | `4. Login/prop_splash` | Sin sesión |
 | Inicio de sesión | `(auth)/login` | `4. Login/prop_login` | Sin sesión. Correo o Google |
 | Registro | `(auth)/register` | `4. Login/prop_registro` | Sin sesión. Rol: inquilino, propietario o gestor |
-| Inicio | `(tabs)/index` | `0. Global/Home/*` (4 variantes) | Todos. Variante por rol y por contrato activo |
+| Inicio | `(tabs)/index` | `0. Global/Home/*` (4 variantes) | Todos. Variante por rol y por contrato activo. El inquilino sin contrato ve arriba su solicitud de contrato más reciente (y un enlace a las demás, que llevará a Notificaciones) |
 | Notificaciones | `(tabs)/notifications` | `0. Global/prop_notificaciones` | Todos |
 
 ### Descubrimiento
@@ -164,7 +164,8 @@ Contacto con el propietario: la app no tiene chat. El modal lista los canales di
 
 | Pantalla | Ruta | Mockup | Quién |
 |---|---|---|---|
-| Crear contrato | Modal del detalle de gestión (`properties/[id]`) | Sin mockup | `contrato`. Busca al inquilino por correo con `find_user_by_email(correo, 'inquilino')`; el inquilino da su correo al contactar al dueño |
+| Nueva solicitud de contrato | `properties/[id]/contract-new` | Sin mockup | `contrato`. Busca al inquilino por correo con `find_user_by_email(correo, 'inquilino')` (el inquilino da su correo al contactar al dueño) y propone los términos. El contrato se crea cuando el inquilino la acepta. Mientras está pendiente, el detalle de gestión muestra una tarjeta compacta que lleva a su detalle |
+| Detalle de solicitud de contrato | `contracts/requests/[id]` | Sin mockup | Inquilino: aceptar o rechazar. `contrato`: cancelar. Muestra la propiedad, quién la envió y los términos |
 | Gestión de contrato | `contracts/[id]` | `prop_gestion_contrato_propietario`, `prop_gestion_contrato_inquilino` | Ver: inquilino, dueño y gestores. Editar (modal `prop_modal_editar_detalles_contrato`) y agregar evento (modal `prop_modal_agregar_evento`): `contrato` |
 | Seguimiento de pagos | `contracts/[id]/payments` | `prop_seguimiento_pagos_propietario`, `prop_seguimiento_pagos_inquilino` | Ver: todos. Registrar, confirmar o rechazar: `pagos`. Inquilino: solo avisar un pago (`report_payment`) |
 | Tickets | `contracts/[id]/tickets` | `prop_tickets_propietario`, `prop_tickets_inquilino`, `prop_tickets_gestor` | Ver y crear: inquilino y `tickets`. El gestor filtra por los asignados a él |

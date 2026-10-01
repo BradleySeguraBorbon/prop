@@ -266,9 +266,11 @@ export async function setPropertyStatus(propertyId: string, status: 'publicada' 
  * Los gestores solo los ve el dueño (RLS): para un gestor la lista trae su propia fila.
  * `canManage` (editar, publicar, administrar gestores) sale de has_property_permission,
  * no de comparar el dueño: si un subrol recibe ese permiso, la pantalla lo respeta sola.
+ * `canContract` (permiso `contrato`) permite enviar y cancelar solicitudes de contrato;
+ * la solicitud pendiente solo la trae RLS a quien tiene ese permiso.
  */
 export async function fetchPropertyDetail(propertyId: string) {
-  const [property, tickets, canManage] = await Promise.all([
+  const [property, tickets, canManage, canContract] = await Promise.all([
     supabase
       .from('properties')
       .select(
@@ -276,11 +278,13 @@ export async function fetchPropertyDetail(propertyId: string) {
         location:locations(locality, admin_area_1, admin_area_2, latitude, longitude),
         photos:property_photos(url, sort_order),
         contracts(id, start_date, end_date, payment_day, tenant:users(name, last_name)),
-        managers:property_managers(status, manager:users(name, last_name))`,
+        managers:property_managers(status, manager:users(name, last_name)),
+        requests:contract_requests(id, created_at, tenant:users!contract_requests_tenant_id_fkey(name, last_name))`,
       )
       .eq('id', propertyId)
       .eq('contracts.status', 'activo')
       .in('managers.status', ['activo', 'pendiente'])
+      .eq('requests.status', 'pendiente')
       .maybeSingle(),
     supabase
       .from('tickets')
@@ -288,12 +292,19 @@ export async function fetchPropertyDetail(propertyId: string) {
       .eq('contract.property_id', propertyId)
       .neq('status', 'resuelto'),
     supabase.rpc('has_property_permission', { p_property_id: propertyId, p_permission: 'propiedad' }),
+    supabase.rpc('has_property_permission', { p_property_id: propertyId, p_permission: 'contrato' }),
   ]);
 
   if (property.error) throw property.error;
   if (tickets.error) throw tickets.error;
   if (canManage.error) throw canManage.error;
-  return { property: property.data, openTickets: tickets.count ?? 0, canManage: canManage.data };
+  if (canContract.error) throw canContract.error;
+  return {
+    property: property.data,
+    openTickets: tickets.count ?? 0,
+    canManage: canManage.data,
+    canContract: canContract.data,
+  };
 }
 
 export type PropertyDetail = NonNullable<Awaited<ReturnType<typeof fetchPropertyDetail>>['property']>;

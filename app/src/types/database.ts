@@ -128,6 +128,80 @@ export type Database = {
           },
         ]
       }
+      contract_requests: {
+        Row: {
+          contract_id: string | null
+          created_at: string
+          end_date: string | null
+          id: string
+          monthly_amount: number
+          payment_day: number
+          property_id: string
+          requested_by: string
+          responded_at: string | null
+          start_date: string
+          status: Database["public"]["Enums"]["contract_request_status"]
+          tenant_id: string
+        }
+        Insert: {
+          contract_id?: string | null
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          monthly_amount: number
+          payment_day: number
+          property_id: string
+          requested_by?: string
+          responded_at?: string | null
+          start_date: string
+          status?: Database["public"]["Enums"]["contract_request_status"]
+          tenant_id: string
+        }
+        Update: {
+          contract_id?: string | null
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          monthly_amount?: number
+          payment_day?: number
+          property_id?: string
+          requested_by?: string
+          responded_at?: string | null
+          start_date?: string
+          status?: Database["public"]["Enums"]["contract_request_status"]
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contract_requests_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "contracts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contract_requests_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contract_requests_requested_by_fkey"
+            columns: ["requested_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contract_requests_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contracts: {
         Row: {
           created_at: string
@@ -917,6 +991,10 @@ export type Database = {
       can_view_property: { Args: { p_property_id: string }; Returns: boolean }
       can_view_ticket: { Args: { p_ticket_id: string }; Returns: boolean }
       can_view_user: { Args: { p_user_id: string }; Returns: boolean }
+      cancel_contract_request: {
+        Args: { p_request_id: string }
+        Returns: undefined
+      }
       find_user_by_email: {
         Args: {
           p_email: string
@@ -958,6 +1036,10 @@ export type Database = {
         Args: { p_paid_at: string; p_payment_id: string; p_reference?: string }
         Returns: undefined
       }
+      respond_contract_request: {
+        Args: { p_accept: boolean; p_request_id: string }
+        Returns: string
+      }
       search_properties: {
         Args: {
           p_division_id?: string
@@ -994,13 +1076,18 @@ export type Database = {
     }
     Enums: {
       contract_event_type: "pago" | "ticket" | "evento" | "contrato"
+      contract_request_status:
+        | "pendiente"
+        | "aceptada"
+        | "rechazada"
+        | "cancelada"
       contract_status: "activo" | "finalizado" | "cancelado"
       manager_status: "pendiente" | "activo" | "rechazado" | "revocado"
       notification_type:
         | "pago"
         | "ticket"
         | "contrato"
-        | "reseña"
+        | "rese├▒a"
         | "sistema"
         | "gestor"
       payment_record_status:
@@ -1148,13 +1235,19 @@ export const Constants = {
   public: {
     Enums: {
       contract_event_type: ["pago", "ticket", "evento", "contrato"],
+      contract_request_status: [
+        "pendiente",
+        "aceptada",
+        "rechazada",
+        "cancelada",
+      ],
       contract_status: ["activo", "finalizado", "cancelado"],
       manager_status: ["pendiente", "activo", "rechazado", "revocado"],
       notification_type: [
         "pago",
         "ticket",
         "contrato",
-        "reseña",
+        "rese├▒a",
         "sistema",
         "gestor",
       ],
