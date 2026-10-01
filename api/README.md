@@ -14,12 +14,12 @@ npm run typecheck
 npm run build          # compila a dist/; npm start la ejecuta
 ```
 
-## Probar desde el teléfono (Expo Go)
+## Probar desde el teléfono
 
-La API escucha en `0.0.0.0`, así que el teléfono la alcanza por la IP de la PC en la red local:
+La API escucha en `0.0.0.0`, así que el teléfono (o el emulador) la alcanza por la IP de la PC en la red local:
 
 1. Buscar la IP de la PC (`ipconfig` en Windows, "Dirección IPv4").
-2. En `app/.env`, poner `EXPO_PUBLIC_API_URL=http://<esa-ip>:3000` y reiniciar `npx expo start`.
+2. En `app/.env`, poner `EXPO_PUBLIC_API_URL=http://<esa-ip>:3000` y reiniciar `npx expo start`. En el emulador de Android también sirve `http://10.0.2.2:3000`.
 3. El teléfono debe estar en la misma red. Si no conecta, revisar que el firewall de Windows permita Node en redes privadas.
 
 ## Estructura

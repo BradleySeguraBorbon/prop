@@ -58,17 +58,15 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 - [x] **Etapa 9 — Conexión de la app con la API:** `apiFetch` en `lib/api.ts`, con `EXPO_PUBLIC_API_URL`.
   - Los errores de la API se traducen con `translateError`.
   - Códigos nuevos: `UNAUTHORIZED`, `VALIDATION_FAILED`, `NOT_FOUND` y `NETWORK`.
-- [x] **Etapa 10 — Mapas:** `react-native-maps`, envuelto en `MapView` y `MapMarker` de `components/ui`, con Costa Rica como región inicial.
-- [ ] **Etapa 11 — Development build con clave propia de Google Maps.**
-  - Problema: en Expo Go para Android el mapa sale gris y sin imágenes. Google rechaza la clave de Maps que trae Expo Go ([expo#49323](https://github.com/expo/expo/issues/49323), SDK 57, sin solución). En iOS, Expo Go usa Apple Maps y no tiene el problema.
-  - Pasos:
-    - crear un proyecto en Google Cloud con "Maps SDK for Android" y facturación registrada;
-    - crear una clave restringida al paquete de Android y al SHA-1 del build;
-    - agregar el plugin `react-native-maps` en `app.json` con `androidGoogleMapsApiKey` y fijar `android.package`;
-    - compilar el development build (EAS o local) e instalarlo;
-    - usar `provider={PROVIDER_GOOGLE}` en `MapView`.
-  - Se adelanta el development build de la etapa 29. Desde ahí la app se prueba con ese build, no con Expo Go.
-  - Verificar el mapa en Android antes de crear `feat/discovery`.
+- [x] **Etapa 10 — Mapas** con MapLibre (`@maplibre/maplibre-react-native`) y los mapas de OpenFreeMap: gratis, sin clave ni cuenta de facturación.
+  - Interfaz propia en `components/ui/map/` (`MapView`, `MapMarker`, `LatLng`, `MapBounds`, `MapViewport`, `MapHandle`). Costa Rica es la vista inicial.
+  - ESLint impide importar la librería fuera de esa carpeta. Pasar a Google Maps es reescribir solo esa carpeta con la misma interfaz, sin tocar las pantallas.
+  - Antes se usó `react-native-maps`: en Expo Go para Android el mapa salía gris, porque Google rechaza la clave de Maps que trae Expo Go ([expo#49323](https://github.com/expo/expo/issues/49323)). Una clave propia exige una cuenta de facturación en Google Cloud, que no tenemos.
+- [x] **Etapa 11 — Development build** (`expo-dev-client`), compilado localmente con `npx expo run:android`. MapLibre no está en Expo Go.
+  - Paquete `com.prop.app` (Android) y bundle id `com.prop.app` (iOS).
+  - Desde aquí la app se prueba con el development build, no con Expo Go. Se adelanta el que pedía la etapa 29.
+  - Probado en un Android físico: el mapa, la cámara, los toques y la API funcionan. El build con EAS queda para más adelante.
+  - En Android, MapLibre no entrega el toque de un marcador en dispositivos físicos ([#1018](https://github.com/maplibre/maplibre-react-native/issues/1018)). `MapView` lo detecta por su cuenta (`components/ui/map/markerPress.ts`).
 
 ## Descubrimiento (rama `feat/discovery`)
 
@@ -116,7 +114,7 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 
 ## Google OAuth (rama `feat/google-oauth`)
 
-- [ ] **Etapa 29 — Inicio con Google:** development build (deja de servir Expo Go), botón de Google visible, elección de rol en el primer inicio y la función `set_initial_role`.
+- [ ] **Etapa 29 — Inicio con Google:** sobre el development build de la etapa 11, botón de Google visible, elección de rol en el primer inicio y la función `set_initial_role`.
 
 ## Decisiones tomadas
 
@@ -128,5 +126,8 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 - El correo vive solo en `auth.users` y se lee con `get_user_emails`, con la misma visibilidad que el teléfono: el dueño de una propiedad publicada es contactable desde el catálogo.
 - El inquilino contacta al dueño por fuera de la app (WhatsApp o correo); el contrato lo crea el dueño buscando al inquilino por correo.
 - La API de Express solo hace lo que necesita secretos o servicios externos; lo demás va directo a Supabase con RLS. Usa la misma autenticación de Supabase. Por ahora corre local.
-- Mapas con `react-native-maps` en lugar de `expo-maps`. Se eligió porque funcionaba en Expo Go, pero en Android el mapa no carga ahí (ver el establecimiento de la API). Por eso se adelanta el development build.
+- Mapas con MapLibre y OpenFreeMap en lugar de Google Maps, porque Google exige una cuenta de facturación y no tenemos.
+  - El proveedor queda aislado en `components/ui/map/`, para poder cambiar a Google Maps si después hay facturación.
+  - MapLibre no funciona en Expo Go, así que se adelanta el development build.
+- Google OAuth (etapa 29) no necesita cuenta de facturación: la pantalla de consentimiento y los client IDs de OAuth son gratis.
 - La búsqueda con IA queda pendiente, sin proveedor elegido.

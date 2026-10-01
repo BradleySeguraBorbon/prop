@@ -6,13 +6,20 @@ Cliente en React Native + Expo (Expo Router). El modelo de datos, los roles, RLS
 
 Expo SDK 57. Todos los comandos se ejecutan dentro de `app/`.
 
+La app usa un **development build** (`expo-dev-client`), no Expo Go: el mapa (MapLibre) tiene código nativo que Expo Go no incluye. Para compilar localmente se necesita Android Studio con el SDK de Android y el JDK 17.
+
 ```bash
 npm install
-cp .env.example .env        # completar la URL y la publishable key de Supabase
-npx expo start              # abrir con Expo Go escaneando el QR
+cp .env.example .env        # completar la URL y la publishable key de Supabase, y la URL de la API
+npx expo run:android        # compila e instala el development build (teléfono por USB o emulador)
+npx expo start              # el día a día: con la app ya instalada, abre el servidor de JS
 npx expo install <paquete>  # siempre en lugar de npm install, para respetar la versión del SDK
 npx tsc --noEmit            # typecheck antes de dar algo por terminado
 ```
+
+- **Cuándo recompilar:** solo hace falta volver a correr `npx expo run:android` al agregar una librería con código nativo o al cambiar `app.json`. Los cambios de JS y TS se ven al instante con `npx expo start`.
+- **La carpeta `android/` se genera** (`npx expo prebuild`) y está en `.gitignore`: nunca se edita a mano. Lo nativo se configura en `app.json` y los plugins.
+- **Paquete:** `com.prop.app`.
 
 Tipos del esquema, que se regeneran tras cada migración. Se ejecuta desde la raíz del repo:
 
@@ -75,11 +82,12 @@ Convenciones de componentes:
 - **Errores de la base y de la API:** se traducen con `translateError(error)` de `@/lib/errors`.
 - **API de Express:** se llama con `apiFetch(path, { method, query, body })` de `@/lib/api`, desde el `api.ts` de la feature.
   - Manda el token de la sesión de Supabase y lanza los errores con la misma forma que la base.
-  - La URL sale de `EXPO_PUBLIC_API_URL`: en Expo Go es la IP de la PC, no `localhost` (ver [api/README.md](../api/README.md)).
+  - La URL sale de `EXPO_PUBLIC_API_URL`: en el teléfono es la IP de la PC, no `localhost` (ver [api/README.md](../api/README.md)).
   - Solo se usa para lo que la API resuelve (secretos o servicios externos); lo demás va directo a Supabase.
-- **Mapas:** `MapView` y `MapMarker` de `@/components/ui`, que envuelven `react-native-maps`. Las features no importan la librería directamente.
-  - En Android no se ven en Expo Go: el mapa sale gris.
-  - Hace falta el development build con clave propia de Google Maps (pendiente; ver [docs/roadmap-app.md](../docs/roadmap-app.md)).
+- **Mapas:** `MapView` y `MapMarker` de `@/components/ui`, con tipos propios (`LatLng`, `MapBounds`, `MapViewport`) que no dependen del proveedor.
+  - Hoy los implementa MapLibre con los mapas de OpenFreeMap, sin clave ni costo. El estilo se puede cambiar con `EXPO_PUBLIC_MAP_STYLE_URL`.
+  - ESLint impide importar la librería fuera de `components/ui/map/`. Para pasar a Google Maps se reescribe solo esa carpeta con la misma interfaz.
+  - Los movimientos del mapa llegan por `onViewportChange` (centro, zoom y bordes visibles), y la cámara se mueve por ref (`moveTo` y `fitBounds`).
 - **Sesión:** `useAuth()` de `features/auth/AuthProvider` devuelve `session` y `profile`, con el rol. Los guards de `src/app/_layout.tsx` redirigen solos al entrar o salir; ninguna pantalla navega manualmente tras el login.
 
 ## Idiomas (i18n)
