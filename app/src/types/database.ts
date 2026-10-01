@@ -958,6 +958,35 @@ export type Database = {
         Args: { p_paid_at: string; p_payment_id: string; p_reference?: string }
         Returns: undefined
       }
+      search_properties: {
+        Args: {
+          p_division_id?: string
+          p_east?: number
+          p_limit?: number
+          p_max_price?: number
+          p_min_capacity?: number
+          p_min_price?: number
+          p_north?: number
+          p_offset?: number
+          p_south?: number
+          p_types?: Database["public"]["Enums"]["property_type"][]
+          p_west?: number
+        }
+        Returns: {
+          canton: string
+          capacity: number
+          id: string
+          is_featured: boolean
+          latitude: number
+          locality: string
+          longitude: number
+          monthly_price: number
+          photo_url: string
+          title: string
+          total_count: number
+          type: Database["public"]["Enums"]["property_type"]
+        }[]
+      }
       user_role_of: {
         Args: { p_user_id: string }
         Returns: Database["public"]["Enums"]["user_role"]
