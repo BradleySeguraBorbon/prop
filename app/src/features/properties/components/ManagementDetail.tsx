@@ -152,7 +152,7 @@ export function ManagementDetail({ property, photos, contract, nextPayment, open
                 </Text>
               </View>
             </View>
-            {/* Destino: contracts/[id] (Etapa 11) */}
+            {/* Destino: contracts/[id] (Etapa 15) */}
             <Button label={t('detail.contract.manage')} variant="secondary" disabled />
           </View>
         ) : (
@@ -160,7 +160,7 @@ export function ManagementDetail({ property, photos, contract, nextPayment, open
             <Text variant="body" color={colors.text.secondary}>
               {t('detail.contract.empty')}
             </Text>
-            {/* Crear contrato: modal de este detalle con find_user_by_email (Etapa 11) */}
+            {/* Crear contrato: modal de este detalle con find_user_by_email (Etapa 15) */}
             {canManage ? <Button label={t('detail.contract.create')} variant="secondary" disabled /> : null}
           </View>
         )}
@@ -208,7 +208,7 @@ export function ManagementDetail({ property, photos, contract, nextPayment, open
       ) : null}
 
       <View style={[styles.section, styles.bottom]}>
-        {/* Tickets (Etapa 14) y bitácora (Etapa 12) se conectan en sus etapas */}
+        {/* Tickets (Etapa 18) y bitácora (Etapa 16) se conectan en sus etapas */}
         <View style={[styles.tile, { backgroundColor: colors.semantic.warning.bg }]}>
           <IconTicket size={20} color={colors.semantic.warning.text} />
           <Text variant="body" color={colors.semantic.warning.text}>

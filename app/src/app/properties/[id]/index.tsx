@@ -10,7 +10,7 @@ import { useTheme } from '@/theme';
 
 /**
  * Detalle de propiedad: una ruta, variante según quién mira (ver app/README.md).
- * Dueño y gestores: gestión. Cualquier otro: detalle público (Etapa 8).
+ * Dueño y gestores: gestión. Cualquier otro: detalle público (Etapa 12).
  */
 export default function PropertyDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -52,7 +52,7 @@ export default function PropertyDetailScreen() {
   const isMember = data.canManage || data.managers.active.length > 0;
 
   if (!isMember) {
-    // PROVISIONAL: detalle público, ver Etapa 8 en docs/roadmap-app.md
+    // PROVISIONAL: detalle público, ver Etapa 12 en docs/roadmap-app.md
     return (
       <Screen surface="card" header={header}>
         <EmptyState icon={IconClock} title={tCommon('comingSoon.title')} message={tCommon('comingSoon.message')} />
