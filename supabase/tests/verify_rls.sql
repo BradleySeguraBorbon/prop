@@ -467,6 +467,19 @@ begin
     exists (select 1 from users where id = pg_temp.uid('owner')));
   perform pg_temp.ok('Extra. Anon no ve al inquilino',
     not exists (select 1 from users where id = pg_temp.uid('tenant')));
+  perform pg_temp.ok('Extra. Anon encuentra la publicada en search_properties',
+    exists (select 1 from search_properties() where id = pg_temp.uid('pub')));
+  perform pg_temp.ok('Extra. Anon no encuentra la ocupada en search_properties',
+    not exists (select 1 from search_properties() where id = pg_temp.uid('prop')));
+end $$;
+reset role;
+
+-- La búsqueda es solo del catálogo: el dueño tampoco ve ahí su propiedad no publicada
+select pg_temp.login('owner');
+do $$
+begin
+  perform pg_temp.ok('Extra. search_properties omite la no publicada del propio dueño',
+    not exists (select 1 from search_properties() where id = pg_temp.uid('prop')));
 end $$;
 reset role;
 

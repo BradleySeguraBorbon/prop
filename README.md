@@ -120,6 +120,8 @@ Las políticas aplican igual desde la app y desde la API, porque ambas usan el J
 - **Búsqueda de cuentas.** Para invitar a un gestor o crear un contrato se usa `find_user_by_email(correo, rol)`, que solo devuelve datos básicos de coincidencias exactas.
 - **Correo.** Vive solo en `auth.users`, sin copia en `public.users`. `get_user_emails(ids)` lo devuelve para los usuarios que `can_view_user` permite ver (la misma visibilidad que el teléfono) y omite los demás.
 - **Catálogo público.** Sin sesión (`anon`) se ven las propiedades publicadas, sus fotos, su ubicación y el perfil del dueño.
+- **Búsqueda.** `search_properties` filtra el catálogo por división (provincia, cantón o distrito, con sus hijas), precio, tipo, capacidad y bordes del mapa. Es `security invoker` (aplica RLS) y además exige `status = 'publicada'`, para que el dueño no vea ahí sus propiedades sin publicar. Devuelve el total de coincidencias en `total_count`.
+- **Guardados.** `user_saved_properties` solo se ve y se modifica por su dueño; una propiedad guardada que deja de estar publicada desaparece de la lista por RLS, aunque su fila siga.
 - **Invitaciones.** El gestor con una invitación pendiente ve la propiedad que lo invita y a su dueño (`can_view_property` y `can_view_user`), para decidir si acepta. Sus permisos siguen exigiendo la asignación activa.
 
 ## Estado actual
