@@ -1,0 +1,19 @@
+{
+  "detail": {
+    "perMonth": "per month",
+    "owner": "Owner",
+    "description": "Description",
+    "location": "Location",
+    "contact": "Contact owner"
+  },
+  "contact": {
+    "title": "Contact owner",
+    "message": "Reach out to {{name}} however you prefer.",
+    "empty": "This owner has no contact options available yet.",
+    "openError": "The app couldn't be opened. Check that it's installed.",
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "email": "Email"
+    }
+  }
+}

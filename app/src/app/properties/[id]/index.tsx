@@ -2,7 +2,8 @@ import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 
-import { EmptyState, Header, IconAlertCircle, IconClock, IconHome, Screen } from '@/components/ui';
+import { EmptyState, Header, IconAlertCircle, IconHome, Screen } from '@/components/ui';
+import { PublicDetailScreen } from '@/features/discovery/components/PublicDetailScreen';
 import { ManagementDetail } from '@/features/properties/components/ManagementDetail';
 import { usePropertyDetail } from '@/features/properties/hooks/usePropertyDetail';
 import { translateError } from '@/lib/errors';
@@ -10,7 +11,7 @@ import { useTheme } from '@/theme';
 
 /**
  * Detalle de propiedad: una ruta, variante según quién mira (ver app/README.md).
- * Dueño y gestores: gestión. Cualquier otro: detalle público (Etapa 12).
+ * Dueño y gestores: gestión. Cualquier otro: detalle público, solo de propiedades publicadas.
  */
 export default function PropertyDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -52,10 +53,9 @@ export default function PropertyDetailScreen() {
   const isMember = data.canManage || data.managers.active.length > 0;
 
   if (!isMember) {
-    // PROVISIONAL: detalle público, ver Etapa 12 en docs/roadmap-app.md
     return (
-      <Screen surface="card" header={header}>
-        <EmptyState icon={IconClock} title={tCommon('comingSoon.title')} message={tCommon('comingSoon.message')} />
+      <Screen surface="card" header={header} edges={['top', 'left', 'right']} style={styles.flush}>
+        <PublicDetailScreen propertyId={id} />
       </Screen>
     );
   }

@@ -1,0 +1,19 @@
+{
+  "detail": {
+    "perMonth": "por mes",
+    "owner": "Propietario",
+    "description": "Descripción",
+    "location": "Ubicación",
+    "contact": "Contactar propietario"
+  },
+  "contact": {
+    "title": "Contactar propietario",
+    "message": "Escríbele a {{name}} por el medio que prefieras.",
+    "empty": "Este propietario todavía no tiene medios de contacto disponibles.",
+    "openError": "No se pudo abrir la aplicación. Revisa que esté instalada.",
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "email": "Correo"
+    }
+  }
+}

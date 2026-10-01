@@ -1,5 +1,6 @@
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/ui';
 import { PropertyImage } from '@/features/properties/components/PropertyImage';
@@ -8,7 +9,7 @@ import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
 import type { RecommendedProperty } from '../api';
 
-// Tarjeta compacta de "Recomendados para ti": foto, título y precio mensual
+// Tarjeta compacta de "Recomendados para ti": foto, título y precio mensual. Abre el detalle público.
 export function PropertyCard({ property }: { property: RecommendedProperty }) {
   const { t } = useTranslation('home');
   const { colors } = useTheme();
@@ -16,7 +17,11 @@ export function PropertyCard({ property }: { property: RecommendedProperty }) {
   const format = useFormatters();
 
   return (
-    <View style={styles.card}>
+    <Pressable
+      accessibilityRole="button"
+      onPress={() => router.push({ pathname: '/properties/[id]', params: { id: property.id } })}
+      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+    >
       {property.photoUrl ? (
         <PropertyImage url={property.photoUrl} thumbnail style={styles.photo} />
       ) : (
@@ -30,7 +35,7 @@ export function PropertyCard({ property }: { property: RecommendedProperty }) {
           {t('seeker.perMonth', { price: format.currency(property.monthly_price) })}
         </Text>
       </View>
-    </View>
+    </Pressable>
   );
 }
 
@@ -47,4 +52,5 @@ const createStyles = ({ colors }: Theme) =>
     photo: { height: 100, width: '100%' },
     placeholder: { backgroundColor: colors.imagePlaceholder.cyan200 },
     body: { padding: 10, gap: 4 },
+    pressed: { opacity: 0.85 },
   });
