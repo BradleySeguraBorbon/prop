@@ -9,6 +9,7 @@ Plan de trabajo del cliente y en qué etapa va: ver [docs/roadmap-app.md](docs/r
 ## Permisos
 
 - **Nunca** ejecutar `npx supabase db push`, commits, pushes ni otra acción sobre la base compartida o el repo remoto sin permiso explícito. Crear archivos de migración con `npx supabase migration new` sí está permitido.
+- **Nunca** ejecutar acciones de git que cambien el estado del repo sin permiso explícito, ni siquiera locales: crear, cambiar o borrar ramas, commits, merges, rebases, stash, reset, checkout de archivos, tags, etc. Solo se permiten consultas (`status`, `diff`, `log`, `show`, `branch` sin argumentos). Si una tarea parece requerir una rama nueva, preguntar primero desde qué rama crearla (normalmente `develop`, que puede tener PRs ya fusionados).
 - Si un punto del diseño de la app no está claro, preguntar antes de implementar.
 
 ## Convenciones
