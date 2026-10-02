@@ -8,7 +8,6 @@ import { useFormatters } from '@/lib/format';
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
 import { IconCalendar, IconX } from './icons';
-import { Sheet } from './Sheet';
 import { Text } from './Text';
 
 type DateFieldProps = {
@@ -23,20 +22,24 @@ type DateFieldProps = {
   minimumDate?: string;
   /** Mensaje de error ya traducido */
   error?: string;
+  /** Fecha con el mes completo ("12 de septiembre de 2026"), como en Agregar evento */
+  longFormat?: boolean;
 };
 
 /**
- * Campo de fecha. En Android abre el diálogo de Material; en iOS, el calendario
- * dentro de una hoja inferior.
+ * Campo de fecha. En Android abre el diálogo de Material. En iOS, con una fecha
+ * elegida, muestra el selector compacto nativo (abre su propio popover, así que
+ * funciona dentro de una hoja sin abrir otra); vacío, al tocarlo toma el día inicial.
  * El diálogo de Android trabaja con la medianoche UTC del día elegido: se le pasa
  * y se lee así, para que en Costa Rica (UTC-6) no se corra al día anterior.
  */
-export function DateField({ label, placeholder, value, onChange, onClear, minimumDate, error }: DateFieldProps) {
+export function DateField({ label, placeholder, value, onChange, onClear, minimumDate, error, longFormat }: DateFieldProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
   const format = useFormatters();
   const [open, setOpen] = useState(false);
+  const formatDate = longFormat ? format.longDate : format.mediumDate;
 
   const current = value ? parseISODate(value) : minimumDate ? parseISODate(minimumDate) : new Date();
   const minimum = minimumDate ? parseISODate(minimumDate) : undefined;
@@ -52,29 +55,41 @@ export function DateField({ label, placeholder, value, onChange, onClear, minimu
 
   return (
     <View style={styles.container}>
-      <Text variant="bodySmall" weight="medium" color={colors.text.secondary}>
+      <Text variant="caption" weight="medium" color={colors.text.secondary}>
         {label}
       </Text>
       <View style={[styles.field, !!error && styles.invalid]}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={label}
-          accessibilityValue={{
-            text: value ? format.mediumDate(value) : placeholder,
-          }}
-          onPress={() => setOpen(true)}
-          style={styles.press}
-        >
-          <Text
-            variant="bodyLarge"
-            color={value ? colors.text.primary : colors.text.mutedIcon}
-            numberOfLines={1}
-            style={styles.value}
+        {Platform.OS === 'ios' && value ? (
+          <View style={styles.press}>
+            <DateTimePicker
+              value={current}
+              minimumDate={minimum}
+              display="compact"
+              accentColor={colors.brand[500]}
+              onValueChange={(_, date) => select(date)}
+            />
+          </View>
+        ) : (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={label}
+            accessibilityValue={{
+              text: value ? formatDate(value) : placeholder,
+            }}
+            onPress={() => (Platform.OS === 'ios' ? onChange(toISODate(current)) : setOpen(true))}
+            style={styles.press}
           >
-            {value ? format.mediumDate(value) : placeholder}
-          </Text>
-          {value && onClear ? null : <IconCalendar size={18} color={colors.brand[700]} />}
-        </Pressable>
+            <Text
+              variant="body"
+              color={value ? colors.text.primary : colors.text.mutedIcon}
+              numberOfLines={1}
+              style={styles.value}
+            >
+              {value ? formatDate(value) : placeholder}
+            </Text>
+            {value && onClear ? null : <IconCalendar size={18} color={colors.brand[700]} />}
+          </Pressable>
+        )}
         {/* Una fecha opcional ya elegida cambia el calendario por el botón de borrar */}
         {value && onClear ? (
           <Pressable accessibilityRole="button" accessibilityLabel={t('actions.clear')} hitSlop={8} onPress={onClear}>
@@ -99,18 +114,6 @@ export function DateField({ label, placeholder, value, onChange, onClear, minimu
           onDismiss={() => setOpen(false)}
         />
       ) : null}
-
-      {Platform.OS === 'ios' ? (
-        <Sheet visible={open} title={label} onClose={() => setOpen(false)}>
-          <DateTimePicker
-            value={current}
-            minimumDate={minimum}
-            display="inline"
-            accentColor={colors.brand[500]}
-            onValueChange={(_, date) => select(date)}
-          />
-        </Sheet>
-      ) : null}
     </View>
   );
 }
@@ -122,8 +125,8 @@ const createStyles = ({ colors }: Theme) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: 8,
-      minHeight: 48,
-      paddingHorizontal: 14,
+      minHeight: 44,
+      paddingHorizontal: 12,
       borderRadius: radii.control,
       borderWidth: 1,
       borderColor: colors.border.default,

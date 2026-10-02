@@ -49,10 +49,12 @@ export function Sheet({ visible, title, onClose, children }: SheetProps) {
   );
 }
 
-const createStyles = ({ colors }: Theme) =>
+const createStyles = ({ colors, shadows }: Theme) =>
   StyleSheet.create({
-    fill: { flex: 1 },
-    backdrop: { flex: 1, backgroundColor: colors.sheet.backdrop },
+    // La hoja va abajo; el fondo oscuro cubre toda la pantalla detrás, también bajo
+    // las esquinas redondeadas (si terminara donde empieza la hoja, se verían rectas)
+    fill: { flex: 1, justifyContent: 'flex-end' },
+    backdrop: { ...StyleSheet.absoluteFill, backgroundColor: colors.sheet.backdrop },
     sheet: {
       maxHeight: '85%',
       paddingHorizontal: 20,
@@ -60,6 +62,7 @@ const createStyles = ({ colors }: Theme) =>
       borderTopLeftRadius: radii.screen,
       borderTopRightRadius: radii.screen,
       backgroundColor: colors.surface.app,
+      boxShadow: shadows.sheet,
     },
     handle: {
       alignSelf: 'center',

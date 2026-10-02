@@ -11,6 +11,7 @@ export { FilterTabs } from './FilterTabs';
 export { Header } from './Header';
 export * from './icons';
 export * from './map';
+export { MonthCalendar } from './MonthCalendar';
 export { Screen } from './Screen';
 export { SegmentedControl } from './SegmentedControl';
 export { SelectField } from './SelectField';
