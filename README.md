@@ -84,7 +84,7 @@ Luego commitear el archivo. El otro colaborador solo necesita `git pull`, ya que
 `contract_events` es la línea de tiempo del contrato y es **inmutable**: no se actualiza ni se borra.
 
 - Los eventos derivados (contratos, tickets, pagos) los escriben triggers `security definer`, que registran el `actor_id` desde `auth.uid()`. Cuando es nulo, se muestra como "Sistema".
-- Los eventos manuales son los que inserta el propietario desde "Agregar evento", y son los únicos que entran con `event_type = 'evento'`.
+- Los eventos manuales son los que inserta el propietario desde "Agregar evento", y son los únicos que entran con `event_type = 'evento'`. Su `occurred_on` es el día en que ocurrió u ocurrirá (puede ser futuro) y lo ubica en el calendario del contrato; `created_at` es cuándo se registró.
 - **Toda acción nueva que deba quedar registrada se implementa como trigger, no escribiendo desde el cliente.**
 
 ## Tickets
@@ -130,7 +130,9 @@ Las políticas aplican igual desde la app y desde la API, porque ambas usan el J
   - Un trigger exige que la cuenta sea de inquilino y que ni la propiedad ni el inquilino tengan un contrato activo. Además, hay una sola solicitud pendiente por propiedad.
   - Crear y aceptar exigen plan vigente; cancelar no.
   - Mientras está pendiente, el inquilino ve la propiedad (aunque no esté publicada), a su dueño y a quien la envió; quien tiene `contrato` ve al inquilino.
-- **Estado de la propiedad.** Un trigger en `contracts` la pasa a `ocupada` al crearse un contrato activo y a `pausada` cuando ese contrato termina o se cancela. El dueño la vuelve a publicar a mano, porque tras un desalojo suele hacer falta mantenimiento.
+- **Reactivación.** Un contrato terminado solo vuelve a `activo` con una solicitud aceptada: una fila de `contract_requests` con `contract_id`. Un trigger de guardia rechaza el `update` directo (`CONTRACT_REACTIVATION_REQUIRES_REQUEST`).
+- **No es un contrato legal.** La app apoya el proceso, pero no sustituye al contrato. Por eso editar los términos no pide la aceptación del inquilino (queda en la bitácora); crear y reactivar sí.
+- **Estado de la propiedad.** Un trigger en `contracts` la pasa a `ocupada` al crearse o reactivarse un contrato y a `pausada` cuando termina o se cancela. El dueño la vuelve a publicar a mano, porque tras un desalojo suele hacer falta mantenimiento.
 
 ## Estado actual
 
