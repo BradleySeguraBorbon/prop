@@ -83,23 +83,17 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 ## Contrato y pagos (rama `feat/contracts`)
 
 - [x] **Etapa 15 — Gestión de contrato** `contracts/[id]`, con los modales de editar detalles y agregar evento, y la pestaña Contrato del inquilino. Aviso "Esta propiedad no tiene un plan activo" en lugar del error de RLS.
-  - [x] **Parte 1 — Solicitud de contrato.**
-    - Migración `contract_requests`: el dueño (o un gestor con `contrato`) envía una solicitud con los términos y el contrato se crea cuando el inquilino la acepta (`respond_contract_request`). Se puede cancelar mientras está pendiente (`cancel_contract_request`).
-    - Pantalla `properties/[id]/contract-new`, a la que lleva "Crear contrato" del detalle de gestión. Busca al inquilino por correo y pide monto (prellenado con el precio), día de pago, inicio y fin opcional.
-    - Detalle de solicitud `contracts/requests/[id]`: propiedad, quién la envió, términos y acciones según el rol (aceptar o rechazar el inquilino; cancelar quien tiene `contrato`).
-    - El detalle de gestión muestra una tarjeta compacta de la solicitud pendiente que lleva a su detalle.
-    - El inquilino sin contrato ve en su inicio solo la solicitud más reciente; si hay más, un enlace discreto lleva a Notificaciones (etapa 24). Al aceptar, las pestañas y el inicio pasan a la variante con contrato; su rol no cambia.
-    - La búsqueda por correo se extrajo a `features/users` (`UserEmailSearch` y `useUserEmailSearch`), compartida con la invitación de gestores.
-    - `DateField` en `components/ui`, con el selector de fechas de `@expo/ui`, que ya estaba en el development build.
-    - Estado de la propiedad por trigger: `ocupada` al crearse el contrato y `pausada` al finalizar o cancelarse. El dueño la vuelve a publicar a mano, porque tras un desalojo suele hacer falta mantenimiento.
-  - [x] **Parte 2 — Gestión** `contracts/[id]` y la pestaña Contrato del inquilino (misma vista, `ContractOverview`).
-    - Encabezado con la contraparte, próximo pago y tickets abiertos; datos del contrato (solo lectura para el inquilino).
-    - Calendario propio (`MonthCalendar`, sin dependencias): día de pago resaltado, puntos de tickets y eventos; al tocar un día se listan.
-    - Editar detalles (sin el estado) y agregar evento (título, fecha y descripción, sin selector de tipo). Migración `contract_management`: `contract_events.occurred_on`.
-    - Menú ⋮: finalizar (una sola acción; `cancelado` queda en el enum sin uso) y la propiedad pasa a `pausada`; reactivar envía una solicitud al inquilino (`contracts/[id]/reactivate`), que reutiliza `contract_requests` con `contract_id`. Un update directo a `activo` está bloqueado.
-    - Aviso "no es un contrato legal" en la solicitud, su detalle y la edición.
-    - "Gestionar contrato" y el acceso "Contrato" de los paneles navegan al contrato. Pagos, tickets, bitácora, reseñas e historial se ven pero navegan en sus etapas.
-    - En iOS, `DateField` usa el selector compacto nativo, para no abrir una hoja dentro de otra.
+  - [x] **Parte 1 — Solicitud de contrato** (migración `contract_requests`).
+    - El dueño (o un gestor con `contrato`) busca al inquilino por correo en `properties/[id]/contract-new` y le envía una solicitud con los términos.
+    - El contrato se crea solo cuando el inquilino acepta en `contracts/requests/[id]`. Quien la envió puede cancelarla mientras está pendiente.
+    - El detalle de gestión muestra la solicitud pendiente; el inicio del buscador, la más reciente y un enlace a las demás (Notificaciones, etapa 24).
+    - La propiedad pasa a `ocupada` al crearse el contrato y a `pausada` al terminar; el dueño la vuelve a publicar a mano.
+  - [x] **Parte 2 — Gestión del contrato** (migración `contract_management`).
+    - `contracts/[id]` (dueño y gestores) y la pestaña Contrato del inquilino comparten la vista del mockup: banda con la contraparte y métricas, que se compacta al hacer scroll.
+    - Editar detalles y agregar evento con fecha (`occurred_on`); el inquilino ve todo en solo lectura.
+    - Eventos en vista de calendario o de próximos (pagos, tickets y eventos), con la lista completa en una hoja.
+    - Menú ⋮: finalizar el contrato o reactivarlo con una solicitud que el inquilino acepta. Aviso breve de que la app no sustituye un contrato legal.
+    - Pagos, tickets, bitácora, reseñas e historial se ven pero navegan en sus etapas.
 - [ ] **Etapa 16 — Bitácora** `contracts/[id]/logbook`, reutilizando las traducciones por `event_code` del namespace `contracts`.
 - [ ] **Etapa 17 — Seguimiento de pagos** `contracts/[id]/payments`: registrar, confirmar o rechazar con `pagos`; el inquilino solo avisa un pago (`report_payment`). Conecta "Ver pagos".
 
