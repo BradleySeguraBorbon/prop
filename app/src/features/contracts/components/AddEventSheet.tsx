@@ -15,6 +15,7 @@ import { addContractEvent } from '../api';
 import { contractEventSchema, type ContractEventForm } from '../schemas';
 
 type AddEventSheetProps = {
+  visible: boolean;
   contractId: string;
   onClose: () => void;
   onAdded: () => void;
@@ -24,7 +25,7 @@ type AddEventSheetProps = {
  * Agregar evento (mockup prop_modal_agregar_evento), sin el selector de tipo:
  * pagos y tickets se registran en sus pantallas. La fecha ubica el evento en el calendario.
  */
-export function AddEventSheet({ contractId, onClose, onAdded }: AddEventSheetProps) {
+export function AddEventSheet({ visible, contractId, onClose, onAdded }: AddEventSheetProps) {
   const { t } = useTranslation('contracts');
   const { colors } = useTheme();
   const { profile } = useAuth();
@@ -55,7 +56,7 @@ export function AddEventSheet({ contractId, onClose, onAdded }: AddEventSheetPro
   });
 
   return (
-    <Sheet visible title={t('event.title')} onClose={onClose}>
+    <Sheet visible={visible} title={t('event.title')} onClose={onClose}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
         <Controller
           control={control}

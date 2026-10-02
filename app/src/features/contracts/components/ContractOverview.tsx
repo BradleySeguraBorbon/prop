@@ -71,6 +71,9 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
   const { profile } = useAuth();
   const { data, error, isLoading, refetch } = useContractDetail(contractId);
   const [sheet, setSheet] = useState<OpenSheet>(null);
+  // Cambia en cada apertura: las hojas siguen montadas para animar su salida, y la key nueva
+  // vuelve a crearlas al abrirse, con el formulario limpio
+  const [opened, setOpened] = useState(0);
 
   // Encabezado compacto: aparece cuando la banda completa ya casi salió de la pantalla
   const scrollY = useSharedValue(0);
@@ -135,7 +138,7 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
   const nextLabel =
     daysLeft === null ? t('detail.noUpcoming') : daysLeft <= 0 ? t('detail.today') : t('detail.inDays', { count: daysLeft });
 
-  const menu = canWrite ? () => setSheet('menu') : undefined;
+  const menu = canWrite ? () => openSheet('menu') : undefined;
 
   // Nombre de la contraparte, estado y propiedad: en la banda completa y en la compacta
   const personInfo = (
@@ -155,6 +158,11 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
       </Text>
     </View>
   );
+
+  function openSheet(next: Exclude<OpenSheet, null>) {
+    setOpened((value) => value + 1);
+    setSheet(next);
+  }
 
   function closeAndRefresh() {
     setSheet(null);
@@ -190,9 +198,9 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
 
         {showActions ? (
           <View style={styles.actionBar}>
-            <BarAction icon={IconEdit} label={t('detail.edit')} onPress={() => setSheet('edit')} />
+            <BarAction icon={IconEdit} label={t('detail.edit')} onPress={() => openSheet('edit')} />
             <View style={styles.barDivider} />
-            <BarAction icon={IconCalendarPlus} label={t('detail.addEvent')} onPress={() => setSheet('event')} />
+            <BarAction icon={IconCalendarPlus} label={t('detail.addEvent')} onPress={() => openSheet('event')} />
           </View>
         ) : null}
 
@@ -230,7 +238,7 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
                   accessibilityRole="button"
                   accessibilityLabel={t('detail.addEvent')}
                   hitSlop={10}
-                  onPress={() => setSheet('event')}
+                  onPress={() => openSheet('event')}
                   style={styles.addButton}
                 >
                   <IconPlus size={16} color={colors.brand[500]} />
@@ -279,9 +287,27 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
         </View>
       </Animated.View>
 
-      {sheet === 'edit' ? <EditContractSheet contract={contract} onClose={() => setSheet(null)} onSaved={closeAndRefresh} /> : null}
-      {sheet === 'event' ? <AddEventSheet contractId={contract.id} onClose={() => setSheet(null)} onAdded={closeAndRefresh} /> : null}
-      {sheet === 'menu' ? <ContractMenuSheet contract={contract} onClose={() => setSheet(null)} onChanged={closeAndRefresh} /> : null}
+      <EditContractSheet
+        key={`edit-${opened}`}
+        visible={sheet === 'edit'}
+        contract={contract}
+        onClose={() => setSheet(null)}
+        onSaved={closeAndRefresh}
+      />
+      <AddEventSheet
+        key={`event-${opened}`}
+        visible={sheet === 'event'}
+        contractId={contract.id}
+        onClose={() => setSheet(null)}
+        onAdded={closeAndRefresh}
+      />
+      <ContractMenuSheet
+        key={`menu-${opened}`}
+        visible={sheet === 'menu'}
+        contract={contract}
+        onClose={() => setSheet(null)}
+        onChanged={closeAndRefresh}
+      />
     </View>
   );
 }

@@ -10,6 +10,7 @@ import { useStyles, useTheme, type Theme } from '@/theme';
 import { endContract, type ContractDetail } from '../api';
 
 type ContractMenuSheetProps = {
+  visible: boolean;
   contract: ContractDetail['contract'];
   onClose: () => void;
   onChanged: () => void;
@@ -21,7 +22,7 @@ type Option = { key: string; label: string; destructive?: boolean; onPress: () =
  * Menú ⋮ del contrato. Activo: finalizar (la propiedad pasa a pausada).
  * Terminado: reactivar, que envía una solicitud al inquilino.
  */
-export function ContractMenuSheet({ contract, onClose, onChanged }: ContractMenuSheetProps) {
+export function ContractMenuSheet({ visible, contract, onClose, onChanged }: ContractMenuSheetProps) {
   const { t } = useTranslation('contracts');
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
@@ -61,7 +62,7 @@ export function ContractMenuSheet({ contract, onClose, onChanged }: ContractMenu
         ];
 
   return (
-    <Sheet visible title={t('end.menuTitle')} onClose={onClose}>
+    <Sheet visible={visible} title={t('end.menuTitle')} onClose={onClose}>
       <View>
         {options.map((option) => (
           <Pressable

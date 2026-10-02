@@ -14,6 +14,7 @@ import { ContractTermsFields } from './ContractTermsFields';
 import { LegalNotice } from './LegalNotice';
 
 type EditContractSheetProps = {
+  visible: boolean;
   contract: ContractDetail['contract'];
   onClose: () => void;
   onSaved: () => void;
@@ -22,9 +23,10 @@ type EditContractSheetProps = {
 /**
  * Editar detalles (mockup prop_modal_editar_detalles_contrato), sin el estado:
  * terminar o reactivar va en el menú del contrato. Se aplica sin la aceptación
- * del inquilino y queda en la bitácora. Se monta al abrirse, con los términos actuales.
+ * del inquilino y queda en la bitácora. Quien la usa le cambia la key al abrirla, para
+ * que el formulario empiece con los términos actuales.
  */
-export function EditContractSheet({ contract, onClose, onSaved }: EditContractSheetProps) {
+export function EditContractSheet({ visible, contract, onClose, onSaved }: EditContractSheetProps) {
   const { t } = useTranslation('contracts');
   const { colors } = useTheme();
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +47,7 @@ export function EditContractSheet({ contract, onClose, onSaved }: EditContractSh
   });
 
   return (
-    <Sheet visible title={t('edit.title')} onClose={onClose}>
+    <Sheet visible={visible} title={t('edit.title')} onClose={onClose}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
         <ContractTermsFields control={control} errors={errors} />
         {error ? (

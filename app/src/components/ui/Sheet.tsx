@@ -1,7 +1,9 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
@@ -15,18 +17,48 @@ type SheetProps = {
   children: ReactNode;
 };
 
-// Hoja inferior para modales de formulario y listas de opciones (tokens sheetModal)
+const OPEN_MS = 260;
+const CLOSE_MS = 200;
+/** Recorrido de la hoja al entrar y salir; basta con que quede fuera de la pantalla */
+const TRAVEL = 800;
+
+/**
+ * Hoja inferior para modales de formulario y listas de opciones (tokens sheetModal).
+ * El fondo oscuro aparece con un fundido y la hoja se desliza desde abajo, cada
+ * uno por su lado: con la animación 'slide' del Modal, el fondo subía junto con la hoja.
+ * Al cerrarse sigue montada hasta que termina de salir.
+ */
 export function Sheet({ visible, title, onClose, children }: SheetProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
   const insets = useSafeAreaInsets();
+  const [mounted, setMounted] = useState(visible);
+  const progress = useSharedValue(0);
+
+  // Al abrirse se monta en el mismo render; al cerrarse, cuando termina de salir
+  if (visible && !mounted) setMounted(true);
+
+  useEffect(() => {
+    if (visible) {
+      progress.value = withTiming(1, { duration: OPEN_MS, easing: Easing.out(Easing.cubic) });
+    } else {
+      progress.value = withTiming(0, { duration: CLOSE_MS, easing: Easing.in(Easing.cubic) }, (finished) => {
+        if (finished) scheduleOnRN(setMounted, false);
+      });
+    }
+  }, [visible, progress]);
+
+  const backdropStyle = useAnimatedStyle(() => ({ opacity: progress.value }));
+  const sheetStyle = useAnimatedStyle(() => ({ transform: [{ translateY: (1 - progress.value) * TRAVEL }] }));
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible={mounted} transparent animationType="none" statusBarTranslucent onRequestClose={onClose}>
       <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <Pressable style={styles.backdrop} onPress={onClose} accessibilityElementsHidden />
-        <View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]}>
+        <Animated.View style={[styles.backdrop, backdropStyle]}>
+          <Pressable style={styles.fill} onPress={onClose} accessibilityElementsHidden />
+        </Animated.View>
+        <Animated.View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }, sheetStyle]}>
           <View style={styles.handle} />
           <View style={styles.header}>
             <Text variant="h2" numberOfLines={1} style={styles.title}>
@@ -43,7 +75,7 @@ export function Sheet({ visible, title, onClose, children }: SheetProps) {
             </Pressable>
           </View>
           {children}
-        </View>
+        </Animated.View>
       </KeyboardAvoidingView>
     </Modal>
   );
