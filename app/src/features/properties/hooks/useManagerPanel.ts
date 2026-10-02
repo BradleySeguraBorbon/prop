@@ -32,7 +32,14 @@ export function useManagerPanel(managerId: string) {
           canRespond: activeByProperty.get(property.id) ?? false,
         });
       } else {
-        items.push({ ...property, assignmentId: assignment.id, role, ownerName, openTickets: openTickets.get(property.id) ?? 0 });
+        items.push({
+          ...property,
+          assignmentId: assignment.id,
+          contractId: assignment.property.contracts[0]?.id ?? null,
+          role,
+          ownerName,
+          openTickets: openTickets.get(property.id) ?? 0,
+        });
       }
     }
 

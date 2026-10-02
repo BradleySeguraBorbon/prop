@@ -84,7 +84,7 @@ Luego commitear el archivo. El otro colaborador solo necesita `git pull`, ya que
 `contract_events` es la línea de tiempo del contrato y es **inmutable**: no se actualiza ni se borra.
 
 - Los eventos derivados (contratos, tickets, pagos) los escriben triggers `security definer`, que registran el `actor_id` desde `auth.uid()`. Cuando es nulo, se muestra como "Sistema".
-- Los eventos manuales son los que inserta el propietario desde "Agregar evento", y son los únicos que entran con `event_type = 'evento'`.
+- Los eventos manuales son los que inserta el propietario desde "Agregar evento", y son los únicos que entran con `event_type = 'evento'`. Su `occurred_on` es el día en que ocurrió u ocurrirá (puede ser futuro) y lo ubica en el calendario del contrato; `created_at` es cuándo se registró.
 - **Toda acción nueva que deba quedar registrada se implementa como trigger, no escribiendo desde el cliente.**
 
 ## Tickets
@@ -123,6 +123,16 @@ Las políticas aplican igual desde la app y desde la API, porque ambas usan el J
 - **Búsqueda.** `search_properties` filtra el catálogo por división (provincia, cantón o distrito, con sus hijas), precio, tipo, capacidad y bordes del mapa. Es `security invoker` (aplica RLS) y además exige `status = 'publicada'`, para que el dueño no vea ahí sus propiedades sin publicar. Devuelve el total de coincidencias en `total_count`.
 - **Guardados.** `user_saved_properties` solo se ve y se modifica por su dueño; una propiedad guardada que deja de estar publicada desaparece de la lista por RLS, aunque su fila siga.
 - **Invitaciones.** El gestor con una invitación pendiente ve la propiedad que lo invita y a su dueño (`can_view_property` y `can_view_user`), para decidir si acepta. Sus permisos siguen exigiendo la asignación activa.
+- **Solicitudes de contrato.** El contrato no se crea directo: quien tiene `contrato` inserta una fila en `contract_requests` con los términos, y el inquilino la acepta o rechaza con `respond_contract_request`.
+  - Al aceptar, la función crea el contrato y cancela las demás solicitudes pendientes del inquilino.
+  - Quien la envió puede retirarla con `cancel_contract_request`.
+  - La tabla no admite `update` ni `delete` desde el cliente.
+  - Un trigger exige que la cuenta sea de inquilino y que ni la propiedad ni el inquilino tengan un contrato activo. Además, hay una sola solicitud pendiente por propiedad.
+  - Crear y aceptar exigen plan vigente; cancelar no.
+  - Mientras está pendiente, el inquilino ve la propiedad (aunque no esté publicada), a su dueño y a quien la envió; quien tiene `contrato` ve al inquilino.
+- **Reactivación.** Un contrato terminado solo vuelve a `activo` con una solicitud aceptada: una fila de `contract_requests` con `contract_id`. Un trigger de guardia rechaza el `update` directo (`CONTRACT_REACTIVATION_REQUIRES_REQUEST`).
+- **No es un contrato legal.** La app apoya el proceso, pero no sustituye al contrato. Por eso editar los términos no pide la aceptación del inquilino (queda en la bitácora); crear y reactivar sí.
+- **Estado de la propiedad.** Un trigger en `contracts` la pasa a `ocupada` al crearse o reactivarse un contrato y a `pausada` cuando termina o se cancela. El dueño la vuelve a publicar a mano, porque tras un desalojo suele hacer falta mantenimiento.
 
 ## Estado actual
 

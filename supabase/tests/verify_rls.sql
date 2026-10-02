@@ -6,7 +6,7 @@
 -- Si sale cualquier otro error, el script se detuvo antes; ese error indica dónde.
 --
 -- Requisito: haber ejecutado antes supabase/scripts/seed_test_data.sql
--- (crea las 4 cuentas de prueba que usa este script).
+-- (crea las 5 cuentas de prueba que usa este script).
 -- =====================================================================
 begin;
 
@@ -22,7 +22,8 @@ begin
       ('owner',   'propietario@prop.test'),
       ('tenant',  'inquilino@prop.test'),
       ('maint',   'mantenimiento@prop.test'),
-      ('coadmin', 'coadmin@prop.test')
+      ('coadmin', 'coadmin@prop.test'),
+      ('seeker',  'buscador@prop.test')
     ) as t (k, e)
   loop
     select id into v_id from auth.users where email = v_email;
@@ -480,6 +481,277 @@ do $$
 begin
   perform pg_temp.ok('Extra. search_properties omite la no publicada del propio dueño',
     not exists (select 1 from search_properties() where id = pg_temp.uid('prop')));
+end $$;
+reset role;
+
+-- =====================================================================
+-- Solicitudes de contrato: el contrato solo nace cuando el inquilino acepta
+-- =====================================================================
+do $$
+declare v_free uuid;
+begin
+  -- Propiedad sin publicar ni contrato, incluida en el plan
+  insert into properties (location_id, owner_id, title, type, capacity, monthly_price, status)
+  select location_id, owner_id, 'RLS libre', 'apartamento', 2, 150000, 'inactiva'
+  from properties where id = pg_temp.uid('prop')
+  returning id into v_free;
+
+  update properties set is_managed = true where id = v_free;
+  perform set_config('test.free', v_free::text, true);
+
+  -- El buscador debe empezar sin contrato ni solicitudes, aunque las pruebas en el
+  -- dispositivo le hayan dejado alguno (se descarta con la transacción)
+  update contracts set status = 'finalizado' where tenant_id = pg_temp.uid('seeker') and status = 'activo';
+  update contract_requests set status = 'cancelada' where tenant_id = pg_temp.uid('seeker') and status = 'pendiente';
+end $$;
+
+-- Intenta una solicitud sobre la propiedad libre y valida el código del error
+create function pg_temp.request_fails(p_name text, p_tenant text, p_code text) returns void
+language plpgsql as $$
+begin
+  insert into contract_requests (property_id, tenant_id, start_date, monthly_amount, payment_day)
+  values (pg_temp.uid('free'), pg_temp.uid(p_tenant), current_date, 150000, 5);
+  perform pg_temp.ok(p_name, false);
+exception when others then
+  perform pg_temp.ok(p_name, sqlerrm = p_code);
+end;
+$$;
+
+select pg_temp.login('tenant');
+do $$
+begin
+  begin
+    insert into contract_requests (property_id, tenant_id, start_date, monthly_amount, payment_day)
+    values (pg_temp.uid('free'), pg_temp.uid('tenant'), current_date, 150000, 5);
+    perform pg_temp.ok('Solicitud. El inquilino no crea solicitudes', false);
+  exception when others then
+    perform pg_temp.ok('Solicitud. El inquilino no crea solicitudes', true);
+  end;
+end $$;
+reset role;
+
+select pg_temp.login('owner');
+do $$
+declare v_request uuid;
+begin
+  perform pg_temp.request_fails('Solicitud. Solo a cuentas de inquilino', 'coadmin', 'CONTRACT_TENANT_NOT_INQUILINO');
+  perform pg_temp.request_fails('Solicitud. No a un inquilino con contrato activo', 'tenant', 'TENANT_HAS_ACTIVE_CONTRACT');
+
+  insert into contract_requests (property_id, tenant_id, start_date, monthly_amount, payment_day)
+  values (pg_temp.uid('free'), pg_temp.uid('seeker'), current_date, 150000, 5)
+  returning id into v_request;
+  perform set_config('test.request', v_request::text, true);
+  perform pg_temp.ok('Solicitud. El propietario la envía pendiente', true);
+
+  perform pg_temp.request_fails('Solicitud. Una sola pendiente por propiedad', 'seeker', 'CONTRACT_REQUEST_PENDING');
+  perform pg_temp.ok('Solicitud. El propietario ve al inquilino invitado',
+    exists (select 1 from users where id = pg_temp.uid('seeker')));
+end $$;
+reset role;
+
+select pg_temp.login('maint');
+do $$
+begin
+  perform pg_temp.ok('Solicitud. Mantenimiento no ve solicitudes',
+    not exists (select 1 from contract_requests where id = pg_temp.uid('request')));
+end $$;
+reset role;
+
+select pg_temp.login('tenant');
+do $$
+begin
+  perform pg_temp.ok('Solicitud. Otro inquilino no la ve',
+    not exists (select 1 from contract_requests where id = pg_temp.uid('request')));
+  begin
+    perform respond_contract_request(pg_temp.uid('request'), true);
+    perform pg_temp.ok('Solicitud. Otro inquilino no la responde', false);
+  exception when others then
+    perform pg_temp.ok('Solicitud. Otro inquilino no la responde', sqlerrm = 'CONTRACT_REQUEST_NOT_PENDING');
+  end;
+end $$;
+reset role;
+
+-- Sin plan no se acepta
+update properties set is_managed = false where id = pg_temp.uid('free');
+
+select pg_temp.login('seeker');
+do $$
+begin
+  perform pg_temp.ok('Solicitud. El invitado la ve',
+    exists (select 1 from contract_requests where id = pg_temp.uid('request')));
+  perform pg_temp.ok('Solicitud. El invitado ve la propiedad sin publicar',
+    exists (select 1 from properties where id = pg_temp.uid('free')));
+  perform pg_temp.ok('Solicitud. El invitado ve al dueño',
+    exists (select 1 from users where id = pg_temp.uid('owner')));
+  begin
+    perform respond_contract_request(pg_temp.uid('request'), true);
+    perform pg_temp.ok('Solicitud. Sin plan no se acepta', false);
+  exception when others then
+    perform pg_temp.ok('Solicitud. Sin plan no se acepta', sqlerrm = 'PLAN_REQUIRED');
+  end;
+end $$;
+reset role;
+
+update properties set is_managed = true where id = pg_temp.uid('free');
+
+select pg_temp.login('seeker');
+do $$
+declare v_contract uuid;
+begin
+  v_contract := respond_contract_request(pg_temp.uid('request'), true);
+  perform set_config('test.free_contract', v_contract::text, true);
+  perform pg_temp.ok('Solicitud. Aceptar crea el contrato activo',
+    exists (select 1 from contracts where id = v_contract and status = 'activo' and tenant_id = pg_temp.uid('seeker')));
+  perform pg_temp.ok('Solicitud. Queda aceptada y enlazada',
+    exists (select 1 from contract_requests where id = pg_temp.uid('request') and status = 'aceptada' and contract_id = v_contract));
+end $$;
+reset role;
+
+do $$
+begin
+  perform pg_temp.ok('Solicitud. La propiedad pasa a ocupada',
+    (select status from properties where id = pg_temp.uid('free')) = 'ocupada');
+  perform pg_temp.ok('Solicitud. La bitácora registra contract.created',
+    exists (select 1 from contract_events where contract_id = pg_temp.uid('free_contract')
+            and event_code = 'contract.created' and actor_id = pg_temp.uid('seeker')));
+end $$;
+
+select pg_temp.login('owner');
+do $$
+begin
+  perform pg_temp.request_fails('Solicitud. No en una propiedad con contrato activo', 'seeker', 'PROPERTY_HAS_ACTIVE_CONTRACT');
+  update contracts set status = 'finalizado' where id = pg_temp.uid('free_contract');
+end $$;
+reset role;
+
+do $$
+begin
+  perform pg_temp.ok('Solicitud. Al finalizar, la propiedad pasa a pausada',
+    (select status from properties where id = pg_temp.uid('free')) = 'pausada');
+end $$;
+
+-- Cancelación: el dueño retira una pendiente y el inquilino ya no puede responderla
+select pg_temp.login('owner');
+do $$
+declare v_request uuid;
+begin
+  insert into contract_requests (property_id, tenant_id, start_date, monthly_amount, payment_day)
+  values (pg_temp.uid('free'), pg_temp.uid('seeker'), current_date, 150000, 5)
+  returning id into v_request;
+  perform set_config('test.request2', v_request::text, true);
+
+  perform cancel_contract_request(v_request);
+  perform pg_temp.ok('Solicitud. El propietario la cancela',
+    (select status from contract_requests where id = v_request) = 'cancelada');
+end $$;
+reset role;
+
+select pg_temp.login('seeker');
+do $$
+begin
+  begin
+    perform respond_contract_request(pg_temp.uid('request2'), true);
+    perform pg_temp.ok('Solicitud. Cancelada no se acepta', false);
+  exception when others then
+    perform pg_temp.ok('Solicitud. Cancelada no se acepta', sqlerrm = 'CONTRACT_REQUEST_NOT_PENDING');
+  end;
+end $$;
+reset role;
+
+-- =====================================================================
+-- Gestión de contrato: reactivación por solicitud y eventos con fecha.
+-- Parte del contrato de 'RLS libre' que quedó finalizado arriba.
+-- =====================================================================
+select pg_temp.login('owner');
+do $$
+declare v_request uuid;
+begin
+  begin
+    update contracts set status = 'activo' where id = pg_temp.uid('free_contract');
+    perform pg_temp.ok('Gestión. Un contrato terminado no se reactiva por update', false);
+  exception when others then
+    perform pg_temp.ok('Gestión. Un contrato terminado no se reactiva por update',
+      sqlerrm = 'CONTRACT_REACTIVATION_REQUIRES_REQUEST');
+  end;
+
+  begin
+    insert into contract_requests (property_id, tenant_id, contract_id, start_date, monthly_amount, payment_day)
+    values (pg_temp.uid('free'), pg_temp.uid('tenant'), pg_temp.uid('free_contract'), current_date, 160000, 10);
+    perform pg_temp.ok('Gestión. La reactivación exige el mismo inquilino', false);
+  exception when others then
+    perform pg_temp.ok('Gestión. La reactivación exige el mismo inquilino', sqlerrm = 'CONTRACT_NOT_ENDED');
+  end;
+
+  insert into contract_requests (property_id, tenant_id, contract_id, start_date, monthly_amount, payment_day)
+  values (pg_temp.uid('free'), pg_temp.uid('seeker'), pg_temp.uid('free_contract'), current_date, 160000, 10)
+  returning id into v_request;
+  perform set_config('test.reactivation', v_request::text, true);
+end $$;
+reset role;
+
+select pg_temp.login('seeker');
+do $$
+declare v_contract uuid;
+begin
+  v_contract := respond_contract_request(pg_temp.uid('reactivation'), true);
+  perform pg_temp.ok('Gestión. Aceptar reactiva el mismo contrato', v_contract = pg_temp.uid('free_contract'));
+end $$;
+reset role;
+
+do $$
+begin
+  perform pg_temp.ok('Gestión. El contrato reactivado queda activo con los términos nuevos',
+    exists (select 1 from contracts where id = pg_temp.uid('free_contract') and status = 'activo' and monthly_amount = 160000));
+  perform pg_temp.ok('Gestión. Reactivar no crea otro contrato',
+    (select count(*) from contracts where property_id = pg_temp.uid('free')) = 1);
+  perform pg_temp.ok('Gestión. Al reactivar, la propiedad vuelve a ocupada',
+    (select status from properties where id = pg_temp.uid('free')) = 'ocupada');
+end $$;
+
+-- Eventos manuales con fecha propia: solo quien tiene 'contrato'
+select pg_temp.login('owner');
+do $$
+begin
+  insert into contract_events (contract_id, event_type, title, actor_id, occurred_on)
+  values (pg_temp.uid('free_contract'), 'evento', 'Inspección', pg_temp.uid('owner'), current_date + 10);
+  perform pg_temp.ok('Gestión. El propietario agrega un evento con fecha futura',
+    exists (select 1 from contract_events where contract_id = pg_temp.uid('free_contract')
+            and title = 'Inspección' and occurred_on = current_date + 10));
+end $$;
+reset role;
+
+select pg_temp.login('seeker');
+do $$
+begin
+  begin
+    insert into contract_events (contract_id, event_type, title, actor_id)
+    values (pg_temp.uid('free_contract'), 'evento', 'Falso', pg_temp.uid('seeker'));
+    perform pg_temp.ok('Gestión. El inquilino no agrega eventos', false);
+  exception when others then
+    perform pg_temp.ok('Gestión. El inquilino no agrega eventos', true);
+  end;
+end $$;
+reset role;
+
+-- No se reactiva si la propiedad ya tiene otro contrato activo
+select pg_temp.login('owner');
+update contracts set status = 'finalizado' where id = pg_temp.uid('free_contract');
+reset role;
+
+insert into contracts (property_id, tenant_id, start_date, monthly_amount, payment_day)
+values (pg_temp.uid('free'), pg_temp.uid('tenant'), current_date, 150000, 5);
+
+select pg_temp.login('owner');
+do $$
+begin
+  begin
+    insert into contract_requests (property_id, tenant_id, contract_id, start_date, monthly_amount, payment_day)
+    values (pg_temp.uid('free'), pg_temp.uid('seeker'), pg_temp.uid('free_contract'), current_date, 160000, 10);
+    perform pg_temp.ok('Gestión. No se reactiva con otro contrato activo en la propiedad', false);
+  exception when others then
+    perform pg_temp.ok('Gestión. No se reactiva con otro contrato activo en la propiedad',
+      sqlerrm = 'PROPERTY_HAS_ACTIVE_CONTRACT');
+  end;
 end $$;
 reset role;
 

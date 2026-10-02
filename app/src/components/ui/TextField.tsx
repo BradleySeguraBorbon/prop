@@ -32,7 +32,7 @@ export const TextField = forwardRef<TextInput, TextFieldProps>(function TextFiel
 
   return (
     <View style={styles.container}>
-      <Text variant="bodySmall" weight="medium" color={colors.text.secondary}>
+      <Text variant="caption" weight="medium" color={colors.text.secondary}>
         {label}
       </Text>
       <Pressable
@@ -41,7 +41,7 @@ export const TextField = forwardRef<TextInput, TextFieldProps>(function TextFiel
         style={[styles.field, multiline && styles.multilineField, focused && styles.focused, !!error && styles.invalid]}
       >
         {prefix ? (
-          <Text variant="bodyLarge" color={colors.text.muted} style={styles.prefix}>
+          <Text variant="body" color={colors.text.muted} style={styles.prefix}>
             {prefix}
           </Text>
         ) : null}
@@ -88,8 +88,8 @@ const createStyles = ({ colors }: Theme) =>
     field: {
       flexDirection: 'row',
       alignItems: 'center',
-      minHeight: 48,
-      paddingHorizontal: 14,
+      minHeight: 44,
+      paddingHorizontal: 12,
       borderRadius: radii.control,
       borderWidth: 1,
       borderColor: colors.border.default,
@@ -102,9 +102,9 @@ const createStyles = ({ colors }: Theme) =>
     prefix: { marginRight: 8 },
     input: {
       flex: 1,
-      paddingVertical: 12,
+      paddingVertical: 11,
       fontFamily: fonts.body.regular,
-      fontSize: fontSizes.bodyLarge,
+      fontSize: fontSizes.body,
       color: colors.text.primary,
     },
   });

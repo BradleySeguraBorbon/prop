@@ -1,16 +1,15 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { z } from 'zod';
+import { ScrollView, StyleSheet } from 'react-native';
 
-import { Avatar, Button, Sheet, Text, TextField } from '@/components/ui';
-import { radii, useStyles, useTheme, type Theme } from '@/theme';
+import { Button, Sheet, Text } from '@/components/ui';
+import { UserEmailSearch } from '@/features/users/components/UserEmailSearch';
+import { useUserEmailSearch } from '@/features/users/hooks/useUserEmailSearch';
+import { useTheme } from '@/theme';
 
 import type { Assignment, ManagerRole } from '../api';
 import { useInviteManager } from '../hooks/useInviteManager';
 import { RoleOptions } from './RoleOptions';
-
-const emailSchema = z.email();
 
 type InviteManagerSheetProps = {
   visible: boolean;
@@ -22,34 +21,26 @@ type InviteManagerSheetProps = {
 
 // Invitar gestor: se busca la cuenta por correo exacto (find_user_by_email) y se elige el subrol
 export function InviteManagerSheet({ visible, propertyId, assignments, onClose, onInvited }: InviteManagerSheetProps) {
-  const { t } = useTranslation();
   const { t: tManagers } = useTranslation('managers');
   const { colors } = useTheme();
-  const styles = useStyles(createStyles);
-  const [email, setEmail] = useState('');
-  const [emailError, setEmailError] = useState<string>();
   const [role, setRole] = useState<ManagerRole>('mantenimiento');
-  const { found, search, invite, reset, isSearching, isInviting, error } = useInviteManager(propertyId, assignments, () => {
+  const search = useUserEmailSearch('gestor', {
+    notFound: tManagers('invite.notFound'),
+    validate: (manager) => {
+      const current = assignments.find((assignment) => assignment.manager_id === manager.id);
+      return current?.status === 'activo' || current?.status === 'pendiente' ? tManagers('invite.alreadyAssigned') : null;
+    },
+  });
+  const { invite, isInviting, error, clearError } = useInviteManager(propertyId, assignments, () => {
     close();
     onInvited();
   });
 
   function close() {
-    setEmail('');
-    setEmailError(undefined);
     setRole('mantenimiento');
-    reset();
+    search.reset();
+    clearError();
     onClose();
-  }
-
-  function submitSearch() {
-    const parsed = emailSchema.safeParse(email.trim());
-    if (!parsed.success) {
-      setEmailError(t('validation.invalidEmail'));
-      return;
-    }
-    setEmailError(undefined);
-    search(parsed.data);
   }
 
   return (
@@ -58,33 +49,13 @@ export function InviteManagerSheet({ visible, propertyId, assignments, onClose, 
         <Text variant="body" color={colors.text.secondary}>
           {tManagers('invite.hint')}
         </Text>
-        <TextField
+        <UserEmailSearch
+          search={search}
           label={tManagers('invite.email')}
           placeholder={tManagers('invite.emailPlaceholder')}
-          value={email}
-          onChangeText={(value) => {
-            setEmail(value);
-            if (found) reset();
-          }}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoComplete="email"
-          returnKeyType="search"
-          onSubmitEditing={submitSearch}
-          error={emailError}
         />
 
-        {found ? (
-          <>
-            <View style={styles.found}>
-              <Avatar name={found.name} lastName={found.last_name} size={40} tone="tint" />
-              <Text variant="bodyLarge" weight="medium" style={styles.flex}>
-                {`${found.name} ${found.last_name}`}
-              </Text>
-            </View>
-            <RoleOptions value={role} onChange={setRole} />
-          </>
-        ) : null}
+        {search.found ? <RoleOptions value={role} onChange={setRole} /> : null}
 
         {error ? (
           <Text variant="body" color={colors.semantic.danger.solid} accessibilityRole="alert">
@@ -92,28 +63,20 @@ export function InviteManagerSheet({ visible, propertyId, assignments, onClose, 
           </Text>
         ) : null}
 
-        {found ? (
-          <Button label={tManagers('invite.submit')} loading={isInviting} onPress={() => invite(role)} />
+        {search.found ? (
+          <Button
+            label={tManagers('invite.submit')}
+            loading={isInviting}
+            onPress={() => search.found && invite(search.found.id, role)}
+          />
         ) : (
-          <Button label={tManagers('invite.search')} loading={isSearching} onPress={submitSearch} />
+          <Button label={tManagers('invite.search')} loading={search.isSearching} onPress={search.search} />
         )}
       </ScrollView>
     </Sheet>
   );
 }
 
-const createStyles = ({ colors }: Theme) =>
-  StyleSheet.create({
-    content: { gap: 14, paddingBottom: 4 },
-    found: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 10,
-      padding: 12,
-      borderRadius: radii.control,
-      backgroundColor: colors.surface.card,
-      borderWidth: 1,
-      borderColor: colors.border.default,
-    },
-    flex: { flex: 1 },
-  });
+const styles = StyleSheet.create({
+  content: { gap: 14, paddingBottom: 4 },
+});

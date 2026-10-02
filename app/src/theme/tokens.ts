@@ -53,6 +53,7 @@ export const colors = {
     app: '#F5FDFE',        // fondo general de pantalla
     card: '#FFFFFF',       // tarjetas y componentes
     neutralChip: '#F1EFE8',// chip/tab inactivo, fondos neutros cálidos
+    lockedIcon: '#E7E5DC', // fondo del ícono en una función bloqueada (lockedFeatureCard)
   },
 
   border: {
@@ -158,6 +159,7 @@ export const shadows = {
   floatingBar: '0 4px 14px rgba(8, 86, 95, 0.14)', // tabs flotantes sobre header
   photoButton: '0 2px 6px rgba(8, 86, 95, 0.18)',  // back/save sobre foto
   fab: '0 6px 16px rgba(13, 142, 156, 0.40)',
+  sheet: '0 -6px 20px rgba(5, 42, 47, 0.25)',      // hojas inferiores (sheetModal.overlayShadow)
 } as const;
 
 /**

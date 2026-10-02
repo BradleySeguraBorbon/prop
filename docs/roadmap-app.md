@@ -29,7 +29,7 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 - [x] **Etapa 4 — Pestañas por rol y pantallas de inicio.**
   - Pestañas por rol en `(tabs)/_layout.tsx`, con `ActiveContractProvider` para saber si el inquilino tiene contrato activo.
   - Cuatro variantes de inicio en `features/home/` (propietario, gestor, inquilino con contrato, inquilino sin contrato), con datos reales y estados vacíos.
-  - Próximo pago del inquilino calculado con `payment_day` (no depende de que existan filas en `payments`, que las genera la API).
+  - Próximo pago del inquilino calculado con `payment_day` (no depende de que existan filas en `payments`; quién las crea se decide en la etapa 17).
   - Pagos atrasados: pendientes con `due_date` vencido cuentan como atrasados, además de los ya marcados `atrasado`.
   - Bitácora traducida por `event_code` en el namespace `contracts`.
   - Placeholders "Próximamente" para Propiedades, Contrato, Guardados, Notificaciones y Perfil; "Cerrar sesión" se movió al placeholder de Perfil.
@@ -80,17 +80,30 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
   - "Seleccionar ubicación en mapa" en el formulario de propiedad: guarda solo las coordenadas.
 - [x] **Etapa 14 — Guardados** `(tabs)/saved`, con filtros por tipo. El corazón aparece solo al inquilino, en el detalle, en la búsqueda y en Guardados (`features/discovery/saved.ts`).
 
-## Pendiente sin rama asignada
-
-- [ ] **Búsqueda con IA y geocodificación (API).** La API interpreta un texto libre ("cuarto para 2 cerca de la UNA") y lo convierte en filtros de `search_properties`; la geocodificación (Nominatim, gratis y sin clave) convierte lugares en coordenadas y llena la dirección del pin del formulario. Proveedor de IA por elegir.
-
 ## Contrato y pagos (rama `feat/contracts`)
 
-- [ ] **Etapa 15 — Gestión de contrato** `contracts/[id]`, con los modales de editar detalles y agregar evento, y la pestaña Contrato del inquilino. Aviso "Esta propiedad no tiene un plan activo" en lugar del error de RLS.
-  - Crear contrato desde el detalle de gestión de la propiedad (hoy no hay pantalla): se busca al inquilino por correo con `find_user_by_email(correo, 'inquilino')`.
-  - Al crear o finalizar un contrato, la propiedad debe pasar a `ocupada` o volver a estar disponible. Hoy nada lo hace; el panel y el inicio leen ese estado. Va como trigger, según la regla de la base.
+- [x] **Etapa 15 — Gestión de contrato** `contracts/[id]`, con los modales de editar detalles y agregar evento, y la pestaña Contrato del inquilino. Aviso "Esta propiedad no tiene un plan activo" en lugar del error de RLS.
+  - [x] **Parte 1 — Solicitud de contrato** (migración `contract_requests`).
+    - El dueño (o un gestor con `contrato`) busca al inquilino por correo en `properties/[id]/contract-new` y le envía una solicitud con los términos.
+    - El contrato se crea solo cuando el inquilino acepta en `contracts/requests/[id]`. Quien la envió puede cancelarla mientras está pendiente.
+    - El detalle de gestión muestra la solicitud pendiente; el inicio del buscador, la más reciente y un enlace a las demás (Notificaciones, etapa 24).
+    - La propiedad pasa a `ocupada` al crearse el contrato y a `pausada` al terminar; el dueño la vuelve a publicar a mano.
+  - [x] **Parte 2 — Gestión del contrato** (migración `contract_management`).
+    - `contracts/[id]` (dueño y gestores) y la pestaña Contrato del inquilino comparten la vista del mockup: banda con la contraparte y métricas, que se compacta al hacer scroll.
+    - Editar detalles y agregar evento con fecha (`occurred_on`); el inquilino ve todo en solo lectura.
+    - Eventos en vista de calendario o de próximos (pagos, tickets y eventos), con la lista completa en una hoja.
+    - Menú ⋮: finalizar el contrato o reactivarlo con una solicitud que el inquilino acepta. Aviso breve de que la app no sustituye un contrato legal.
+    - Pagos, tickets, bitácora, reseñas e historial se ven pero navegan en sus etapas.
 - [ ] **Etapa 16 — Bitácora** `contracts/[id]/logbook`, reutilizando las traducciones por `event_code` del namespace `contracts`.
+  - Conectar el acceso "Bitácora" de la cuadrícula Gestión en `ContractOverview`.
+  - Textos de eventos con `useEventText`; nodo de la línea de tiempo con el token `timelineNode`.
+  - Por decidir: si los eventos manuales se ordenan por `occurred_on` (fecha del evento) o por `created_at` (cuándo se registró).
 - [ ] **Etapa 17 — Seguimiento de pagos** `contracts/[id]/payments`: registrar, confirmar o rechazar con `pagos`; el inquilino solo avisa un pago (`report_payment`). Conecta "Ver pagos".
+  - Conectar el acceso "Pagos" de `ContractOverview` y "Ver pagos" del inicio del inquilino. Reutilizar `contracts/payments.ts` (`isOverdue`, `nextPaymentDate`).
+  - **Decisión pendiente, antes de empezar:** quién crea las filas mensuales de `payments`. Hoy nadie las crea: el calendario y el próximo pago se calculan con `payment_day`, y solo los datos de prueba tienen filas. Registrar, confirmar y `report_payment` trabajan sobre filas existentes. Opciones:
+    - Trigger al crear o reactivar el contrato, con todas las cuotas hasta `end_date` (no cubre contratos sin fin).
+    - Tarea programada en la API, que crea la cuota de cada mes (requiere la API desplegada).
+    - Crear la fila del mes al registrar o avisar el pago, y seguir calculando lo pendiente (sin infraestructura nueva).
 
 ## Tickets (rama `feat/tickets`)
 
@@ -123,6 +136,10 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 
 - [ ] **Etapa 29 — Inicio con Google:** sobre el development build de la etapa 11, botón de Google visible, elección de rol en el primer inicio y la función `set_initial_role`.
 
+## Búsqueda con IA (rama `feat/ai-search`)
+
+- [ ] **Etapa 30 — Búsqueda con IA y geocodificación (API).** La API interpreta un texto libre ("cuarto para 2 cerca de la UNA") y lo convierte en filtros de `search_properties`; la geocodificación (Nominatim, gratis y sin clave) convierte lugares en coordenadas y llena la dirección del pin del formulario. Proveedor de IA por elegir.
+
 ## Decisiones tomadas
 
 - Registro con confirmación de correo.
@@ -137,4 +154,4 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
   - El proveedor queda aislado en `components/ui/map/`, para poder cambiar a Google Maps si después hay facturación.
   - MapLibre no funciona en Expo Go, así que se adelanta el development build.
 - Google OAuth (etapa 29) no necesita cuenta de facturación: la pantalla de consentimiento y los client IDs de OAuth son gratis.
-- La búsqueda con IA y la geocodificación quedan pendientes, juntas, en la API (ver "Pendiente sin rama asignada"). Descubrimiento no usa la API: filtros y mapa van directo a Supabase con `search_properties`.
+- La búsqueda con IA y la geocodificación van juntas, en la API, en la etapa 30 (rama `feat/ai-search`). Descubrimiento no usa la API: filtros y mapa van directo a Supabase con `search_properties`.

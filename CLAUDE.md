@@ -9,6 +9,7 @@ Plan de trabajo del cliente y en qué etapa va: ver [docs/roadmap-app.md](docs/r
 ## Permisos
 
 - **Nunca** ejecutar `npx supabase db push`, commits, pushes ni otra acción sobre la base compartida o el repo remoto sin permiso explícito. Crear archivos de migración con `npx supabase migration new` sí está permitido.
+- **Nunca** ejecutar acciones de git que cambien el estado del repo sin permiso explícito, ni siquiera locales: crear, cambiar o borrar ramas, commits, merges, rebases, stash, reset, checkout de archivos, tags, etc. Solo se permiten consultas (`status`, `diff`, `log`, `show`, `branch` sin argumentos). Si una tarea parece requerir una rama nueva, preguntar primero desde qué rama crearla (normalmente `develop`, que puede tener PRs ya fusionados).
 - Si un punto del diseño de la app no está claro, preguntar antes de implementar.
 
 ## Convenciones
@@ -18,6 +19,13 @@ Plan de trabajo del cliente y en qué etapa va: ver [docs/roadmap-app.md](docs/r
 - Textos visibles al usuario: **siempre por i18n** (`es` por defecto y `en`), nunca fijos en el código. Ver la sección "Idiomas" de [app/README.md](app/README.md).
 - Commits con el formato del README: `type (where): title` y viñetas.
 - Pull requests: título en inglés con el mismo formato de commit (con squash merge se vuelve el commit en `main`); descripción en inglés o en español.
+
+## Diseño de pantallas
+
+- Toda pantalla o modal con mockup se construye desde él (`docs/mockups/HTML`), sin reutilizar a ciegas componentes de otras pantallas. Seguir los niveles de encabezado y los patrones del README al final de `docs/mockups/prop-design-tokens.ts`.
+- Una pantalla sin mockup se valora con el usuario antes de implementarla, siguiendo el estilo del nivel que le corresponde.
+- Colores, sombras y tamaños salen del tema (`useTheme()` / `useStyles()`), nunca fijos ni importados de `tokens.ts`.
+- Advertir antes de implementar patrones problemáticos en móvil, como un scroll dentro de otro scroll en la misma dirección, y proponer alternativas.
 
 ## Base de datos
 

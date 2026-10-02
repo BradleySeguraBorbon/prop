@@ -29,7 +29,7 @@ export function SelectField({ label, placeholder, options, value, onChange, disa
 
   return (
     <View style={styles.container}>
-      <Text variant="bodySmall" color={colors.text.muted}>
+      <Text variant="caption" weight="medium" color={colors.text.secondary}>
         {label}
       </Text>
       <Pressable
@@ -42,7 +42,7 @@ export function SelectField({ label, placeholder, options, value, onChange, disa
         style={[styles.field, !!error && styles.invalid, disabled && styles.disabled]}
       >
         <Text
-          variant="bodyLarge"
+          variant="body"
           color={selected ? colors.text.primary : colors.text.mutedIcon}
           numberOfLines={1}
           style={styles.value}
@@ -97,8 +97,8 @@ const createStyles = ({ colors }: Theme) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: 8,
-      minHeight: 48,
-      paddingHorizontal: 14,
+      minHeight: 44,
+      paddingHorizontal: 12,
       borderRadius: radii.control,
       borderWidth: 1,
       borderColor: colors.border.default,
