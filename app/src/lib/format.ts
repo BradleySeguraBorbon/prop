@@ -53,5 +53,8 @@ export function useFormatters() {
     /** Mes y año de un "YYYY-MM": "julio de 2026" / "July 2026" */
     month: (yearMonth: string) =>
       new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(parseISODate(`${yearMonth}-01`)),
+
+    /** Hora del día: "9:00 a.m." / "9:00 AM". Recibe un Date ya construido (ej. `new Date(fila.created_at)`): nunca un string, parseISODate no entiende timestamptz */
+    time: (value: Date) => new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(value),
   };
 }

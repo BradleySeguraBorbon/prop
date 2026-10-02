@@ -1,6 +1,16 @@
 {
   "legalNotice": "Prop te ayuda a llevar el contrato, pero no lo sustituye ni tiene validez legal.",
   "logbook": {
+    "title": "Bitácora",
+    "subtitle": "{{property}} · desde {{date}}",
+    "loadError": "No se pudo cargar la bitácora",
+    "system": "Sistema",
+    "unknownActor": "Usuario",
+    "legend": {
+      "payment": "Pago",
+      "ticket": "Ticket",
+      "contract": "Contrato"
+    },
     "untitled": "Evento",
     "events": {
       "contract": {

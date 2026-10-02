@@ -279,6 +279,31 @@ export async function endContract(contractId: string) {
   if (error) throw error;
 }
 
+// ---------------------------------------------------------------------
+// Bitácora: línea de tiempo unificada de TODOS los event_type (pago, ticket,
+// contrato, evento), a diferencia de `fetchContractDetail` que solo trae los
+// manuales (para el calendario). Orden real: occurred_on, con created_at
+// como desempate dentro del mismo día (ver app/src/features/contracts/logbook.ts).
+// ---------------------------------------------------------------------
+
+/** Todos los eventos del contrato, para la Bitácora */
+export async function fetchContractLogbook(contractId: string) {
+  const { data, error } = await supabase
+    .from('contract_events')
+    .select(
+      `id, event_type, event_code, event_data, title, description, occurred_on, created_at, actor_id,
+      actor:users(name, last_name)`,
+    )
+    .eq('contract_id', contractId)
+    .order('occurred_on', { ascending: true })
+    .order('created_at', { ascending: true });
+
+  if (error) throw error;
+  return data;
+}
+
+export type LogbookEvent = Awaited<ReturnType<typeof fetchContractLogbook>>[number];
+
 export type ContractEventInput = {
   title: string;
   description: string | null;

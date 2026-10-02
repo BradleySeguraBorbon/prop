@@ -46,6 +46,7 @@ export { default as IconMinus } from '@tabler/icons-react-native/IconMinus';
 export { default as IconPhoto } from '@tabler/icons-react-native/IconPhoto';
 export { default as IconPlus } from '@tabler/icons-react-native/IconPlus';
 export { default as IconSearch } from '@tabler/icons-react-native/IconSearch';
+export { default as IconSettingsAutomation } from '@tabler/icons-react-native/IconSettingsAutomation';
 export { default as IconSparkles } from '@tabler/icons-react-native/IconSparkles';
 export { default as IconStar } from '@tabler/icons-react-native/IconStar';
 export { default as IconTicket } from '@tabler/icons-react-native/IconTicket';

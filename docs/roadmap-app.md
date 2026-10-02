@@ -94,10 +94,10 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
     - Eventos en vista de calendario o de próximos (pagos, tickets y eventos), con la lista completa en una hoja.
     - Menú ⋮: finalizar el contrato o reactivarlo con una solicitud que el inquilino acepta. Aviso breve de que la app no sustituye un contrato legal.
     - Pagos, tickets, bitácora, reseñas e historial se ven pero navegan en sus etapas.
-- [ ] **Etapa 16 — Bitácora** `contracts/[id]/logbook`, reutilizando las traducciones por `event_code` del namespace `contracts`.
-  - Conectar el acceso "Bitácora" de la cuadrícula Gestión en `ContractOverview`.
+- [x] **Etapa 16 — Bitácora** `contracts/[id]/logbook`, reutilizando las traducciones por `event_code` del namespace `contracts`.
+  - Acceso "Bitácora" conectado desde la cuadrícula Gestión en `ContractOverview`, `ManagementDetail` y el quick action del inquilino en `TenantHome`.
   - Textos de eventos con `useEventText`; nodo de la línea de tiempo con el token `timelineNode`.
-  - Por decidir: si los eventos manuales se ordenan por `occurred_on` (fecha del evento) o por `created_at` (cuándo se registró).
+  - Orden: `occurred_on` y `created_at` como desempate dentro del mismo día.
 - [ ] **Etapa 17 — Seguimiento de pagos** `contracts/[id]/payments`: registrar, confirmar o rechazar con `pagos`; el inquilino solo avisa un pago (`report_payment`). Conecta "Ver pagos".
   - Conectar el acceso "Pagos" de `ContractOverview` y "Ver pagos" del inicio del inquilino. Reutilizar `contracts/payments.ts` (`isOverdue`, `nextPaymentDate`).
   - **Decisión pendiente, antes de empezar:** quién crea las filas mensuales de `payments`. Hoy nadie las crea: el calendario y el próximo pago se calculan con `payment_day`, y solo los datos de prueba tienen filas. Registrar, confirmar y `report_payment` trabajan sobre filas existentes. Opciones:

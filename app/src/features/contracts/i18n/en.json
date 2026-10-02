@@ -1,6 +1,16 @@
 {
   "legalNotice": "Prop helps you keep track of the contract, but it doesn't replace it and has no legal validity.",
   "logbook": {
+    "title": "Logbook",
+    "subtitle": "{{property}} · since {{date}}",
+    "loadError": "Couldn't load the logbook",
+    "system": "System",
+    "unknownActor": "User",
+    "legend": {
+      "payment": "Payment",
+      "ticket": "Ticket",
+      "contract": "Contract"
+    },
     "untitled": "Event",
     "events": {
       "contract": {

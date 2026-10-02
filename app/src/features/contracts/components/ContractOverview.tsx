@@ -249,12 +249,16 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
             <ContractEvents detail={data} />
           </Section>
 
-          {/* Destinos en sus etapas: pagos (17), tickets (18), bitácora (16), reseñas (21) e historial (20) */}
+          {/* Destinos en sus etapas: pagos (17), tickets (18), reseñas (21) e historial (20) */}
           <Section title={t('detail.management')}>
             <View style={styles.grid}>
               <Tile icon={IconCash} label={t('detail.actions.payments')} />
               <Tile icon={IconTool} label={t('detail.actions.tickets')} badge={openTickets} />
-              <Tile icon={IconClock} label={t('detail.actions.logbook')} />
+              <Tile
+                icon={IconClock}
+                label={t('detail.actions.logbook')}
+                onPress={() => router.push({ pathname: '/contracts/[id]/logbook', params: { id: contractId } })}
+              />
               {isOpen ? (
                 <Tile icon={IconLock} label={t('detail.actions.reviews')} helper={t('detail.actions.reviewsLocked')} locked />
               ) : (
@@ -383,15 +387,22 @@ type TileProps = {
   /** Función bloqueada (lockedFeatureCard), ej. Reseñas antes de finalizar */
   locked?: boolean;
   helper?: string;
+  /** Sin ella, el tile queda inerte (destino aún por construir) */
+  onPress?: () => void;
 };
 
-// Acceso de la cuadrícula de Gestión. Sin destino todavía: navegan en sus etapas
-function Tile({ icon: Icon, label, badge = 0, locked = false, helper }: TileProps) {
+// Acceso de la cuadrícula de Gestión. Sin onPress, navegan en sus etapas
+function Tile({ icon: Icon, label, badge = 0, locked = false, helper, onPress }: TileProps) {
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
 
   return (
-    <View style={[styles.tile, locked && styles.tileLocked]}>
+    <Pressable
+      accessibilityRole={onPress ? 'button' : undefined}
+      disabled={!onPress}
+      onPress={onPress}
+      style={[styles.tile, locked && styles.tileLocked]}
+    >
       <View style={[styles.tileIcon, locked && styles.tileIconLocked]}>
         <Icon size={18} color={locked ? colors.text.muted : colors.text.onTint} />
       </View>
@@ -410,7 +421,7 @@ function Tile({ icon: Icon, label, badge = 0, locked = false, helper }: TileProp
           </Text>
         </View>
       ) : null}
-    </View>
+    </Pressable>
   );
 }
 

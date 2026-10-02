@@ -249,7 +249,7 @@ export function ManagementDetail({
       ) : null}
 
       <View style={[styles.section, styles.bottom]}>
-        {/* Tickets (Etapa 18) y bitácora (Etapa 16) se conectan en sus etapas */}
+        {/* Tickets se conecta en su etapa (18) */}
         <View style={[styles.tile, { backgroundColor: colors.semantic.warning.bg }]}>
           <IconTicket size={20} color={colors.semantic.warning.text} />
           <Text variant="body" color={colors.semantic.warning.text}>
@@ -257,12 +257,16 @@ export function ManagementDetail({
           </Text>
         </View>
         {contract ? (
-          <View style={[styles.card, styles.row, styles.center]}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push({ pathname: '/contracts/[id]/logbook', params: { id: contract.id } })}
+            style={({ pressed }) => [styles.card, styles.row, styles.center, pressed && styles.pressed]}
+          >
             <IconClock size={18} color={colors.text.muted} />
             <Text variant="body" weight="medium" color={colors.text.secondary}>
               {t('detail.logbook')}
             </Text>
-          </View>
+          </Pressable>
         ) : null}
       </View>
     </View>
