@@ -20,6 +20,13 @@ Plan de trabajo del cliente y en qué etapa va: ver [docs/roadmap-app.md](docs/r
 - Commits con el formato del README: `type (where): title` y viñetas.
 - Pull requests: título en inglés con el mismo formato de commit (con squash merge se vuelve el commit en `main`); descripción en inglés o en español.
 
+## Diseño de pantallas
+
+- Toda pantalla o modal con mockup se construye desde él (`docs/mockups/HTML`), sin reutilizar a ciegas componentes de otras pantallas. Seguir los niveles de encabezado y los patrones del README al final de `docs/mockups/prop-design-tokens.ts`.
+- Una pantalla sin mockup se valora con el usuario antes de implementarla, siguiendo el estilo del nivel que le corresponde.
+- Colores, sombras y tamaños salen del tema (`useTheme()` / `useStyles()`), nunca fijos ni importados de `tokens.ts`.
+- Advertir antes de implementar patrones problemáticos en móvil, como un scroll dentro de otro scroll en la misma dirección, y proponer alternativas.
+
 ## Base de datos
 
 - El esquema solo cambia por migración, nunca desde el dashboard. No editar migraciones ya aplicadas: crear una nueva.

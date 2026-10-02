@@ -27,6 +27,8 @@ Tipos del esquema, que se regeneran tras cada migración. Se ejecuta desde la ra
 npx supabase gen types typescript --linked > app/src/types/database.ts
 ```
 
+Correrlo desde Bash (Git Bash en Windows), no desde PowerShell: su `>` guarda el archivo en UTF-16 y rompe el lint.
+
 [AGENTS.md](AGENTS.md) contiene las reglas de Expo para agentes de IA: consultar la documentación de la versión exacta del SDK y usar `npx expo install`.
 
 ## Fuentes de diseño
