@@ -59,6 +59,10 @@
     "mantenimiento": "Mantenimiento",
     "coadministrador": "Coadministrador"
   },
+  "calendar": {
+    "previous": "Mes anterior",
+    "next": "Mes siguiente"
+  },
   "validation": {
     "required": "Este campo es obligatorio",
     "invalidEmail": "Ingresa un correo válido",
@@ -86,6 +90,8 @@
     "TENANT_HAS_ACTIVE_CONTRACT": "Esa persona ya tiene un contrato activo.",
     "CONTRACT_REQUEST_PENDING": "Esta propiedad ya tiene una solicitud de contrato pendiente.",
     "CONTRACT_REQUEST_NOT_PENDING": "Esta solicitud ya no está pendiente.",
+    "CONTRACT_NOT_ENDED": "Ese contrato no está terminado o no corresponde a esa persona.",
+    "CONTRACT_REACTIVATION_REQUIRES_REQUEST": "Para reactivar el contrato, envía una solicitud al inquilino.",
     "UNAUTHORIZED": "Tu sesión expiró. Inicia sesión de nuevo.",
     "VALIDATION_FAILED": "Revisa los datos e inténtalo de nuevo.",
     "NOT_FOUND": "No encontramos lo que buscas."

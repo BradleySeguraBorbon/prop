@@ -13,7 +13,8 @@ import { useActiveContract } from '../ActiveContractProvider';
 import type { ContractRequestDetail as Detail } from '../api';
 import { useCancelContractRequest } from '../hooks/useCancelContractRequest';
 import { useRespondContractRequest } from '../hooks/useRespondContractRequest';
-import { RequestTerms } from './RequestTerms';
+import { ContractTerms } from './ContractTerms';
+import { LegalNotice } from './LegalNotice';
 
 const STATUS_TONE: Record<Enums<'contract_request_status'>, BadgeTone> = {
   pendiente: 'warning',
@@ -93,6 +94,9 @@ export function ContractRequestDetail({ detail }: { detail: Detail }) {
       <View style={styles.section}>
         <View style={styles.row}>
           <Badge label={t(`request.status.${request.status}`)} tone={STATUS_TONE[request.status]} dot={false} />
+          {request.contract_id && request.status === 'pendiente' ? (
+            <Badge label={t('request.reactivation')} tone="info" dot={false} />
+          ) : null}
         </View>
         {requester ? (
           <Text variant="body" color={colors.text.secondary}>
@@ -113,7 +117,7 @@ export function ContractRequestDetail({ detail }: { detail: Detail }) {
         <Text variant="sectionTitle" weight="semibold">
           {t('request.detail.terms')}
         </Text>
-        <RequestTerms terms={request} />
+        <ContractTerms terms={request} />
       </View>
 
       {error ? (
@@ -139,6 +143,7 @@ export function ContractRequestDetail({ detail }: { detail: Detail }) {
           />
         </View>
       ) : null}
+      {canRespond && isActive ? <LegalNotice /> : null}
       {canRespond && !isActive ? (
         <Text variant="bodySmall" color={colors.text.secondary}>
           {t('request.received.inactive')}

@@ -25,7 +25,7 @@ export async function fetchOwnerPanel(ownerId: string) {
   const [properties, tickets, payments] = await Promise.all([
     supabase
       .from('properties')
-      .select(`${PROPERTY_SUMMARY}, contracts(monthly_amount)`)
+      .select(`${PROPERTY_SUMMARY}, contracts(id, monthly_amount)`)
       .eq('owner_id', ownerId)
       .eq('contracts.status', 'activo')
       .order('created_at', { ascending: false }),
@@ -53,9 +53,10 @@ export async function fetchManagerPanel(managerId: string) {
     supabase
       .from('property_managers')
       .select(
-        `id, status, role_id, created_at, property:properties(${PROPERTY_SUMMARY}, owner:users(name, last_name))`,
+        `id, status, role_id, created_at, property:properties(${PROPERTY_SUMMARY}, owner:users(name, last_name), contracts(id))`,
       )
       .eq('manager_id', managerId)
+      .eq('property.contracts.status', 'activo')
       .in('status', ['activo', 'pendiente'])
       .order('created_at', { ascending: false }),
     supabase

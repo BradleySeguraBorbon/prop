@@ -26,7 +26,7 @@ export function useOwnerPanel(ownerId: string) {
       else if (ticketCount > 0) badge = { kind: 'tickets', count: ticketCount };
       else if (property.status === 'ocupada') badge = { kind: 'upToDate' };
 
-      return { ...toSummary(property), badge };
+      return { ...toSummary(property), badge, contractId: property.contracts[0]?.id ?? null };
     });
 
     const stats = {

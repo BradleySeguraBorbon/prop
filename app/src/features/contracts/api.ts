@@ -103,6 +103,8 @@ export async function fetchContractRequestContext(propertyId: string) {
 export type ContractRequestInput = {
   propertyId: string;
   tenantId: string;
+  /** Contrato terminado que se reactiva; sin él, la solicitud crea uno nuevo */
+  contractId?: string;
   /** "YYYY-MM-DD" */
   startDate: string;
   endDate: string | null;
@@ -115,6 +117,7 @@ export async function createContractRequest(input: ContractRequestInput) {
   const { error } = await supabase.from('contract_requests').insert({
     property_id: input.propertyId,
     tenant_id: input.tenantId,
+    contract_id: input.contractId ?? null,
     start_date: input.startDate,
     end_date: input.endDate,
     monthly_amount: input.monthlyAmount,
@@ -142,7 +145,7 @@ export async function fetchTenantRequests(tenantId: string) {
   const { data, error } = await supabase
     .from('contract_requests')
     .select(
-      `id, created_at,
+      `id, created_at, contract_id,
       property:properties(id, title, location:locations(locality, admin_area_2), photos:property_photos(url, sort_order)),
       requester:users!contract_requests_requested_by_fkey(name, last_name)`,
     )
@@ -165,7 +168,7 @@ export async function fetchContractRequest(requestId: string, userId: string) {
   const { data, error } = await supabase
     .from('contract_requests')
     .select(
-      `id, status, created_at, responded_at, start_date, end_date, monthly_amount, payment_day, tenant_id,
+      `id, status, created_at, responded_at, start_date, end_date, monthly_amount, payment_day, tenant_id, contract_id,
       property:properties(id, title, location:locations(locality, admin_area_2), photos:property_photos(url, sort_order)),
       requester:users!contract_requests_requested_by_fkey(name, last_name),
       tenant:users!contract_requests_tenant_id_fkey(name, last_name)`,
@@ -196,3 +199,102 @@ export async function fetchContractRequest(requestId: string, userId: string) {
 }
 
 export type ContractRequestDetail = NonNullable<Awaited<ReturnType<typeof fetchContractRequest>>>;
+
+// ---------------------------------------------------------------------
+// Gestión de contrato
+// ---------------------------------------------------------------------
+
+/**
+ * Contrato con su propiedad, el dueño y el inquilino, más lo que alimenta la
+ * pantalla: pagos, tickets y eventos manuales (para el calendario), si quien
+ * mira tiene `contrato` y si la propiedad tiene plan vigente.
+ */
+export async function fetchContractDetail(contractId: string) {
+  const { data: contract, error } = await supabase
+    .from('contracts')
+    .select(
+      `id, status, start_date, end_date, monthly_amount, payment_day, tenant_id,
+      property:properties(id, title, location:locations(locality, admin_area_2), owner:users(name, last_name)),
+      tenant:users(name, last_name)`,
+    )
+    .eq('id', contractId)
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!contract || !contract.property) return null;
+
+  const propertyId = contract.property.id;
+  const [canContract, isActive, payments, tickets, events] = await Promise.all([
+    supabase.rpc('has_property_permission', { p_property_id: propertyId, p_permission: 'contrato' }),
+    supabase.rpc('is_property_active', { p_property_id: propertyId }),
+    fetchContractPayments(contractId),
+    supabase.from('tickets').select('id, title, status, created_at, scheduled_for').eq('contract_id', contractId),
+    supabase
+      .from('contract_events')
+      .select('id, title, description, occurred_on')
+      .eq('contract_id', contractId)
+      .eq('event_type', 'evento')
+      .order('occurred_on'),
+  ]);
+
+  if (canContract.error) throw canContract.error;
+  if (isActive.error) throw isActive.error;
+  if (tickets.error) throw tickets.error;
+  if (events.error) throw events.error;
+
+  return {
+    contract: { ...contract, property: contract.property },
+    canContract: canContract.data,
+    isActive: isActive.data,
+    payments,
+    tickets: tickets.data,
+    events: events.data,
+  };
+}
+
+export type ContractDetail = NonNullable<Awaited<ReturnType<typeof fetchContractDetail>>>;
+
+export type ContractTermsInput = Pick<ContractRequestInput, 'startDate' | 'endDate' | 'monthlyAmount' | 'paymentDay'>;
+
+/** Edita los términos. Se aplica sin la aceptación del inquilino; queda en la bitácora (contract.edited) */
+export async function updateContractTerms(contractId: string, terms: ContractTermsInput) {
+  const { error } = await supabase
+    .from('contracts')
+    .update({
+      start_date: terms.startDate,
+      end_date: terms.endDate,
+      monthly_amount: terms.monthlyAmount,
+      payment_day: terms.paymentDay,
+    })
+    .eq('id', contractId);
+  if (error) throw error;
+}
+
+/**
+ * Finaliza el contrato; la propiedad pasa a pausada. Es la única forma de
+ * terminarlo desde la app: `cancelado` sigue en el enum, pero no se usa.
+ */
+export async function endContract(contractId: string) {
+  const { error } = await supabase.from('contracts').update({ status: 'finalizado' }).eq('id', contractId);
+  if (error) throw error;
+}
+
+export type ContractEventInput = {
+  title: string;
+  description: string | null;
+  /** "YYYY-MM-DD": día en que ocurrió u ocurrirá */
+  occurredOn: string;
+};
+
+/** Evento manual de la bitácora; solo quien tiene `contrato` */
+export async function addContractEvent(contractId: string, actorId: string, input: ContractEventInput) {
+  const { error } = await supabase.from('contract_events').insert({
+    contract_id: contractId,
+    event_type: 'evento',
+    actor_id: actorId,
+    title: input.title,
+    description: input.description,
+    occurred_on: input.occurredOn,
+  });
+  if (error) throw error;
+}

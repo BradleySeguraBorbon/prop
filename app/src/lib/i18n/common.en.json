@@ -59,6 +59,10 @@
     "mantenimiento": "Maintenance",
     "coadministrador": "Co-manager"
   },
+  "calendar": {
+    "previous": "Previous month",
+    "next": "Next month"
+  },
   "validation": {
     "required": "This field is required",
     "invalidEmail": "Enter a valid email",
@@ -86,6 +90,8 @@
     "TENANT_HAS_ACTIVE_CONTRACT": "That person already has an active contract.",
     "CONTRACT_REQUEST_PENDING": "This property already has a pending contract request.",
     "CONTRACT_REQUEST_NOT_PENDING": "This request is no longer pending.",
+    "CONTRACT_NOT_ENDED": "That contract hasn't ended or doesn't belong to that person.",
+    "CONTRACT_REACTIVATION_REQUIRES_REQUEST": "To reactivate the contract, send a request to the tenant.",
     "UNAUTHORIZED": "Your session expired. Please sign in again.",
     "VALIDATION_FAILED": "Check the information and try again.",
     "NOT_FOUND": "We couldn't find what you're looking for."

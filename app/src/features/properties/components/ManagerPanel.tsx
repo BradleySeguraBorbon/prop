@@ -113,10 +113,17 @@ export function ManagerPanel({ managerId }: { managerId: string }) {
                 dot={false}
               />
             }
-            // Tickets y Contrato se conectan en sus etapas (ver docs/roadmap-app.md)
+            // Tickets se conecta en su etapa (ver docs/roadmap-app.md); Contrato, solo si hay uno activo
             actions={[
               { key: 'tickets', icon: IconTool, label: tProperties('panel.actions.tickets') },
-              { key: 'contract', icon: IconFileText, label: tProperties('panel.actions.contract') },
+              {
+                key: 'contract',
+                icon: IconFileText,
+                label: tProperties('panel.actions.contract'),
+                onPress: item.contractId
+                  ? () => router.push({ pathname: '/contracts/[id]', params: { id: item.contractId as string } })
+                  : undefined,
+              },
             ]}
             onPress={() => router.push({ pathname: '/properties/[id]', params: { id: item.id } })}
           />

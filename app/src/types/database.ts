@@ -84,6 +84,7 @@ export type Database = {
           event_data: Json | null
           event_type: Database["public"]["Enums"]["contract_event_type"]
           id: string
+          occurred_on: string
           related_id: string | null
           title: string | null
         }
@@ -96,6 +97,7 @@ export type Database = {
           event_data?: Json | null
           event_type: Database["public"]["Enums"]["contract_event_type"]
           id?: string
+          occurred_on?: string
           related_id?: string | null
           title?: string | null
         }
@@ -108,6 +110,7 @@ export type Database = {
           event_data?: Json | null
           event_type?: Database["public"]["Enums"]["contract_event_type"]
           id?: string
+          occurred_on?: string
           related_id?: string | null
           title?: string | null
         }
@@ -1087,7 +1090,7 @@ export type Database = {
         | "pago"
         | "ticket"
         | "contrato"
-        | "rese├▒a"
+        | "reseña"
         | "sistema"
         | "gestor"
       payment_record_status:
@@ -1247,7 +1250,7 @@ export const Constants = {
         "pago",
         "ticket",
         "contrato",
-        "rese├▒a",
+        "reseña",
         "sistema",
         "gestor",
       ],

@@ -25,6 +25,11 @@ export function ContractRequestCard({ request }: { request: TenantRequest }) {
           <Text variant="bodyLarge" weight="semibold" numberOfLines={1}>
             {property?.title}
           </Text>
+          {request.contract_id ? (
+            <Text variant="bodySmall" weight="medium" color={colors.text.link}>
+              {t('request.reactivation')}
+            </Text>
+          ) : null}
           {place ? (
             <Text variant="bodySmall" color={colors.text.secondary} numberOfLines={1}>
               {place}

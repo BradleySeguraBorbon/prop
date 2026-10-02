@@ -1,4 +1,5 @@
 {
+  "legalNotice": "Prop helps you keep track of the contract, but it doesn't replace it and has no legal validity.",
   "logbook": {
     "untitled": "Event",
     "events": {
@@ -26,6 +27,7 @@
   },
   "request": {
     "view": "View request",
+    "reactivation": "Reactivation",
     "status": {
       "pendiente": "Pending",
       "aceptada": "Accepted",
@@ -61,10 +63,13 @@
       "monthlyAmount": "Monthly amount",
       "paymentDay": "Payment day",
       "paymentDayValue": "Day {{day}}",
-      "startDate": "Start",
-      "endDate": "End (optional)",
+      "startDate": "Start date",
+      "endDate": "End date",
       "datePlaceholder": "Pick a date",
-      "noEndDate": "No end date"
+      "noEndDate": "No end date",
+      "start": "Start",
+      "end": "End",
+      "paymentDayOption": "Day {{day}} of each month"
     },
     "sent": {
       "sentOn": "Sent on {{date}}",
@@ -91,5 +96,85 @@
         "keep": "Back"
       }
     }
+  },
+  "detail": {
+    "title": "Contract",
+    "myTitle": "My contract",
+    "loadError": "Couldn't load the contract",
+    "notFound": "We couldn't find the contract",
+    "menu": "More options",
+    "nextPayment": "Next payment",
+    "today": "Today",
+    "inDays_one": "In {{count}} day",
+    "inDays_other": "In {{count}} days",
+    "noUpcoming": "No upcoming payments",
+    "openTickets": "Open tickets",
+    "myOpenTickets": "My open tickets",
+    "pending_one": "{{count}} pending",
+    "pending_other": "{{count}} pending",
+    "noTickets": "None",
+    "edit": "Edit details",
+    "addEvent": "Add event",
+    "terms": "Contract details",
+    "readOnly": "Read only",
+    "events": "Events",
+    "calendar": {
+      "legend": {
+        "today": "Today",
+        "payment": "Payment",
+        "ticket": "Ticket",
+        "event": "Event"
+      },
+      "payment": "Payment of {{amount}}",
+      "ticketReported": "Ticket reported: {{title}}",
+      "ticketScheduled": "Scheduled visit: {{title}}",
+      "views": {
+        "calendar": "Calendar",
+        "agenda": "Upcoming"
+      },
+      "hint": "Tap a day to see what happens on it",
+      "agendaEmpty": "Nothing coming up for this contract.",
+      "seeAll": "See all",
+      "upcomingTitle": "Upcoming events"
+    },
+    "management": "Management",
+    "actions": {
+      "payments": "Payments",
+      "tickets": "Tickets",
+      "logbook": "Logbook",
+      "reviews": "Reviews",
+      "reviewsLocked": "When it ends"
+    },
+    "history": "View previous contracts for this property",
+    "myHistory": "View my previous contracts"
+  },
+  "edit": {
+    "title": "Edit details",
+    "submit": "Save changes"
+  },
+  "event": {
+    "title": "Add event",
+    "name": "Title",
+    "namePlaceholder": "E.g. Routine inspection",
+    "date": "Date",
+    "description": "Description",
+    "descriptionPlaceholder": "E.g. Nothing to report during the visit",
+    "submit": "Add event"
+  },
+  "end": {
+    "menuTitle": "Contract options",
+    "finish": "End contract",
+    "reactivate": "Reactivate contract",
+    "keep": "Back",
+    "finishConfirm": {
+      "title": "End the contract?",
+      "message": "The contract ends. The property will be paused until you publish it again, and you can reactivate the contract if needed.",
+      "confirm": "End"
+    }
+  },
+  "reactivate": {
+    "title": "Reactivate contract",
+    "hint": "The tenant will get a request with these terms. The contract becomes active again when they accept it.",
+    "notEnded": "This contract is active."
   }
 }

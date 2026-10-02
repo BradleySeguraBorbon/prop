@@ -182,8 +182,11 @@ export function ManagementDetail({
                 </Text>
               </View>
             </View>
-            {/* Destino: contracts/[id] (Etapa 15) */}
-            <Button label={t('detail.contract.manage')} variant="secondary" disabled />
+            <Button
+              label={t('detail.contract.manage')}
+              variant="secondary"
+              onPress={() => router.push({ pathname: '/contracts/[id]', params: { id: contract.id } })}
+            />
           </View>
         ) : pendingRequest ? (
           <SentRequestCard request={pendingRequest} />
