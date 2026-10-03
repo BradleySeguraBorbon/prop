@@ -1,10 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { useKeyboardHeight } from '@/lib/useKeyboardHeight';
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
 import { IconX } from './icons';
@@ -33,6 +34,7 @@ export function Sheet({ visible, title, onClose, children }: SheetProps) {
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
   const insets = useSafeAreaInsets();
+  const keyboard = useKeyboardHeight();
   const [mounted, setMounted] = useState(visible);
   const progress = useSharedValue(0);
 
@@ -54,11 +56,12 @@ export function Sheet({ visible, title, onClose, children }: SheetProps) {
 
   return (
     <Modal visible={mounted} transparent animationType="none" statusBarTranslucent onRequestClose={onClose}>
-      <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <View style={styles.fill}>
         <Animated.View style={[styles.backdrop, backdropStyle]}>
           <Pressable style={styles.fill} onPress={onClose} accessibilityElementsHidden />
         </Animated.View>
-        <Animated.View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }, sheetStyle]}>
+        {/* Con el teclado abierto, la hoja sube sobre él; si no, respeta la barra del sistema */}
+        <Animated.View style={[styles.sheet, { paddingBottom: (keyboard > 0 ? keyboard : insets.bottom) + 16 }, sheetStyle]}>
           <View style={styles.handle} />
           <View style={styles.header}>
             <Text variant="h2" numberOfLines={1} style={styles.title}>
@@ -76,7 +79,7 @@ export function Sheet({ visible, title, onClose, children }: SheetProps) {
           </View>
           {children}
         </Animated.View>
-      </KeyboardAvoidingView>
+      </View>
     </Modal>
   );
 }

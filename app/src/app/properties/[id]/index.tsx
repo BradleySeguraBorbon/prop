@@ -60,8 +60,9 @@ export default function PropertyDetailScreen() {
     );
   }
 
+  // Gestión: Screen respeta también el borde inferior, para que el final del scroll no quede bajo la barra del sistema
   return (
-    <Screen surface="card" header={header} edges={['top', 'left', 'right']} style={styles.flush}>
+    <Screen surface="card" header={header} flush>
       <ScrollView>
         <ManagementDetail
           property={data.property}

@@ -79,6 +79,10 @@ Convenciones de componentes:
 - Los de `components/ui/` se importan desde el barrel: `import { Button, Text } from '@/components/ui'`.
 - **Un archivo por componente** mientras sea pequeño. Si supera ~150 líneas, pasa a una carpeta con `Component.tsx`, `Component.styles.ts` e `index.ts`.
 - **Un hook por acción** en `features/<dominio>/hooks/` (`useLogin`, `useRegister`, `useSignOut`). La pantalla solo llama al hook y renderiza.
+- **Área segura y teclado:** toda pantalla va dentro de `Screen` y todo modal dentro de `Sheet`; ninguna pantalla calcula márgenes por su cuenta.
+  - Pantalla con banda de color arriba (Gestión de contrato, Panel de propiedades): `<Screen bleedTop>`. La banda pasa detrás de la barra de estado y suma `useSafeAreaInsets().top`; `Screen` cubre el borde inferior y el teclado.
+  - Dentro de las pestañas se omite el borde `bottom`, que ya cubre la barra de pestañas.
+  - En Android la app va de borde a borde y `KeyboardAvoidingView` no evita el teclado: `Screen` y `Sheet` usan su alto (`useKeyboardHeight`).
 - **Íconos:** Tabler Icons, los mismos de los mockups (`ti ti-eye` → `IconEye`). Cada uno se agrega en `components/ui/icons.ts` y se importa desde `@/components/ui`. ESLint impide importar el paquete completo, que pesa varios MB.
 - **Formularios:** `react-hook-form` + `zod`, con el esquema en `features/<dominio>/schemas.ts`. Los mensajes de error del esquema son claves de i18n (`'validation.required'`), y la pantalla los traduce con `useFieldError()` de `@/lib/forms`. Ejemplo completo: `(auth)/register.tsx`.
 - **Errores de la base y de la API:** se traducen con `translateError(error)` de `@/lib/errors`.
