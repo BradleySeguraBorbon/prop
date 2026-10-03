@@ -1,3 +1,4 @@
+import { NavigationBar } from 'expo-navigation-bar';
 import { StatusBar } from 'expo-status-bar';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 
@@ -19,6 +20,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   return (
     <ThemeContext.Provider value={theme}>
       <StatusBar style={theme.statusBar} />
+      {/*
+        Botones de navegación de Android con el mismo tono que la barra de estado: 'dark' = botones
+        oscuros, igual que en StatusBar (así lo aplica el plugin, aunque la doc de tipos diga lo contrario).
+      */}
+      <NavigationBar style={theme.statusBar} />
       {children}
     </ThemeContext.Provider>
   );
