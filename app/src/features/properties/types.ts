@@ -27,12 +27,18 @@ export type PropertySummary = {
   photoUrl: string | null;
 };
 
-export type OwnerPanelItem = PropertySummary & { badge: PropertyBadge };
+export type OwnerPanelItem = PropertySummary & {
+  badge: PropertyBadge;
+  /** Contrato activo, destino del acceso "Contrato" */
+  contractId: string | null;
+};
 
 export type OwnerFilter = 'all' | 'occupied' | 'available';
 
 export type ManagerPanelItem = PropertySummary & {
   assignmentId: string;
+  /** Contrato activo, destino del acceso "Contrato" */
+  contractId: string | null;
   role: ManagerRole;
   ownerName: string;
   openTickets: number;

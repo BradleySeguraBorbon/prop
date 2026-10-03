@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Avatar, Badge, Button, IconChevronRight, IconClock, IconMapPin, IconTicket, LocationPreview, Text } from '@/components/ui';
+import { SentRequestCard } from '@/features/contracts/components/SentRequestCard';
 import { useFormatters } from '@/lib/format';
 import { radii, spacing, useStyles, useTheme, type Theme } from '@/theme';
 
@@ -17,16 +18,31 @@ type ManagementDetailProps = {
   property: PropertyDetail;
   photos: string[];
   contract: PropertyDetail['contracts'][number] | null;
+  /** Solicitud de contrato pendiente; solo la ve quien tiene `contrato` */
+  pendingRequest: PropertyDetail['requests'][number] | null;
   nextPayment: Date | null;
   openTickets: number;
   managers: { active: PropertyDetail['managers']; pending: PropertyDetail['managers'] };
   /** Permiso `propiedad` (hoy, el dueño): editar, publicar y administrar gestores; si no, solo consulta */
   canManage: boolean;
+  /** Permiso `contrato`: enviar solicitudes de contrato (cancelarlas va en su detalle) */
+  canContract: boolean;
   onChanged: () => void;
 };
 
 // Detalle de gestión (mockup prop_detalle_propiedad_propietario), para el dueño y sus gestores
-export function ManagementDetail({ property, photos, contract, nextPayment, openTickets, managers, canManage, onChanged }: ManagementDetailProps) {
+export function ManagementDetail({
+  property,
+  photos,
+  contract,
+  pendingRequest,
+  nextPayment,
+  openTickets,
+  managers,
+  canManage,
+  canContract,
+  onChanged,
+}: ManagementDetailProps) {
   const { t } = useTranslation('properties');
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
@@ -166,16 +182,27 @@ export function ManagementDetail({ property, photos, contract, nextPayment, open
                 </Text>
               </View>
             </View>
-            {/* Destino: contracts/[id] (Etapa 15) */}
-            <Button label={t('detail.contract.manage')} variant="secondary" disabled />
+            <Button
+              label={t('detail.contract.manage')}
+              variant="secondary"
+              onPress={() => router.push({ pathname: '/contracts/[id]', params: { id: contract.id } })}
+            />
           </View>
+        ) : pendingRequest ? (
+          <SentRequestCard request={pendingRequest} />
         ) : (
           <View style={styles.card}>
             <Text variant="body" color={colors.text.secondary}>
               {t('detail.contract.empty')}
             </Text>
-            {/* Crear contrato: modal de este detalle con find_user_by_email (Etapa 15) */}
-            {canManage ? <Button label={t('detail.contract.create')} variant="secondary" disabled /> : null}
+            {/* El contrato se crea cuando el inquilino acepta la solicitud */}
+            {canContract ? (
+              <Button
+                label={t('detail.contract.create')}
+                variant="secondary"
+                onPress={() => router.push({ pathname: '/properties/[id]/contract-new', params: { id: property.id } })}
+              />
+            ) : null}
           </View>
         )}
       </View>
@@ -222,7 +249,7 @@ export function ManagementDetail({ property, photos, contract, nextPayment, open
       ) : null}
 
       <View style={[styles.section, styles.bottom]}>
-        {/* Tickets (Etapa 18) y bitácora (Etapa 16) se conectan en sus etapas */}
+        {/* Tickets se conecta en su etapa (18) */}
         <View style={[styles.tile, { backgroundColor: colors.semantic.warning.bg }]}>
           <IconTicket size={20} color={colors.semantic.warning.text} />
           <Text variant="body" color={colors.semantic.warning.text}>
@@ -230,12 +257,16 @@ export function ManagementDetail({ property, photos, contract, nextPayment, open
           </Text>
         </View>
         {contract ? (
-          <View style={[styles.card, styles.row, styles.center]}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push({ pathname: '/contracts/[id]/logbook', params: { id: contract.id } })}
+            style={({ pressed }) => [styles.card, styles.row, styles.center, pressed && styles.pressed]}
+          >
             <IconClock size={18} color={colors.text.muted} />
             <Text variant="body" weight="medium" color={colors.text.secondary}>
               {t('detail.logbook')}
             </Text>
-          </View>
+          </Pressable>
         ) : null}
       </View>
     </View>

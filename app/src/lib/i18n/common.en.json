@@ -12,7 +12,9 @@
     "decrease": "Decrease",
     "increase": "Increase",
     "edit": "Edit",
-    "delete": "Delete"
+    "delete": "Delete",
+    "clear": "Clear",
+    "select": "Select"
   },
   "tabs": {
     "home": "Home",
@@ -57,6 +59,10 @@
     "mantenimiento": "Maintenance",
     "coadministrador": "Co-manager"
   },
+  "calendar": {
+    "previous": "Previous month",
+    "next": "Next month"
+  },
   "validation": {
     "required": "This field is required",
     "invalidEmail": "Enter a valid email",
@@ -65,7 +71,8 @@
     "invalidPhone": "Enter an 8-digit phone number",
     "acceptTerms": "You must accept the terms to continue",
     "positiveAmount": "Enter an amount greater than zero",
-    "location": "Complete the location"
+    "location": "Complete the location",
+    "endAfterStart": "The end date must be after the start date"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -78,6 +85,13 @@
     "INVITATION_RESPONSE_OWNER_FORBIDDEN": "Only the manager can accept or decline the invitation.",
     "INVITATION_RESPONSE_STATUS_ONLY": "When responding to the invitation you can only change its status.",
     "TICKET_TENANT_FIELD_FORBIDDEN": "Only the owner or a manager can change the priority or assignee.",
+    "CONTRACT_TENANT_NOT_INQUILINO": "That account is not a tenant account.",
+    "PROPERTY_HAS_ACTIVE_CONTRACT": "This property already has an active contract.",
+    "TENANT_HAS_ACTIVE_CONTRACT": "That person already has an active contract.",
+    "CONTRACT_REQUEST_PENDING": "This property already has a pending contract request.",
+    "CONTRACT_REQUEST_NOT_PENDING": "This request is no longer pending.",
+    "CONTRACT_NOT_ENDED": "That contract hasn't ended or doesn't belong to that person.",
+    "CONTRACT_REACTIVATION_REQUIRES_REQUEST": "To reactivate the contract, send a request to the tenant.",
     "UNAUTHORIZED": "Your session expired. Please sign in again.",
     "VALIDATION_FAILED": "Check the information and try again.",
     "NOT_FOUND": "We couldn't find what you're looking for."

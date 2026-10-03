@@ -67,10 +67,12 @@ export default function PropertyDetailScreen() {
           property={data.property}
           photos={data.photos}
           contract={data.contract}
+          pendingRequest={data.pendingRequest}
           nextPayment={data.nextPayment}
           openTickets={data.openTickets}
           managers={data.managers}
           canManage={data.canManage}
+          canContract={data.canContract}
           onChanged={refetch}
         />
       </ScrollView>

@@ -21,6 +21,7 @@ export default function Home() {
     case 'gestor':
       return <ManagerHome managerId={profile.id} />;
     default:
-      return contract ? <TenantHome contract={contract} /> : <SeekerHome />;
+      if (!profile) return null;
+      return contract ? <TenantHome contract={contract} /> : <SeekerHome tenantId={profile.id} />;
   }
 }

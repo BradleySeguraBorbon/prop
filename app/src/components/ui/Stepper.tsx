@@ -24,7 +24,7 @@ export function Stepper({ label, value, valueLabel, min, max, onChange }: Steppe
 
   return (
     <View style={styles.container}>
-      <Text variant="bodySmall" weight="medium" color={colors.text.secondary}>
+      <Text variant="caption" weight="medium" color={colors.text.secondary}>
         {label}
       </Text>
       <View
@@ -48,7 +48,7 @@ export function Stepper({ label, value, valueLabel, min, max, onChange }: Steppe
         >
           <IconMinus size={20} color={colors.brand[500]} />
         </Pressable>
-        <Text variant="bodyLarge" weight="medium" numberOfLines={1}>
+        <Text variant="body" weight="medium" numberOfLines={1}>
           {valueLabel}
         </Text>
         <Pressable
@@ -73,8 +73,8 @@ const createStyles = ({ colors }: Theme) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      minHeight: 48,
-      paddingHorizontal: 14,
+      minHeight: 44,
+      paddingHorizontal: 12,
       borderRadius: radii.control,
       borderWidth: 1,
       borderColor: colors.border.default,

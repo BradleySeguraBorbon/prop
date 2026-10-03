@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next';
 
-import { ComingSoon } from '@/components/ui';
+import { useActiveContract } from '@/features/contracts/ActiveContractProvider';
+import { ContractOverview } from '@/features/contracts/components/ContractOverview';
 
-// PROVISIONAL: contrato activo del inquilino, ver app/README.md
+// Contrato activo del inquilino (mockup prop_gestion_contrato_inquilino). La pestaña solo existe si lo tiene.
 export default function Contract() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('tabs.contract')} />;
+  const { t } = useTranslation('contracts');
+  const { contract } = useActiveContract();
+  return contract ? <ContractOverview contractId={contract.id} title={t('detail.myTitle')} /> : null;
 }

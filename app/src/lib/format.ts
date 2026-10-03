@@ -42,6 +42,10 @@ export function useFormatters() {
     mediumDate: (value: Date | string) =>
       new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(toDate(value)),
 
+    /** Día, mes y año completos: "12 de septiembre de 2026" / "September 12, 2026" */
+    longDate: (value: Date | string) =>
+      new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(toDate(value)),
+
     /** Mes abreviado y año: "ene 2026" / "Jan 2026" */
     shortMonthYear: (value: Date | string) =>
       new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' }).format(toDate(value)),
@@ -49,5 +53,8 @@ export function useFormatters() {
     /** Mes y año de un "YYYY-MM": "julio de 2026" / "July 2026" */
     month: (yearMonth: string) =>
       new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(parseISODate(`${yearMonth}-01`)),
+
+    /** Hora del día: "9:00 a.m." / "9:00 AM". Recibe un Date ya construido (ej. `new Date(fila.created_at)`): nunca un string, parseISODate no entiende timestamptz */
+    time: (value: Date) => new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(value),
   };
 }

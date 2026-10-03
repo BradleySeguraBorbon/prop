@@ -1,5 +1,16 @@
 {
+  "legalNotice": "Prop te ayuda a llevar el contrato, pero no lo sustituye ni tiene validez legal.",
   "logbook": {
+    "title": "Bitácora",
+    "subtitle": "{{property}} · desde {{date}}",
+    "loadError": "No se pudo cargar la bitácora",
+    "system": "Sistema",
+    "unknownActor": "Usuario",
+    "legend": {
+      "payment": "Pago",
+      "ticket": "Ticket",
+      "contract": "Contrato"
+    },
     "untitled": "Evento",
     "events": {
       "contract": {
@@ -23,5 +34,157 @@
         "changed": "Pago actualizado: {{month}}"
       }
     }
+  },
+  "request": {
+    "view": "Ver solicitud",
+    "reactivation": "Reactivación",
+    "status": {
+      "pendiente": "Pendiente",
+      "aceptada": "Aceptada",
+      "rechazada": "Rechazada",
+      "cancelada": "Cancelada"
+    },
+    "new": {
+      "title": "Nuevo contrato",
+      "hint": "Busca al inquilino por su correo exacto. Le llegará una solicitud y el contrato se crea cuando la acepte.",
+      "email": "Correo del inquilino",
+      "emailPlaceholder": "inquilino@correo.com",
+      "search": "Buscar",
+      "notFound": "No encontramos una cuenta de inquilino con ese correo.",
+      "changeTenant": "Cambiar inquilino",
+      "terms": "Términos del contrato",
+      "submit": "Enviar solicitud",
+      "loadError": "No se pudo cargar la propiedad",
+      "propertyNotFound": "No encontramos la propiedad",
+      "forbidden": "Solo el propietario o un coadministrador pueden crear contratos.",
+      "hasContract": "Esta propiedad ya tiene un contrato activo.",
+      "hasRequest": "Esta propiedad ya tiene una solicitud pendiente. Cancélala desde el detalle para enviar otra.",
+      "inactivePlan": "Para crear contratos, la propiedad debe estar incluida en un plan activo. Podrás elegir qué propiedades incluir desde Planes."
+    },
+    "detail": {
+      "title": "Solicitud de contrato",
+      "loadError": "No se pudo cargar la solicitud",
+      "notFound": "No encontramos la solicitud",
+      "sentBy": "Enviada por {{name}} el {{date}}",
+      "sentTo": "Para {{name}}",
+      "terms": "Términos propuestos"
+    },
+    "fields": {
+      "monthlyAmount": "Monto mensual",
+      "paymentDay": "Día de pago",
+      "paymentDayValue": "Día {{day}}",
+      "startDate": "Fecha de inicio",
+      "endDate": "Fecha de fin",
+      "datePlaceholder": "Elegir fecha",
+      "noEndDate": "Sin fecha de fin",
+      "start": "Inicio",
+      "end": "Fin",
+      "paymentDayOption": "Día {{day}} de cada mes"
+    },
+    "sent": {
+      "sentOn": "Enviada el {{date}}",
+      "cancel": "Cancelar solicitud",
+      "cancelConfirm": {
+        "title": "¿Cancelar la solicitud?",
+        "message": "El inquilino ya no podrá aceptarla. Puedes enviar otra después.",
+        "confirm": "Cancelar solicitud",
+        "keep": "Volver"
+      }
+    },
+    "received": {
+      "title": "Solicitudes de contrato",
+      "from": "Te la envía {{name}}",
+      "more_one": "Ver la otra solicitud",
+      "more_other": "Ver las otras {{count}} solicitudes",
+      "accept": "Aceptar",
+      "reject": "Rechazar",
+      "inactive": "Esta propiedad no tiene un plan activo: podrás responder cuando el propietario lo active.",
+      "rejectConfirm": {
+        "title": "¿Rechazar la solicitud?",
+        "message": "No se creará el contrato. El propietario puede enviarte otra.",
+        "confirm": "Rechazar",
+        "keep": "Volver"
+      }
+    }
+  },
+  "detail": {
+    "title": "Contrato",
+    "myTitle": "Mi contrato",
+    "loadError": "No se pudo cargar el contrato",
+    "notFound": "No encontramos el contrato",
+    "menu": "Más opciones",
+    "nextPayment": "Próximo pago",
+    "today": "Hoy",
+    "inDays_one": "En {{count}} día",
+    "inDays_other": "En {{count}} días",
+    "noUpcoming": "Sin pagos próximos",
+    "openTickets": "Tickets abiertos",
+    "myOpenTickets": "Mis tickets abiertos",
+    "pending_one": "{{count}} pendiente",
+    "pending_other": "{{count}} pendientes",
+    "noTickets": "Ninguno",
+    "edit": "Editar detalles",
+    "addEvent": "Agregar evento",
+    "terms": "Datos del contrato",
+    "readOnly": "Solo lectura",
+    "events": "Eventos",
+    "calendar": {
+      "legend": {
+        "today": "Hoy",
+        "payment": "Pago",
+        "ticket": "Ticket",
+        "event": "Evento"
+      },
+      "payment": "Pago de {{amount}}",
+      "ticketReported": "Ticket reportado: {{title}}",
+      "ticketScheduled": "Visita programada: {{title}}",
+      "views": {
+        "calendar": "Calendario",
+        "agenda": "Próximos"
+      },
+      "hint": "Toca un día para ver lo que pasa en él",
+      "agendaEmpty": "No hay nada próximo en este contrato.",
+      "seeAll": "Ver todos",
+      "upcomingTitle": "Próximos eventos"
+    },
+    "management": "Gestión",
+    "actions": {
+      "payments": "Pagos",
+      "tickets": "Tickets",
+      "logbook": "Bitácora",
+      "reviews": "Reseñas",
+      "reviewsLocked": "Al finalizar"
+    },
+    "history": "Ver contratos anteriores de esta propiedad",
+    "myHistory": "Ver mis contratos anteriores"
+  },
+  "edit": {
+    "title": "Editar detalles",
+    "submit": "Guardar cambios"
+  },
+  "event": {
+    "title": "Agregar evento",
+    "name": "Título",
+    "namePlaceholder": "Ej. Inspección de rutina",
+    "date": "Fecha",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Ej. Sin novedades durante la visita",
+    "submit": "Agregar evento"
+  },
+  "end": {
+    "menuTitle": "Opciones del contrato",
+    "finish": "Finalizar contrato",
+    "reactivate": "Reactivar contrato",
+    "keep": "Volver",
+    "finishConfirm": {
+      "title": "¿Finalizar el contrato?",
+      "message": "El contrato termina. La propiedad quedará pausada hasta que la vuelvas a publicar, y podrás reactivar el contrato si hace falta.",
+      "confirm": "Finalizar"
+    }
+  },
+  "reactivate": {
+    "title": "Reactivar contrato",
+    "hint": "El inquilino recibirá una solicitud con estos términos. El contrato vuelve a estar activo cuando la acepte.",
+    "notEnded": "Este contrato está activo."
   }
 }

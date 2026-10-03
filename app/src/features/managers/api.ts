@@ -47,15 +47,6 @@ async function fetchEmails(userIds: string[]): Promise<Map<string, string>> {
   return new Map(data.map((row) => [row.id, row.email]));
 }
 
-/** Cuenta de gestor con ese correo exacto, o null */
-export async function findManagerByEmail(email: string) {
-  const { data, error } = await supabase.rpc('find_user_by_email', { p_email: email, p_role: 'gestor' });
-  if (error) throw error;
-  return data[0] ?? null;
-}
-
-export type FoundManager = NonNullable<Awaited<ReturnType<typeof findManagerByEmail>>>;
-
 /**
  * Invita a un gestor. Si ya tuvo una asignación (rechazada o revocada), se
  * reutiliza la fila, porque la base admite una sola por gestor y propiedad.

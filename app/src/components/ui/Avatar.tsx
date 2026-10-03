@@ -8,8 +8,11 @@ type AvatarProps = {
   name: string;
   lastName?: string | null;
   size?: number;
-  /** brand: sólido de marca; tint: fondo claro de marca (listas); muted: neutro (ej. invitación pendiente) */
-  tone?: 'brand' | 'tint' | 'muted';
+  /**
+   * brand: sólido de marca; tint: fondo claro de marca (listas); muted: neutro (ej. invitación pendiente);
+   * onBrand: translúcido sobre la banda de marca (ej. Gestión de contrato)
+   */
+  tone?: 'brand' | 'tint' | 'muted' | 'onBrand';
 };
 
 // Círculo de marca con las iniciales (mientras no haya foto de perfil)
@@ -20,6 +23,7 @@ export function Avatar({ name, lastName, size = 44, tone = 'brand' }: AvatarProp
     brand: { bg: colors.brand[500], text: colors.text.onBrand },
     tint: { bg: colors.brand[50], text: colors.text.onTint },
     muted: { bg: colors.surface.neutralChip, text: colors.text.muted },
+    onBrand: { bg: colors.overlayOnBrand.strong, text: colors.text.onBrand },
   }[tone];
 
   return (

@@ -27,6 +27,8 @@ Tipos del esquema, que se regeneran tras cada migración. Se ejecuta desde la ra
 npx supabase gen types typescript --linked > app/src/types/database.ts
 ```
 
+Correrlo desde Bash (Git Bash en Windows), no desde PowerShell: su `>` guarda el archivo en UTF-16 y rompe el lint.
+
 [AGENTS.md](AGENTS.md) contiene las reglas de Expo para agentes de IA: consultar la documentación de la versión exacta del SDK y usar `npx expo install`.
 
 ## Fuentes de diseño
@@ -137,7 +139,7 @@ Permisos: `contrato`, `pagos` y `tickets` son los del subrol del gestor. El prop
 | Bienvenida (splash) | `(auth)/welcome` | `4. Login/prop_splash` | Sin sesión |
 | Inicio de sesión | `(auth)/login` | `4. Login/prop_login` | Sin sesión. Correo o Google |
 | Registro | `(auth)/register` | `4. Login/prop_registro` | Sin sesión. Rol: inquilino, propietario o gestor |
-| Inicio | `(tabs)/index` | `0. Global/Home/*` (4 variantes) | Todos. Variante por rol y por contrato activo |
+| Inicio | `(tabs)/index` | `0. Global/Home/*` (4 variantes) | Todos. Variante por rol y por contrato activo. El inquilino sin contrato ve arriba su solicitud de contrato más reciente (y un enlace a las demás, que llevará a Notificaciones) |
 | Notificaciones | `(tabs)/notifications` | `0. Global/prop_notificaciones` | Todos |
 
 ### Descubrimiento
@@ -164,8 +166,10 @@ Contacto con el propietario: la app no tiene chat. El modal lista los canales di
 
 | Pantalla | Ruta | Mockup | Quién |
 |---|---|---|---|
-| Crear contrato | Modal del detalle de gestión (`properties/[id]`) | Sin mockup | `contrato`. Busca al inquilino por correo con `find_user_by_email(correo, 'inquilino')`; el inquilino da su correo al contactar al dueño |
-| Gestión de contrato | `contracts/[id]` | `prop_gestion_contrato_propietario`, `prop_gestion_contrato_inquilino` | Ver: inquilino, dueño y gestores. Editar (modal `prop_modal_editar_detalles_contrato`) y agregar evento (modal `prop_modal_agregar_evento`): `contrato` |
+| Nueva solicitud de contrato | `properties/[id]/contract-new` | Sin mockup | `contrato`. Busca al inquilino por correo con `find_user_by_email(correo, 'inquilino')` (el inquilino da su correo al contactar al dueño) y propone los términos. El contrato se crea cuando el inquilino la acepta. Mientras está pendiente, el detalle de gestión muestra una tarjeta compacta que lleva a su detalle |
+| Detalle de solicitud de contrato | `contracts/requests/[id]` | Sin mockup | Inquilino: aceptar o rechazar. `contrato`: cancelar. Muestra la propiedad, quién la envió y los términos |
+| Gestión de contrato | `contracts/[id]`; el inquilino, en la pestaña `(tabs)/contract` | `prop_gestion_contrato_propietario`, `prop_gestion_contrato_inquilino` | Ver: inquilino, dueño y gestores. Editar detalles (modal `prop_modal_editar_detalles_contrato`, sin el estado), agregar evento (modal `prop_modal_agregar_evento`, sin selector de tipo) y menú ⋮ para finalizar o reactivar: `contrato` |
+| Reactivar contrato | `contracts/[id]/reactivate` | Sin mockup | `contrato`. Envía una solicitud al mismo inquilino con los términos; el contrato vuelve a activo cuando la acepta |
 | Seguimiento de pagos | `contracts/[id]/payments` | `prop_seguimiento_pagos_propietario`, `prop_seguimiento_pagos_inquilino` | Ver: todos. Registrar, confirmar o rechazar: `pagos`. Inquilino: solo avisar un pago (`report_payment`) |
 | Tickets | `contracts/[id]/tickets` | `prop_tickets_propietario`, `prop_tickets_inquilino`, `prop_tickets_gestor` | Ver y crear: inquilino y `tickets`. El gestor filtra por los asignados a él |
 | Detalle de ticket | `contracts/[id]/tickets/[ticketId]` | `prop_detalle_ticket_propietario`, `prop_detalle_ticket_inquilino` | Mismos que la lista (ver abajo) |

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { IconHeart, IconHistory, IconMap, IconSparkles, IconStar, Text } from '@/components/ui';
+import { TenantRequests } from '@/features/contracts/components/TenantRequests';
 import { spacing, useTheme } from '@/theme';
 
 import { useRecommendedProperties } from '../hooks/useRecommendedProperties';
@@ -12,7 +13,7 @@ import { PropertyCard } from './PropertyCard';
 import { QuickActions } from './QuickActions';
 
 // Inicio del inquilino sin contrato (mockup 0. Global/Home/prop_home_inquilino_sin_contrato)
-export function SeekerHome() {
+export function SeekerHome({ tenantId }: { tenantId: string }) {
   const { t } = useTranslation('home');
   const { colors } = useTheme();
   const { data, error, isLoading, refetch } = useRecommendedProperties();
@@ -21,6 +22,9 @@ export function SeekerHome() {
     <HomeScaffold title={t('seeker.title')} isLoading={isLoading} error={error} hasData={!!data} onRetry={refetch}>
       {data ? (
         <>
+          {/* Solicitudes de contrato del dueño: aceptar una crea el contrato */}
+          <TenantRequests tenantId={tenantId} />
+
           <HeroCard>
             <Text variant="body" color={colors.brand[100]}>
               {t('seeker.prompt')}

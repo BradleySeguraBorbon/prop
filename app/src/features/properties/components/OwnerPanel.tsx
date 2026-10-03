@@ -71,11 +71,17 @@ export function OwnerPanel({ ownerId }: { ownerId: string }) {
         visible.map((item) => {
           const badge = badgeLabel(item.badge);
           const price = t('panel.perMonth', { price: format.currency(item.monthlyPrice) });
-          // Contrato y Tickets se conectan en sus etapas (ver docs/roadmap-app.md)
+          // Tickets se conecta en su etapa (ver docs/roadmap-app.md)
+          const { contractId } = item;
           const actions =
             item.status === 'ocupada'
               ? [
-                  { key: 'contract', icon: IconFileText, label: t('panel.actions.contract') },
+                  {
+                    key: 'contract',
+                    icon: IconFileText,
+                    label: t('panel.actions.contract'),
+                    onPress: contractId ? () => router.push({ pathname: '/contracts/[id]', params: { id: contractId } }) : undefined,
+                  },
                   { key: 'tickets', icon: IconTool, label: t('panel.actions.tickets') },
                 ]
               : [];
