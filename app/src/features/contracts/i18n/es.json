@@ -153,7 +153,8 @@
       "tickets": "Tickets",
       "logbook": "Bitácora",
       "reviews": "Reseñas",
-      "reviewsLocked": "Al finalizar"
+      "reviewsLocked": "Al finalizar",
+      "noAccess": "Sin acceso"
     },
     "history": "Ver contratos anteriores de esta propiedad",
     "myHistory": "Ver mis contratos anteriores"

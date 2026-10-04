@@ -257,7 +257,16 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
           {/* Destinos en sus etapas: pagos (17), tickets (18), reseñas (21) e historial (20) */}
           <Section title={t('detail.management')}>
             <View style={styles.grid}>
-              <Tile icon={IconCash} label={t('detail.actions.payments')} />
+              {/* Pagos: inquilino y `pagos`; el gestor de mantenimiento lo ve bloqueado */}
+              {isTenant || data.canPayments ? (
+                <Tile
+                  icon={IconCash}
+                  label={t('detail.actions.payments')}
+                  onPress={() => router.push({ pathname: '/contracts/[id]/payments', params: { id: contractId } })}
+                />
+              ) : (
+                <Tile icon={IconLock} label={t('detail.actions.payments')} helper={t('detail.actions.noAccess')} locked />
+              )}
               <Tile icon={IconTool} label={t('detail.actions.tickets')} badge={openTickets} />
               <Tile
                 icon={IconClock}

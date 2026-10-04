@@ -5,6 +5,7 @@ import type contracts from '@/features/contracts/i18n/es.json';
 import type discovery from '@/features/discovery/i18n/es.json';
 import type home from '@/features/home/i18n/es.json';
 import type managers from '@/features/managers/i18n/es.json';
+import type payments from '@/features/payments/i18n/es.json';
 import type properties from '@/features/properties/i18n/es.json';
 
 import type common from './common.es.json';
@@ -20,6 +21,7 @@ declare module 'i18next' {
       discovery: typeof discovery;
       home: typeof home;
       managers: typeof managers;
+      payments: typeof payments;
       properties: typeof properties;
     };
   }

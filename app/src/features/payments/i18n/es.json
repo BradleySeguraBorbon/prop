@@ -1,0 +1,62 @@
+{
+  "title": "Pagos",
+  "loadError": "No se pudieron cargar los pagos",
+  "notFound": "No encontramos el contrato",
+  "forbidden": "No tienes acceso a los pagos de este contrato.",
+  "history": "Historial",
+  "empty": "No hay pagos para mostrar.",
+  "indicators": {
+    "paid_one": "{{count}} pagado",
+    "paid_other": "{{count}} pagados",
+    "toConfirm_one": "{{count}} por confirmar",
+    "toConfirm_other": "{{count}} por confirmar"
+  },
+  "filters": {
+    "all": "Todos",
+    "pending": "Pendientes",
+    "paid": "Pagados",
+    "thisYear": "Este año",
+    "lastYear": "Año anterior"
+  },
+  "card": {
+    "due": "vence el {{date}}",
+    "overdue": "venció el {{date}}",
+    "paidOn": "pagado el {{date}}",
+    "reportedOn": "aviso recibido el {{date}}",
+    "sentOn": "aviso enviado el {{date}}",
+    "noReport": "sin aviso del inquilino"
+  },
+  "actions": {
+    "confirm": "Confirmar pago",
+    "reject": "Rechazar",
+    "markPaid": "Marcar pagado"
+  },
+  "dialogs": {
+    "keep": "Volver",
+    "reject": {
+      "title": "¿Rechazar el aviso?",
+      "message": "La cuota vuelve a pendiente y el inquilino podrá avisar de nuevo.",
+      "confirm": "Rechazar"
+    },
+    "markPaid": {
+      "title": "¿Marcar como pagado?",
+      "message": "Se registra el pago de {{month}} con fecha de hoy. Esta acción no se puede deshacer.",
+      "confirm": "Marcar pagado"
+    },
+    "confirm": {
+      "title": "¿Confirmar el pago?",
+      "message": "Se registra el pago de {{month}} con la fecha que indicó el inquilino. Esta acción no se puede deshacer.",
+      "confirm": "Confirmar pago"
+    }
+  },
+  "next": {
+    "title": "Próximo pago: {{month}}",
+    "detail": "{{amount}} · vence el {{date}}",
+    "paidOn": "Fecha en que pagaste",
+    "reference": "Nota o referencia (opcional)",
+    "submit": "Enviar aviso de pago",
+    "awaiting": "Enviaste el aviso el {{date}}. Falta que el propietario lo confirme.",
+    "upToDate": "Estás al día",
+    "upToDateDetail": "No tienes pagos pendientes."
+  }
+}

@@ -153,7 +153,8 @@
       "tickets": "Tickets",
       "logbook": "Logbook",
       "reviews": "Reviews",
-      "reviewsLocked": "When it ends"
+      "reviewsLocked": "When it ends",
+      "noAccess": "No access"
     },
     "history": "View previous contracts for this property",
     "myHistory": "View my previous contracts"

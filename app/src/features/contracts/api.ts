@@ -223,9 +223,14 @@ export async function fetchContractDetail(contractId: string) {
   if (error) throw error;
   if (!contract || !contract.property) return null;
 
+  // Completa las cuotas de los próximos 12 meses; no hace nada sin permiso de ver pagos o sin plan
+  const ensure = await supabase.rpc('ensure_contract_payments', { p_contract_id: contractId });
+  if (ensure.error) throw ensure.error;
+
   const propertyId = contract.property.id;
-  const [canContract, isActive, payments, tickets, events] = await Promise.all([
+  const [canContract, canPayments, isActive, payments, tickets, events] = await Promise.all([
     supabase.rpc('has_property_permission', { p_property_id: propertyId, p_permission: 'contrato' }),
+    supabase.rpc('has_property_permission', { p_property_id: propertyId, p_permission: 'pagos' }),
     supabase.rpc('is_property_active', { p_property_id: propertyId }),
     fetchContractPayments(contractId),
     supabase.from('tickets').select('id, title, status, created_at, scheduled_for').eq('contract_id', contractId),
@@ -238,6 +243,7 @@ export async function fetchContractDetail(contractId: string) {
   ]);
 
   if (canContract.error) throw canContract.error;
+  if (canPayments.error) throw canPayments.error;
   if (isActive.error) throw isActive.error;
   if (tickets.error) throw tickets.error;
   if (events.error) throw events.error;
@@ -245,6 +251,8 @@ export async function fetchContractDetail(contractId: string) {
   return {
     contract: { ...contract, property: contract.property },
     canContract: canContract.data,
+    /** Permiso `pagos` en la propiedad (el inquilino ve sus pagos aunque no lo tenga) */
+    canPayments: canPayments.data,
     isActive: isActive.data,
     payments,
     tickets: tickets.data,

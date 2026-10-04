@@ -365,6 +365,7 @@ export type Database = {
           id: string
           paid_at: string | null
           reference: string | null
+          reported_at: string | null
           status: Database["public"]["Enums"]["payment_record_status"]
         }
         Insert: {
@@ -375,6 +376,7 @@ export type Database = {
           id?: string
           paid_at?: string | null
           reference?: string | null
+          reported_at?: string | null
           status?: Database["public"]["Enums"]["payment_record_status"]
         }
         Update: {
@@ -385,6 +387,7 @@ export type Database = {
           id?: string
           paid_at?: string | null
           reference?: string | null
+          reported_at?: string | null
           status?: Database["public"]["Enums"]["payment_record_status"]
         }
         Relationships: [
@@ -998,6 +1001,10 @@ export type Database = {
         Args: { p_request_id: string }
         Returns: undefined
       }
+      ensure_contract_payments: {
+        Args: { p_contract_id: string }
+        Returns: undefined
+      }
       find_user_by_email: {
         Args: {
           p_email: string
@@ -1009,6 +1016,10 @@ export type Database = {
           name: string
           profile_photo: string
         }[]
+      }
+      generate_contract_payments: {
+        Args: { p_contract_id: string; p_from: string }
+        Returns: undefined
       }
       get_user_emails: {
         Args: { p_user_ids: string[] }

@@ -12,6 +12,8 @@ import homeEn from '@/features/home/i18n/en.json';
 import homeEs from '@/features/home/i18n/es.json';
 import managersEn from '@/features/managers/i18n/en.json';
 import managersEs from '@/features/managers/i18n/es.json';
+import paymentsEn from '@/features/payments/i18n/en.json';
+import paymentsEs from '@/features/payments/i18n/es.json';
 import propertiesEn from '@/features/properties/i18n/en.json';
 import propertiesEs from '@/features/properties/i18n/es.json';
 
@@ -27,8 +29,8 @@ export const DEFAULT_LANGUAGE: Language = 'es';
  * en ambos idiomas (y su tipo en i18next.d.ts).
  */
 export const resources = {
-  es: { common: commonEs, auth: authEs, contracts: contractsEs, discovery: discoveryEs, home: homeEs, managers: managersEs, properties: propertiesEs },
-  en: { common: commonEn, auth: authEn, contracts: contractsEn, discovery: discoveryEn, home: homeEn, managers: managersEn, properties: propertiesEn },
+  es: { common: commonEs, auth: authEs, contracts: contractsEs, discovery: discoveryEs, home: homeEs, managers: managersEs, payments: paymentsEs, properties: propertiesEs },
+  en: { common: commonEn, auth: authEn, contracts: contractsEn, discovery: discoveryEn, home: homeEn, managers: managersEn, payments: paymentsEn, properties: propertiesEn },
 } as const;
 
 // Idioma del teléfono si está soportado; si no, español
@@ -44,7 +46,7 @@ i18n.use(initReactI18next).init({
   lng: deviceLanguage(),
   fallbackLng: DEFAULT_LANGUAGE,
   defaultNS: 'common',
-  ns: ['common', 'auth', 'contracts', 'discovery', 'home', 'managers', 'properties'],
+  ns: ['common', 'auth', 'contracts', 'discovery', 'home', 'managers', 'payments', 'properties'],
   interpolation: { escapeValue: false }, // React ya escapa
 });
 

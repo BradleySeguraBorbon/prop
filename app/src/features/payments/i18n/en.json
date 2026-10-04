@@ -1,0 +1,62 @@
+{
+  "title": "Payments",
+  "loadError": "Couldn't load the payments",
+  "notFound": "We couldn't find the contract",
+  "forbidden": "You don't have access to this contract's payments.",
+  "history": "History",
+  "empty": "No payments to show.",
+  "indicators": {
+    "paid_one": "{{count}} paid",
+    "paid_other": "{{count}} paid",
+    "toConfirm_one": "{{count}} to confirm",
+    "toConfirm_other": "{{count}} to confirm"
+  },
+  "filters": {
+    "all": "All",
+    "pending": "Pending",
+    "paid": "Paid",
+    "thisYear": "This year",
+    "lastYear": "Last year"
+  },
+  "card": {
+    "due": "due {{date}}",
+    "overdue": "was due {{date}}",
+    "paidOn": "paid {{date}}",
+    "reportedOn": "notice received {{date}}",
+    "sentOn": "notice sent {{date}}",
+    "noReport": "no notice from the tenant"
+  },
+  "actions": {
+    "confirm": "Confirm payment",
+    "reject": "Reject",
+    "markPaid": "Mark as paid"
+  },
+  "dialogs": {
+    "keep": "Back",
+    "reject": {
+      "title": "Reject the notice?",
+      "message": "The installment goes back to pending and the tenant can send a new notice.",
+      "confirm": "Reject"
+    },
+    "markPaid": {
+      "title": "Mark as paid?",
+      "message": "The {{month}} payment is recorded with today's date. This can't be undone.",
+      "confirm": "Mark as paid"
+    },
+    "confirm": {
+      "title": "Confirm the payment?",
+      "message": "The {{month}} payment is recorded with the date the tenant reported. This can't be undone.",
+      "confirm": "Confirm payment"
+    }
+  },
+  "next": {
+    "title": "Next payment: {{month}}",
+    "detail": "{{amount}} · due {{date}}",
+    "paidOn": "Date you paid",
+    "reference": "Note or reference (optional)",
+    "submit": "Send payment notice",
+    "awaiting": "You sent the notice on {{date}}. The owner still has to confirm it.",
+    "upToDate": "You're up to date",
+    "upToDateDetail": "You have no pending payments."
+  }
+}
