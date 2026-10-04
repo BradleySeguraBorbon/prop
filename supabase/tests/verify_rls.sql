@@ -87,8 +87,10 @@ begin
   values (v_prop, pg_temp.uid('tenant'), current_date, 200000, 5)
   returning id into v_contract;
 
+  -- El contrato ya generó sus cuotas: se toma (o crea) la del mes con un vencimiento conocido
   insert into payments (contract_id, billing_month, amount, due_date)
   values (v_contract, date_trunc('month', current_date), 200000, current_date + 5)
+  on conflict (contract_id, billing_month) do update set due_date = excluded.due_date
   returning id into v_payment;
 
   insert into property_managers (property_id, manager_id, role_id, status) values
@@ -140,6 +142,14 @@ begin
   update contracts set payment_day = 10 where id = pg_temp.uid('contract');
   get diagnostics n = row_count;
   perform pg_temp.ok('2. Coadministrador edita el contrato', n = 1);
+
+  -- Cambiar el día de pago regenera las cuotas futuras pendientes: la de prueba pasa a ser
+  -- la cuota pendiente más próxima del contrato
+  perform set_config('test.payment', (
+    select id::text from payments
+    where contract_id = pg_temp.uid('contract') and status = 'pendiente'
+    order by due_date limit 1
+  ), true);
 
   update payments set amount = 210000 where id = pg_temp.uid('payment');
   get diagnostics n = row_count;
@@ -754,6 +764,114 @@ begin
   end;
 end $$;
 reset role;
+
+-- =====================================================================
+-- Cuotas: se generan con el contrato y siguen su ciclo
+-- =====================================================================
+do $$
+declare v_pay uuid; v_contract uuid; v_past uuid;
+begin
+  insert into properties (location_id, owner_id, title, type, capacity, monthly_price, status)
+  select location_id, owner_id, 'RLS pagos', 'casa', 2, 100000, 'publicada'
+  from properties where id = pg_temp.uid('prop')
+  returning id into v_pay;
+  -- Los casos anteriores ya usaron las unidades del plan Pro: se liberan para esta propiedad
+  update properties set is_managed = false where owner_id = pg_temp.uid('owner') and id <> v_pay;
+  update properties set is_managed = true where id = v_pay;
+
+  insert into property_managers (property_id, manager_id, role_id, status) values
+    (v_pay, pg_temp.uid('maint'),   'mantenimiento',   'activo'),
+    (v_pay, pg_temp.uid('coadmin'), 'coadministrador', 'activo');
+
+  -- Empezó hace tres meses y no tiene fin
+  insert into contracts (property_id, tenant_id, start_date, monthly_amount, payment_day)
+  values (v_pay, pg_temp.uid('tenant'), (date_trunc('month', current_date) - interval '3 months')::date, 100000, 1)
+  returning id into v_contract;
+
+  perform pg_temp.ok('Cuotas. Se generan al crear el contrato, con 12 meses por delante',
+    (select count(*) from payments where contract_id = v_contract) >= 15
+    and exists (select 1 from payments where contract_id = v_contract and due_date > current_date + interval '11 months'));
+
+  -- Una cuota pasada ya pagada, para ver que no se toca
+  select id into v_past from payments where contract_id = v_contract order by due_date limit 1;
+  update payments set status = 'pagado', paid_at = now() where id = v_past;
+
+  perform set_config('test.pay_contract', v_contract::text, true);
+  perform set_config('test.pay_past', v_past::text, true);
+end $$;
+
+select pg_temp.login('maint');
+do $$
+begin
+  perform pg_temp.ok('Cuotas. Mantenimiento no ve los pagos',
+    not exists (select 1 from payments where contract_id = pg_temp.uid('pay_contract')));
+  perform pg_temp.ok('Cuotas. Mantenimiento no ve eventos de pago en la bitácora',
+    not exists (select 1 from contract_events where contract_id = pg_temp.uid('pay_contract') and event_type = 'pago'));
+  perform pg_temp.ok('Cuotas. Mantenimiento sí ve el resto de la bitácora',
+    exists (select 1 from contract_events where contract_id = pg_temp.uid('pay_contract') and event_type = 'contrato'));
+end $$;
+reset role;
+
+select pg_temp.login('coadmin');
+do $$
+declare n int;
+begin
+  perform pg_temp.ok('Cuotas. Coadministrador ve los pagos',
+    exists (select 1 from payments where contract_id = pg_temp.uid('pay_contract')));
+
+  select count(*) into n from payments where contract_id = pg_temp.uid('pay_contract');
+  perform ensure_contract_payments(pg_temp.uid('pay_contract'));
+  perform pg_temp.ok('Cuotas. Completar 12 meses no duplica',
+    (select count(*) from payments where contract_id = pg_temp.uid('pay_contract')) = n);
+end $$;
+reset role;
+
+select pg_temp.login('tenant');
+do $$
+begin
+  perform pg_temp.ok('Cuotas. El inquilino ve sus pagos',
+    exists (select 1 from payments where contract_id = pg_temp.uid('pay_contract')));
+end $$;
+reset role;
+
+-- Editar el monto: las futuras pendientes cambian; la pagada no
+select pg_temp.login('owner');
+update contracts set monthly_amount = 120000 where id = pg_temp.uid('pay_contract');
+reset role;
+
+do $$
+begin
+  perform pg_temp.ok('Cuotas. Editar términos actualiza las futuras pendientes',
+    not exists (select 1 from payments where contract_id = pg_temp.uid('pay_contract')
+                and status = 'pendiente' and due_date >= current_date and amount <> 120000));
+  perform pg_temp.ok('Cuotas. Editar términos no toca las pagadas',
+    (select amount from payments where id = pg_temp.uid('pay_past')) = 100000);
+end $$;
+
+-- Finalizar: se borran las futuras pendientes; las anteriores quedan
+select pg_temp.login('owner');
+update contracts set status = 'finalizado' where id = pg_temp.uid('pay_contract');
+reset role;
+
+do $$
+begin
+  perform pg_temp.ok('Cuotas. Al finalizar no quedan cuotas futuras pendientes',
+    not exists (select 1 from payments where contract_id = pg_temp.uid('pay_contract')
+                and status = 'pendiente' and due_date > current_date));
+  perform pg_temp.ok('Cuotas. Al finalizar se conservan las anteriores',
+    exists (select 1 from payments where id = pg_temp.uid('pay_past') and status = 'pagado'));
+end $$;
+
+-- Reactivar (como lo hace respond_contract_request): se generan desde hoy
+do $$
+begin
+  perform set_config('prop.contract_reactivation', 'on', true);
+  update contracts set status = 'activo' where id = pg_temp.uid('pay_contract');
+  perform set_config('prop.contract_reactivation', 'off', true);
+  perform pg_temp.ok('Cuotas. Al reactivar vuelven las cuotas futuras',
+    exists (select 1 from payments where contract_id = pg_temp.uid('pay_contract')
+            and status = 'pendiente' and due_date > current_date));
+end $$;
 
 -- Reporte final. Sale como error a propósito: así el editor lo muestra
 -- y la transacción se descarta, sin dejar datos de prueba.

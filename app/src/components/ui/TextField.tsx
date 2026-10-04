@@ -13,12 +13,14 @@ type TextFieldProps = TextInputProps & {
   error?: string;
   /** Texto fijo antes del valor, ej. "+506" */
   prefix?: string;
+  /** Sin etiqueta visible (sigue como etiqueta de accesibilidad); el placeholder la reemplaza */
+  hideLabel?: boolean;
 };
 
 // Con secureTextEntry muestra el botón para ver u ocultar la contraseña.
 // Tocar cualquier parte del recuadro enfoca el campo, no solo el texto.
 export const TextField = forwardRef<TextInput, TextFieldProps>(function TextField(
-  { label, error, prefix, secureTextEntry, multiline, style, onFocus, onBlur, ...props },
+  { label, error, prefix, hideLabel = false, secureTextEntry, multiline, style, onFocus, onBlur, ...props },
   ref,
 ) {
   const { t } = useTranslation();
@@ -32,9 +34,11 @@ export const TextField = forwardRef<TextInput, TextFieldProps>(function TextFiel
 
   return (
     <View style={styles.container}>
-      <Text variant="caption" weight="medium" color={colors.text.secondary}>
-        {label}
-      </Text>
+      {hideLabel ? null : (
+        <Text variant="caption" weight="medium" color={colors.text.secondary}>
+          {label}
+        </Text>
+      )}
       <Pressable
         accessible={false}
         onPress={() => inputRef.current?.focus()}

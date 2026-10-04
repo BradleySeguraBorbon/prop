@@ -2,9 +2,9 @@ import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
 
-import { EmptyState, IconAlertCircle, IconBell, Text } from '@/components/ui';
+import { EmptyState, IconAlertCircle, IconBell, Screen, Text } from '@/components/ui';
 import { translateError } from '@/lib/errors';
 import { radii, spacing, useStyles, useTheme, type Theme } from '@/theme';
 
@@ -36,7 +36,7 @@ export function PanelLayout({ eyebrow, title, stats, filters, isLoading, error, 
 
   if (!hasData) {
     return (
-      <View style={[styles.fill, styles.center, { paddingTop: insets.top }]}>
+      <Screen edges={TAB_EDGES} style={styles.center}>
         {isLoading || !error ? (
           <ActivityIndicator color={colors.brand[500]} />
         ) : (
@@ -47,12 +47,13 @@ export function PanelLayout({ eyebrow, title, stats, filters, isLoading, error, 
             action={{ label: t('actions.retry'), onPress: onRetry }}
           />
         )}
-      </View>
+      </Screen>
     );
   }
 
   return (
-    <View style={styles.fill}>
+    // La banda pasa detrás de la barra de estado; la barra de pestañas cubre el borde inferior
+    <Screen bleedTop flush edges={TAB_EDGES}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={[styles.hero, { paddingTop: insets.top + 16 }]}>
           <View style={styles.heroTop}>
@@ -92,14 +93,15 @@ export function PanelLayout({ eyebrow, title, stats, filters, isLoading, error, 
         <View style={styles.list}>{children}</View>
       </ScrollView>
       {fab}
-    </View>
+    </Screen>
   );
 }
 
+const TAB_EDGES: Edge[] = ['top', 'left', 'right'];
+
 const createStyles = ({ colors }: Theme) =>
   StyleSheet.create({
-    fill: { flex: 1, backgroundColor: colors.surface.app },
-    center: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.screenX * 1.5 },
+    center: { alignItems: 'center', justifyContent: 'center' },
     // Espacio al final para que el botón flotante no tape la última tarjeta
     scroll: { paddingBottom: 110 },
     hero: {

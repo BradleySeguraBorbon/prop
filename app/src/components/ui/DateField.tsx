@@ -24,6 +24,8 @@ type DateFieldProps = {
   error?: string;
   /** Fecha con el mes completo ("12 de septiembre de 2026"), como en Agregar evento */
   longFormat?: boolean;
+  /** Etiqueta dentro del campo, a la izquierda, y la fecha a la derecha (ej. aviso de pago sobre la tarjeta de marca) */
+  inlineLabel?: boolean;
 };
 
 /**
@@ -33,7 +35,7 @@ type DateFieldProps = {
  * El diálogo de Android trabaja con la medianoche UTC del día elegido: se le pasa
  * y se lee así, para que en Costa Rica (UTC-6) no se corra al día anterior.
  */
-export function DateField({ label, placeholder, value, onChange, onClear, minimumDate, error, longFormat }: DateFieldProps) {
+export function DateField({ label, placeholder, value, onChange, onClear, minimumDate, error, longFormat, inlineLabel = false }: DateFieldProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
@@ -55,10 +57,17 @@ export function DateField({ label, placeholder, value, onChange, onClear, minimu
 
   return (
     <View style={styles.container}>
-      <Text variant="caption" weight="medium" color={colors.text.secondary}>
-        {label}
-      </Text>
+      {inlineLabel ? null : (
+        <Text variant="caption" weight="medium" color={colors.text.secondary}>
+          {label}
+        </Text>
+      )}
       <View style={[styles.field, !!error && styles.invalid]}>
+        {inlineLabel ? (
+          <Text variant="body" style={styles.value} numberOfLines={1}>
+            {label}
+          </Text>
+        ) : null}
         {Platform.OS === 'ios' && value ? (
           <View style={styles.press}>
             <DateTimePicker
@@ -77,13 +86,13 @@ export function DateField({ label, placeholder, value, onChange, onClear, minimu
               text: value ? formatDate(value) : placeholder,
             }}
             onPress={() => (Platform.OS === 'ios' ? onChange(toISODate(current)) : setOpen(true))}
-            style={styles.press}
+            style={[styles.press, inlineLabel && styles.pressInline]}
           >
             <Text
               variant="body"
-              color={value ? colors.text.primary : colors.text.mutedIcon}
+              color={inlineLabel ? colors.text.onTint : value ? colors.text.primary : colors.text.mutedIcon}
               numberOfLines={1}
-              style={styles.value}
+              style={!inlineLabel && styles.value}
             >
               {value ? formatDate(value) : placeholder}
             </Text>
@@ -133,6 +142,7 @@ const createStyles = ({ colors }: Theme) =>
       backgroundColor: colors.surface.card,
     },
     invalid: { borderColor: colors.semantic.danger.solid },
+    pressInline: { flex: 0, justifyContent: 'flex-end' },
     press: {
       flex: 1,
       flexDirection: 'row',

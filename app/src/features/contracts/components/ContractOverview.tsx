@@ -9,7 +9,7 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
 } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
 
 import {
   Avatar,
@@ -27,6 +27,7 @@ import {
   IconPlus,
   IconStar,
   IconTool,
+  Screen,
   Text,
 } from '@/components/ui';
 import { useAuth } from '@/features/auth/AuthProvider';
@@ -59,6 +60,8 @@ type ContractOverviewProps = {
  * debajo, la barra flotante de acciones (solo con `contrato`), datos del
  * contrato, eventos (calendario o agenda) y la cuadrícula de Gestión.
  * Sin plan vigente nadie escribe: el aviso reemplaza la barra de acciones.
+ * Va dentro de <Screen bleedTop>: la banda pasa detrás de la barra de estado y suma
+ * insets.top; Screen se encarga del borde inferior y el teclado.
  * Al bajar, la banda se va con el scroll y aparece arriba una versión compacta
  * (nombre, estado y propiedad) que acompaña al usuario; al subir, vuelve la completa.
  */
@@ -70,6 +73,8 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
   const insets = useSafeAreaInsets();
   const { profile } = useAuth();
   const { data, error, isLoading, refetch } = useContractDetail(contractId);
+  // En la pestaña, la barra de pestañas ya cubre el borde inferior; apilada, Screen respeta la del sistema
+  const edges: Edge[] = showBack ? ['top', 'bottom', 'left', 'right'] : ['top', 'left', 'right'];
   const [sheet, setSheet] = useState<OpenSheet>(null);
   // Cambia en cada apertura: las hojas siguen montadas para animar su salida, y la key nueva
   // vuelve a crearlas al abrirse, con el formulario limpio
@@ -104,7 +109,7 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
 
   if (!data) {
     return (
-      <View style={styles.fill}>
+      <Screen bleedTop flush edges={edges}>
         <View style={[styles.band, { paddingTop: insets.top + 14 }]}>{topBar()}</View>
         {data === null ? (
           <EmptyState icon={IconFileText} title={t('detail.notFound')} />
@@ -120,7 +125,7 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
             action={{ label: tCommon('actions.retry'), onPress: refetch }}
           />
         )}
-      </View>
+      </Screen>
     );
   }
 
@@ -170,7 +175,7 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
   }
 
   return (
-    <View style={styles.fill}>
+    <Screen bleedTop flush edges={edges}>
       <Animated.ScrollView contentContainerStyle={styles.scroll} onScroll={onScroll} scrollEventThrottle={16}>
         <View
           onLayout={(event) => {
@@ -252,7 +257,16 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
           {/* Destinos en sus etapas: pagos (17), tickets (18), reseñas (21) e historial (20) */}
           <Section title={t('detail.management')}>
             <View style={styles.grid}>
-              <Tile icon={IconCash} label={t('detail.actions.payments')} />
+              {/* Pagos: inquilino y `pagos`; el gestor de mantenimiento lo ve bloqueado */}
+              {isTenant || data.canPayments ? (
+                <Tile
+                  icon={IconCash}
+                  label={t('detail.actions.payments')}
+                  onPress={() => router.push({ pathname: '/contracts/[id]/payments', params: { id: contractId } })}
+                />
+              ) : (
+                <Tile icon={IconLock} label={t('detail.actions.payments')} helper={t('detail.actions.noAccess')} locked />
+              )}
               <Tile icon={IconTool} label={t('detail.actions.tickets')} badge={openTickets} />
               <Tile
                 icon={IconClock}
@@ -312,7 +326,7 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
         onClose={() => setSheet(null)}
         onChanged={closeAndRefresh}
       />
-    </View>
+    </Screen>
   );
 }
 
@@ -433,7 +447,6 @@ const COMPACT_SLIDE = 10;
 
 const createStyles = ({ colors, shadows }: Theme) =>
   StyleSheet.create({
-    fill: { flex: 1, backgroundColor: colors.surface.app },
     center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     scroll: { paddingBottom: 28 },
     flex: { flex: 1 },

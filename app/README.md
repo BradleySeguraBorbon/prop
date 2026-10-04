@@ -79,6 +79,10 @@ Convenciones de componentes:
 - Los de `components/ui/` se importan desde el barrel: `import { Button, Text } from '@/components/ui'`.
 - **Un archivo por componente** mientras sea pequeño. Si supera ~150 líneas, pasa a una carpeta con `Component.tsx`, `Component.styles.ts` e `index.ts`.
 - **Un hook por acción** en `features/<dominio>/hooks/` (`useLogin`, `useRegister`, `useSignOut`). La pantalla solo llama al hook y renderiza.
+- **Área segura y teclado:** toda pantalla va dentro de `Screen` y todo modal dentro de `Sheet`; ninguna pantalla calcula márgenes por su cuenta.
+  - Pantalla con banda de color arriba (Gestión de contrato, Panel de propiedades): `<Screen bleedTop>`. La banda pasa detrás de la barra de estado y suma `useSafeAreaInsets().top`; `Screen` cubre el borde inferior y el teclado.
+  - Dentro de las pestañas se omite el borde `bottom`, que ya cubre la barra de pestañas.
+  - En Android la app va de borde a borde y `KeyboardAvoidingView` no evita el teclado: `Screen` y `Sheet` usan su alto (`useKeyboardHeight`).
 - **Íconos:** Tabler Icons, los mismos de los mockups (`ti ti-eye` → `IconEye`). Cada uno se agrega en `components/ui/icons.ts` y se importa desde `@/components/ui`. ESLint impide importar el paquete completo, que pesa varios MB.
 - **Formularios:** `react-hook-form` + `zod`, con el esquema en `features/<dominio>/schemas.ts`. Los mensajes de error del esquema son claves de i18n (`'validation.required'`), y la pantalla los traduce con `useFieldError()` de `@/lib/forms`. Ejemplo completo: `(auth)/register.tsx`.
 - **Errores de la base y de la API:** se traducen con `translateError(error)` de `@/lib/errors`.
@@ -170,7 +174,7 @@ Contacto con el propietario: la app no tiene chat. El modal lista los canales di
 | Detalle de solicitud de contrato | `contracts/requests/[id]` | Sin mockup | Inquilino: aceptar o rechazar. `contrato`: cancelar. Muestra la propiedad, quién la envió y los términos |
 | Gestión de contrato | `contracts/[id]`; el inquilino, en la pestaña `(tabs)/contract` | `prop_gestion_contrato_propietario`, `prop_gestion_contrato_inquilino` | Ver: inquilino, dueño y gestores. Editar detalles (modal `prop_modal_editar_detalles_contrato`, sin el estado), agregar evento (modal `prop_modal_agregar_evento`, sin selector de tipo) y menú ⋮ para finalizar o reactivar: `contrato` |
 | Reactivar contrato | `contracts/[id]/reactivate` | Sin mockup | `contrato`. Envía una solicitud al mismo inquilino con los términos; el contrato vuelve a activo cuando la acepta |
-| Seguimiento de pagos | `contracts/[id]/payments` | `prop_seguimiento_pagos_propietario`, `prop_seguimiento_pagos_inquilino` | Ver: todos. Registrar, confirmar o rechazar: `pagos`. Inquilino: solo avisar un pago (`report_payment`) |
+| Seguimiento de pagos | `contracts/[id]/payments` | `prop_seguimiento_pagos_propietario`, `prop_seguimiento_pagos_inquilino` | Ver: inquilino y `pagos` (el gestor de mantenimiento no, y en el contrato le aparece bloqueado). Confirmar, rechazar o marcar pagado: `pagos`. Inquilino: solo avisar un pago (`report_payment`) |
 | Tickets | `contracts/[id]/tickets` | `prop_tickets_propietario`, `prop_tickets_inquilino`, `prop_tickets_gestor` | Ver y crear: inquilino y `tickets`. El gestor filtra por los asignados a él |
 | Detalle de ticket | `contracts/[id]/tickets/[ticketId]` | `prop_detalle_ticket_propietario`, `prop_detalle_ticket_inquilino` | Mismos que la lista (ver abajo) |
 | Bitácora | `contracts/[id]/logbook` | `prop_bitacora` | Ver: todos. Agregar evento: `contrato` |

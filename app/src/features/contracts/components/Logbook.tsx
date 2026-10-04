@@ -1,22 +1,15 @@
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 
-import { EmptyState, IconAlertCircle, IconArrowLeft, IconFileText, Text } from '@/components/ui';
+import { EmptyState, IconAlertCircle, IconFileText, Screen, TitleHeader } from '@/components/ui';
 import { useFormatters } from '@/lib/format';
 import { translateError } from '@/lib/errors';
-import { radii, spacing, useStyles, useTheme, type Theme } from '@/theme';
+import { spacing, useStyles, useTheme, type Theme } from '@/theme';
 
 import { useContractDetail } from '../hooks/useContractDetail';
 import { useContractLogbook } from '../hooks/useContractLogbook';
 import { LogbookLegend } from './LogbookLegend';
 import { LogbookTimeline } from './LogbookTimeline';
-
-function goBack() {
-  if (router.canGoBack()) router.back();
-  else router.replace('/');
-}
 
 /**
  * Bitácora (mockup prop_bitacora): línea de tiempo de solo lectura con TODOS
@@ -28,31 +21,22 @@ export function Logbook({ contractId }: { contractId: string }) {
   const { t: tCommon } = useTranslation();
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
-  const insets = useSafeAreaInsets();
   const format = useFormatters();
   const detail = useContractDetail(contractId);
   const logbook = useContractLogbook(contractId);
 
   const header = (contract?: { property: { title: string }; start_date: string }) => (
-    <View style={[styles.header, { paddingTop: insets.top + 14 }]}>
-      <Pressable accessibilityRole="button" accessibilityLabel={tCommon('actions.back')} hitSlop={10} onPress={goBack} style={styles.back}>
-        <IconArrowLeft size={14} color={colors.text.onTint} />
-      </Pressable>
-      <View style={styles.titleBlock}>
-        <Text variant="h2">{t('logbook.title')}</Text>
-        {contract ? (
-          <Text variant="caption" color={colors.text.secondary} numberOfLines={1}>
-            {t('logbook.subtitle', { property: contract.property.title, date: format.longDate(contract.start_date) })}
-          </Text>
-        ) : null}
-      </View>
-    </View>
+    <TitleHeader
+      title={t('logbook.title')}
+      subtitle={
+        contract ? t('logbook.subtitle', { property: contract.property.title, date: format.longDate(contract.start_date) }) : undefined
+      }
+    />
   );
 
   if (!detail.data) {
     return (
-      <View style={styles.fill}>
-        {header()}
+      <Screen header={header()} flush>
         {detail.data === null ? (
           <EmptyState icon={IconFileText} title={t('detail.notFound')} />
         ) : detail.isLoading || !detail.error ? (
@@ -67,15 +51,14 @@ export function Logbook({ contractId }: { contractId: string }) {
             action={{ label: tCommon('actions.retry'), onPress: detail.refetch }}
           />
         )}
-      </View>
+      </Screen>
     );
   }
 
   const { contract } = detail.data;
 
   return (
-    <View style={styles.fill}>
-      {header(contract)}
+    <Screen header={header(contract)} flush>
       <ScrollView contentContainerStyle={styles.scroll}>
         <LogbookLegend />
         <View style={styles.timeline}>
@@ -97,34 +80,13 @@ export function Logbook({ contractId }: { contractId: string }) {
           )}
         </View>
       </ScrollView>
-    </View>
+    </Screen>
   );
 }
 
-const createStyles = ({ colors, shadows }: Theme) =>
+const createStyles = (_theme: Theme) =>
   StyleSheet.create({
-    fill: { flex: 1, backgroundColor: colors.surface.app },
     center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 32 },
-    header: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 10,
-      paddingHorizontal: spacing.screenX,
-      paddingBottom: 12,
-      backgroundColor: colors.surface.app,
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: colors.border.default,
-    },
-    back: {
-      width: 30,
-      height: 30,
-      borderRadius: radii.circle,
-      backgroundColor: colors.surface.card,
-      alignItems: 'center',
-      justifyContent: 'center',
-      boxShadow: shadows.chip,
-    },
-    titleBlock: { flex: 1, gap: 1 },
     scroll: { padding: spacing.screenX, gap: 14 },
     timeline: { marginTop: 4 },
   });

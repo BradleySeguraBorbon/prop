@@ -84,7 +84,6 @@ export function TenantHome({ contract }: { contract: ActiveContract }) {
               ) : null}
             </View>
 
-            {/* Ver pagos se conecta cuando exista contracts/[id]/payments */}
             <View style={styles.actions}>
               <Button
                 label={t('tenant.viewContract')}
@@ -92,7 +91,12 @@ export function TenantHome({ contract }: { contract: ActiveContract }) {
                 style={styles.action}
                 onPress={() => router.navigate('/contract')}
               />
-              <Button label={t('tenant.viewPayments')} variant="onBrandSubtle" style={styles.action} />
+              <Button
+                label={t('tenant.viewPayments')}
+                variant="onBrandSubtle"
+                style={styles.action}
+                onPress={() => router.push({ pathname: '/contracts/[id]/payments', params: { id: contract.id } })}
+              />
             </View>
           </HeroCard>
 
