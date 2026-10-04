@@ -132,6 +132,8 @@ Las políticas aplican igual desde la app y desde la API, porque ambas usan el J
   - Mientras está pendiente, el inquilino ve la propiedad (aunque no esté publicada), a su dueño y a quien la envió; quien tiene `contrato` ve al inquilino.
 - **Reactivación.** Un contrato terminado solo vuelve a `activo` con una solicitud aceptada: una fila de `contract_requests` con `contract_id`. Un trigger de guardia rechaza el `update` directo (`CONTRACT_REACTIVATION_REQUIRES_REQUEST`).
 - **No es un contrato legal.** La app apoya el proceso, pero no sustituye al contrato. Por eso editar los términos no pide la aceptación del inquilino (queda en la bitácora); crear y reactivar sí.
+- **Cuotas de pago.** Las filas de `payments` las genera la base, una por mes: al crear el contrato, al reactivarlo (desde hoy) y al editar sus términos (se recalculan las futuras pendientes). Sin fecha de fin se mantienen 12 meses por delante con `ensure_contract_payments`, que la app llama al abrir el contrato o sus pagos. Al finalizar se borran las futuras pendientes.
+- **Lectura de pagos.** Solo el inquilino y quien tiene `pagos` (`has_contract_permission`); el gestor de mantenimiento ve el contrato, pero no sus pagos.
 - **Estado de la propiedad.** Un trigger en `contracts` la pasa a `ocupada` al crearse o reactivarse un contrato y a `pausada` cuando termina o se cancela. El dueño la vuelve a publicar a mano, porque tras un desalojo suele hacer falta mantenimiento.
 
 ## Estado actual

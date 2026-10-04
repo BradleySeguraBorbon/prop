@@ -29,7 +29,7 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 - [x] **Etapa 4 — Pestañas por rol y pantallas de inicio.**
   - Pestañas por rol en `(tabs)/_layout.tsx`, con `ActiveContractProvider` para saber si el inquilino tiene contrato activo.
   - Cuatro variantes de inicio en `features/home/` (propietario, gestor, inquilino con contrato, inquilino sin contrato), con datos reales y estados vacíos.
-  - Próximo pago del inquilino calculado con `payment_day` (no depende de que existan filas en `payments`; quién las crea se decide en la etapa 17).
+  - Próximo pago del inquilino calculado con `payment_day` (no depende de que existan filas en `payments`, que desde la etapa 17 se generan con el contrato).
   - Pagos atrasados: pendientes con `due_date` vencido cuentan como atrasados, además de los ya marcados `atrasado`.
   - Bitácora traducida por `event_code` en el namespace `contracts`.
   - Placeholders "Próximamente" para Propiedades, Contrato, Guardados, Notificaciones y Perfil; "Cerrar sesión" se movió al placeholder de Perfil.
@@ -98,12 +98,11 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
   - Acceso "Bitácora" conectado desde la cuadrícula Gestión en `ContractOverview`, `ManagementDetail` y el quick action del inquilino en `TenantHome`.
   - Textos de eventos con `useEventText`; nodo de la línea de tiempo con el token `timelineNode`.
   - Orden: `occurred_on` y `created_at` como desempate dentro del mismo día.
-- [ ] **Etapa 17 — Seguimiento de pagos** `contracts/[id]/payments`: registrar, confirmar o rechazar con `pagos`; el inquilino solo avisa un pago (`report_payment`). Conecta "Ver pagos".
-  - Conectar el acceso "Pagos" de `ContractOverview` y "Ver pagos" del inicio del inquilino. Reutilizar `contracts/payments.ts` (`isOverdue`, `nextPaymentDate`).
-  - **Decisión pendiente, antes de empezar:** quién crea las filas mensuales de `payments`. Hoy nadie las crea: el calendario y el próximo pago se calculan con `payment_day`, y solo los datos de prueba tienen filas. Registrar, confirmar y `report_payment` trabajan sobre filas existentes. Opciones:
-    - Trigger al crear o reactivar el contrato, con todas las cuotas hasta `end_date` (no cubre contratos sin fin).
-    - Tarea programada en la API, que crea la cuota de cada mes (requiere la API desplegada).
-    - Crear la fila del mes al registrar o avisar el pago, y seguir calculando lo pendiente (sin infraestructura nueva).
+- [x] **Etapa 17 — Seguimiento de pagos** `contracts/[id]/payments` (migración `payment_schedule`).
+  - Las cuotas se generan solas: al crear el contrato, al reactivarlo (desde hoy), al editar términos (se recalculan las futuras pendientes) y, sin fecha de fin, manteniendo 12 meses por delante (`ensure_contract_payments`). Al finalizar se borran las futuras pendientes; las anteriores quedan en solo lectura.
+  - Dueño y gestor con `pagos`: indicadores, filtros y cuotas con confirmar, rechazar o marcar pagado. Inquilino: tarjeta de próximo pago con su aviso (`report_payment`, que ahora guarda `reported_at`) e historial por año.
+  - Solo el inquilino y quien tiene `pagos` ven los pagos: el gestor de mantenimiento queda fuera por RLS y en la app.
+  - Conecta "Pagos" del contrato y "Ver pagos" del inicio del inquilino. `TitleHeader` (compartido con la bitácora), `FilterPills` e `InfoIndicator` en `components/ui`.
 
 ## Tickets (rama `feat/tickets`)
 
