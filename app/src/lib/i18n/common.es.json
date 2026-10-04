@@ -72,12 +72,17 @@
     "acceptTerms": "Debes aceptar los términos para continuar",
     "positiveAmount": "Ingresa un monto mayor que cero",
     "location": "Completa la ubicación",
-    "endAfterStart": "La fecha de fin debe ser posterior al inicio"
+    "endAfterStart": "La fecha de fin debe ser posterior al inicio",
+    "maxLength": "Máximo {{max}} caracteres"
+  },
+  "inactivePlan": {
+    "title": "Plan inactivo",
+    "owner": "Esta propiedad no está incluida en un plan vigente. Puedes consultar todo, pero para crear o editar contratos, pagos, tickets y gestores necesitas renovar tu plan.",
+    "other": "Esta propiedad no tiene un plan activo, así que por ahora todo está en solo lectura. Se reactiva cuando el propietario renueva su plan."
   },
   "errors": {
     "generic": "Algo salió mal. Inténtalo de nuevo.",
     "network": "No hay conexión. Revisa tu internet e inténtalo de nuevo.",
-    "propertyInactive": "Esta propiedad no tiene un plan activo: su información está en solo lectura.",
     "PLAN_REQUIRED": "Necesitas una suscripción activa para gestionar propiedades.",
     "PLAN_UNIT_LIMIT": "Tu plan permite {{limit}} propiedades gestionadas.",
     "PAYMENT_REPORT_NOT_ALLOWED": "No se puede reportar este pago.",

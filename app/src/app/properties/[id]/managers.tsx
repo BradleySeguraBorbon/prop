@@ -9,6 +9,7 @@ import { EditManagerSheet } from '@/features/managers/components/EditManagerShee
 import { InviteManagerSheet } from '@/features/managers/components/InviteManagerSheet';
 import { ManagerCard } from '@/features/managers/components/ManagerCard';
 import { useManagers } from '@/features/managers/hooks/useManagers';
+import { InactivePlanNotice } from '@/features/subscriptions/components/InactivePlanNotice';
 import { translateError } from '@/lib/errors';
 import { radii, spacing, useTheme } from '@/theme';
 
@@ -69,13 +70,7 @@ export default function PropertyManagers() {
           </View>
         </View>
 
-        {!data.isActive ? (
-          <View style={[styles.notice, { backgroundColor: colors.semantic.warning.bg }]}>
-            <Text variant="body" color={colors.semantic.warning.text}>
-              {tCommon('errors.propertyInactive')}
-            </Text>
-          </View>
-        ) : null}
+        {!data.isActive ? <InactivePlanNotice /> : null}
 
         {data.visible.length === 0 ? (
           <EmptyState icon={IconUserPlus} title={t('empty.title')} message={t('empty.message')} />
@@ -122,5 +117,4 @@ const styles = StyleSheet.create({
   indicators: { flexDirection: 'row', gap: 16 },
   indicator: { flexDirection: 'row', alignItems: 'center', gap: spacing.gapSm },
   dot: { width: 6, height: 6, borderRadius: radii.circle },
-  notice: { padding: 12, borderRadius: radii.control },
 });

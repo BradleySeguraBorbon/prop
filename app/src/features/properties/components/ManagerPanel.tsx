@@ -1,5 +1,5 @@
-import { router } from 'expo-router';
-import { useState } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -26,7 +26,20 @@ export function ManagerPanel({ managerId }: { managerId: string }) {
   const { colors } = useTheme();
   const { data, error, isLoading, refetch } = useManagerPanel(managerId);
   const { respond, pendingId, error: respondError } = useRespondInvitation(refetch);
-  const [filter, setFilter] = useState<ManagerFilter>('all');
+  // Filtro pedido al navegar (ej. "Con tickets" desde el inicio). Se aplica cuando cambia
+  // el parámetro y después se limpia, para que pedirlo otra vez con la pestaña ya abierta
+  // lo vuelva a aplicar.
+  const { filter: filterParam } = useLocalSearchParams<{ filter?: string }>();
+  const requested = (Object.keys(FILTERS) as ManagerFilter[]).find((key) => key === filterParam);
+  const [filter, setFilter] = useState<ManagerFilter>(requested ?? 'all');
+  const [seenParam, setSeenParam] = useState(filterParam);
+  if (filterParam !== seenParam) {
+    setSeenParam(filterParam);
+    if (requested) setFilter(requested);
+  }
+  useEffect(() => {
+    if (filterParam) router.setParams({ filter: undefined });
+  }, [filterParam]);
 
   const items = data?.items ?? [];
   const invitations = data?.invitations ?? [];
@@ -113,9 +126,20 @@ export function ManagerPanel({ managerId }: { managerId: string }) {
                 dot={false}
               />
             }
-            // Tickets se conecta en su etapa (ver docs/roadmap-app.md); Contrato, solo si hay uno activo
+            // Tickets y Contrato, solo si hay un contrato activo. Tickets abre en "Asignados a mí".
             actions={[
-              { key: 'tickets', icon: IconTool, label: tProperties('panel.actions.tickets') },
+              {
+                key: 'tickets',
+                icon: IconTool,
+                label: tProperties('panel.actions.tickets'),
+                onPress: item.contractId
+                  ? () =>
+                      router.push({
+                        pathname: '/contracts/[id]/tickets',
+                        params: { id: item.contractId as string, filter: 'mine' },
+                      })
+                  : undefined,
+              },
               {
                 key: 'contract',
                 icon: IconFileText,

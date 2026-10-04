@@ -249,13 +249,18 @@ export function ManagementDetail({
       ) : null}
 
       <View style={[styles.section, styles.bottom]}>
-        {/* Tickets se conecta en su etapa (18) */}
-        <View style={[styles.tile, { backgroundColor: colors.semantic.warning.bg }]}>
+        {/* Los tickets son del contrato: sin uno activo, solo se ve el conteo */}
+        <Pressable
+          accessibilityRole={contract ? 'button' : undefined}
+          disabled={!contract}
+          onPress={() => contract && router.push({ pathname: '/contracts/[id]/tickets', params: { id: contract.id } })}
+          style={({ pressed }) => [styles.tile, { backgroundColor: colors.semantic.warning.bg }, pressed && styles.pressed]}
+        >
           <IconTicket size={20} color={colors.semantic.warning.text} />
           <Text variant="body" color={colors.semantic.warning.text}>
             {t('detail.openTickets', { count: openTickets })}
           </Text>
-        </View>
+        </Pressable>
         {contract ? (
           <Pressable
             accessibilityRole="button"

@@ -17,6 +17,9 @@ export function ManagerHome({ managerId }: { managerId: string }) {
   const { data, error, isLoading, refetch } = useManagerHome(managerId);
   const unread = useUnreadCount();
 
+  // Propiedades con el filtro "Con tickets"; de ahí, la lista de cada contrato en "Asignados a mí"
+  const goToTicketProperties = () => router.navigate({ pathname: '/properties', params: { filter: 'withTickets' } });
+
   return (
     <HomeScaffold title={t('manager.title')} isLoading={isLoading} error={error} hasData={!!data} onRetry={refetch}>
       {data ? (
@@ -27,11 +30,11 @@ export function ManagerHome({ managerId }: { managerId: string }) {
               <HeroStat value={data.stats.open} label={t('manager.stats.open')} />
               <HeroStat value={data.stats.visitsToday} label={t('manager.stats.visitsToday')} />
             </View>
-            {/* Destino: la lista de tickets filtrada por los asignados, cuando exista */}
-            <HeroLink icon={IconTool} label={t('manager.assignedTickets')} />
+            {/* Los tickets son por contrato: se llega desde Propiedades, con las que tienen tickets */}
+            <HeroLink icon={IconTool} label={t('manager.assignedTickets')} onPress={goToTicketProperties} />
           </HeroCard>
 
-          {/* Tickets (lista de asignados) e Historial (contracts/history) se conectan cuando existan */}
+          {/* Historial (contracts/history) se conecta cuando exista */}
           <QuickActions
             actions={[
               { key: 'panel', icon: IconBuilding, label: t('quickActions.panel'), onPress: () => router.navigate('/properties') },
@@ -42,7 +45,7 @@ export function ManagerHome({ managerId }: { managerId: string }) {
                 badge: unread,
                 onPress: () => router.navigate('/notifications'),
               },
-              { key: 'tickets', icon: IconTool, label: t('quickActions.tickets') },
+              { key: 'tickets', icon: IconTool, label: t('quickActions.tickets'), onPress: goToTicketProperties },
               { key: 'history', icon: IconHistory, label: t('quickActions.history') },
             ]}
           />

@@ -802,6 +802,7 @@ export type Database = {
           created_at: string
           description: string | null
           id: string
+          number: number
           priority: Database["public"]["Enums"]["ticket_priority"]
           reporter_id: string | null
           resolved_at: string | null
@@ -817,6 +818,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          number?: number
           priority?: Database["public"]["Enums"]["ticket_priority"]
           reporter_id?: string | null
           resolved_at?: string | null
@@ -832,6 +834,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          number?: number
           priority?: Database["public"]["Enums"]["ticket_priority"]
           reporter_id?: string | null
           resolved_at?: string | null
@@ -1081,6 +1084,14 @@ export type Database = {
           title: string
           total_count: number
           type: Database["public"]["Enums"]["property_type"]
+        }[]
+      }
+      ticket_assignees: {
+        Args: { p_contract_id: string }
+        Returns: {
+          id: string
+          last_name: string
+          name: string
         }[]
       }
       user_role_of: {

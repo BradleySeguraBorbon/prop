@@ -72,12 +72,17 @@
     "acceptTerms": "You must accept the terms to continue",
     "positiveAmount": "Enter an amount greater than zero",
     "location": "Complete the location",
-    "endAfterStart": "The end date must be after the start date"
+    "endAfterStart": "The end date must be after the start date",
+    "maxLength": "Up to {{max}} characters"
+  },
+  "inactivePlan": {
+    "title": "Inactive plan",
+    "owner": "This property isn't included in an active plan. You can still view everything, but to create or edit contracts, payments, tickets and managers you need to renew your plan.",
+    "other": "This property doesn't have an active plan, so everything is read-only for now. It will be reactivated once the owner renews their plan."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
     "network": "No connection. Check your internet and try again.",
-    "propertyInactive": "This property has no active plan: its information is read-only.",
     "PLAN_REQUIRED": "You need an active subscription to manage properties.",
     "PLAN_UNIT_LIMIT": "Your plan allows {{limit}} managed properties.",
     "PAYMENT_REPORT_NOT_ALLOWED": "This payment can't be reported.",
