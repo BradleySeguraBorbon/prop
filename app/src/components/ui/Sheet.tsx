@@ -64,7 +64,7 @@ export function Sheet({ visible, title, onClose, children }: SheetProps) {
         <Animated.View style={[styles.sheet, { paddingBottom: (keyboard > 0 ? keyboard : insets.bottom) + 16 }, sheetStyle]}>
           <View style={styles.handle} />
           <View style={styles.header}>
-            <Text variant="h2" numberOfLines={1} style={styles.title}>
+            <Text variant="h2" style={styles.title}>
               {title}
             </Text>
             <Pressable

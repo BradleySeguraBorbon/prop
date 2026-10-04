@@ -35,11 +35,11 @@ export function ManagerCard({ assignment, onEdit }: ManagerCardProps) {
           />
         ) : null}
         <View style={styles.flex}>
-          <Text variant="body" weight="semibold" numberOfLines={1}>
+          <Text variant="body" weight="semibold">
             {name}
           </Text>
           {assignment.email ? (
-            <Text variant="caption" color={colors.text.muted} numberOfLines={1}>
+            <Text variant="caption" color={colors.text.muted}>
               {assignment.email}
             </Text>
           ) : null}

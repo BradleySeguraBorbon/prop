@@ -145,11 +145,12 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
 
   const menu = canWrite ? () => openSheet('menu') : undefined;
 
-  // Nombre de la contraparte, estado y propiedad: en la banda completa y en la compacta
-  const personInfo = (
+  // Nombre de la contraparte, estado y propiedad. En la banda completa se leen enteros;
+  // en la compacta, una línea cada uno, porque esa banda existe para ocupar poco
+  const personInfo = (compact: boolean) => (
     <View style={styles.flex}>
       <View style={styles.nameRow}>
-        <Text variant="h2" color={colors.text.onBrand} numberOfLines={1} style={styles.shrink}>
+        <Text variant="h2" color={colors.text.onBrand} numberOfLines={compact ? 1 : undefined} style={styles.shrink}>
           {counterpart ? `${counterpart.name} ${counterpart.last_name}` : ''}
         </Text>
         <View style={styles.statusPill}>
@@ -158,7 +159,7 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
           </Text>
         </View>
       </View>
-      <Text variant="bodySmall" color={colors.brand[100]} numberOfLines={1}>
+      <Text variant="bodySmall" color={colors.brand[100]} numberOfLines={compact ? 1 : undefined}>
         {place}
       </Text>
     </View>
@@ -187,7 +188,7 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
 
           <View style={styles.person}>
             {counterpart ? <Avatar name={counterpart.name} lastName={counterpart.last_name} size={44} tone="onBrand" /> : null}
-            {personInfo}
+            {personInfo(false)}
           </View>
 
           {isOpen ? (
@@ -300,7 +301,7 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
       >
         <View style={styles.compactRow}>
           {showBack ? <CircleButton icon={IconArrowLeft} label={tCommon('actions.back')} onPress={goBack} /> : null}
-          {personInfo}
+          {personInfo(true)}
           {menu ? <CircleButton icon={IconDotsVertical} label={t('detail.menu')} onPress={menu} /> : null}
         </View>
       </Animated.View>

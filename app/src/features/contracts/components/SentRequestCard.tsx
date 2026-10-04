@@ -24,7 +24,7 @@ export function SentRequestCard({ request }: { request: SentRequest }) {
       <View style={styles.row}>
         {request.tenant ? <Avatar name={request.tenant.name} lastName={request.tenant.last_name} tone="muted" size={42} /> : null}
         <View style={styles.flex}>
-          <Text variant="bodyLarge" weight="medium" numberOfLines={1}>
+          <Text variant="bodyLarge" weight="medium">
             {request.tenant ? `${request.tenant.name} ${request.tenant.last_name}` : ''}
           </Text>
           <Text variant="bodySmall" color={colors.text.secondary}>

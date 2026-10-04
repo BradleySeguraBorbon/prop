@@ -22,7 +22,7 @@ export function ContractRequestCard({ request }: { request: TenantRequest }) {
       <View style={styles.top}>
         <PropertyThumb url={property ? coverPhotoUrl(property.photos) : null} size={52} />
         <View style={styles.text}>
-          <Text variant="bodyLarge" weight="semibold" numberOfLines={1}>
+          <Text variant="bodyLarge" weight="semibold">
             {property?.title}
           </Text>
           {request.contract_id ? (
@@ -31,12 +31,12 @@ export function ContractRequestCard({ request }: { request: TenantRequest }) {
             </Text>
           ) : null}
           {place ? (
-            <Text variant="bodySmall" color={colors.text.secondary} numberOfLines={1}>
+            <Text variant="bodySmall" color={colors.text.secondary}>
               {place}
             </Text>
           ) : null}
           {requester ? (
-            <Text variant="bodySmall" color={colors.text.secondary} numberOfLines={1}>
+            <Text variant="bodySmall" color={colors.text.secondary}>
               {t('request.received.from', { name: `${requester.name} ${requester.last_name}` })}
             </Text>
           ) : null}

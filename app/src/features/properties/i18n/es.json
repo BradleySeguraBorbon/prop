@@ -6,7 +6,7 @@
     "pausada": "Pausada"
   },
   "badge": {
-    "overdue": "Pago atrasado",
+    "overdue": "Atrasado",
     "tickets_one": "{{count}} ticket",
     "tickets_other": "{{count}} tickets",
     "upToDate": "Al día",

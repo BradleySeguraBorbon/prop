@@ -28,7 +28,8 @@ export function PropertyCard({ property }: { property: RecommendedProperty }) {
         <View style={[styles.photo, styles.placeholder]} />
       )}
       <View style={styles.body}>
-        <Text variant="body" weight="medium" numberOfLines={1}>
+        {/* Carrusel de ancho fijo: hasta dos líneas */}
+        <Text variant="body" weight="medium" numberOfLines={2}>
           {property.title}
         </Text>
         <Text variant="bodySmall" color={colors.text.secondary}>

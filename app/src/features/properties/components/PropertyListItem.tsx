@@ -45,8 +45,9 @@ export function PropertyListItem({ title, photoUrl, badge, details, tag, actions
     >
       <PropertyThumb url={photoUrl} />
       <View style={styles.body}>
-        <View style={styles.row}>
-          <Text variant="bodyLarge" weight="semibold" numberOfLines={1} style={styles.shrink}>
+        {/* El título se lee completo: si no cabe, baja de línea y la etiqueta queda arriba */}
+        <View style={styles.titleRow}>
+          <Text variant="bodyLarge" weight="semibold" style={styles.shrink}>
             {title}
           </Text>
           {badge}
@@ -54,7 +55,7 @@ export function PropertyListItem({ title, photoUrl, badge, details, tag, actions
         <View style={styles.row}>
           <View style={styles.details}>
             {details.map((detail, index) => (
-              <Text key={index} variant="bodySmall" color={colors.text.secondary} numberOfLines={1}>
+              <Text key={index} variant="bodySmall" color={colors.text.secondary}>
                 {index > 0 ? `· ${detail}` : detail}
               </Text>
             ))}
@@ -97,6 +98,7 @@ const createStyles = ({ colors, shadows }: Theme) =>
     dashed: { borderWidth: 1, borderStyle: 'dashed', borderColor: colors.border.accent },
     body: { flex: 1, gap: 4 },
     row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+    titleRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 },
     shrink: { flexShrink: 1 },
     details: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', columnGap: 4 },
     actions: { flexDirection: 'row', gap: 8, marginTop: 6 },

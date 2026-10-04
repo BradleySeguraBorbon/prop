@@ -79,11 +79,11 @@ export function ContractRequestDetail({ detail }: { detail: Detail }) {
       >
         <PropertyThumb url={coverPhotoUrl(property.photos)} size={56} />
         <View style={styles.flex}>
-          <Text variant="bodyLarge" weight="semibold" numberOfLines={2}>
+          <Text variant="bodyLarge" weight="semibold">
             {property.title}
           </Text>
           {place ? (
-            <Text variant="bodySmall" color={colors.text.secondary} numberOfLines={1}>
+            <Text variant="bodySmall" color={colors.text.secondary}>
               {place}
             </Text>
           ) : null}

@@ -56,7 +56,7 @@ export function TenantHome({ contract }: { contract: ActiveContract }) {
         <>
           <HeroCard>
             <View style={styles.topRow}>
-              <Text variant="body" color={colors.brand[100]} numberOfLines={1} style={styles.place}>
+              <Text variant="body" color={colors.brand[100]} style={styles.place}>
                 {place}
               </Text>
               <View style={[styles.badge, data.hasOverdue && styles.overdueBadge]}>

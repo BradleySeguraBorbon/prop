@@ -36,11 +36,11 @@ export function TitleHeader({ title, subtitle, fallbackHref = '/' }: TitleHeader
         <IconArrowLeft size={16} color={colors.text.onTint} />
       </Pressable>
       <View style={styles.titleBlock}>
-        <Text variant="h2" accessibilityRole="header" numberOfLines={1}>
+        <Text variant="h2" accessibilityRole="header">
           {title}
         </Text>
         {subtitle ? (
-          <Text variant="caption" color={colors.text.secondary} numberOfLines={1}>
+          <Text variant="caption" color={colors.text.secondary}>
             {subtitle}
           </Text>
         ) : null}

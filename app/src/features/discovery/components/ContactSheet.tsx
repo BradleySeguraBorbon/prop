@@ -50,7 +50,7 @@ export function ContactSheet({ visible, ownerName, channels, onClose }: ContactS
               <Text variant="bodyLarge" weight="medium">
                 {t(`contact.channels.${channel.key}`)}
               </Text>
-              <Text variant="bodySmall" color={colors.text.secondary} numberOfLines={1}>
+              <Text variant="bodySmall" color={colors.text.secondary}>
                 {channel.value}
               </Text>
             </View>

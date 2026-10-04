@@ -56,10 +56,11 @@ export function SearchResultCard({ result, variant = 'list', style }: SearchResu
         ) : null}
       </View>
       <View style={styles.body}>
-        <Text variant={floating ? 'body' : 'bodyLarge'} weight="semibold" numberOfLines={1}>
+        {/* En la lista se lee completo; sobre el mapa (carrusel de alto fijo), hasta dos líneas */}
+        <Text variant={floating ? 'body' : 'bodyLarge'} weight="semibold" numberOfLines={floating ? 2 : undefined}>
           {title}
         </Text>
-        <Text variant="bodySmall" color={colors.text.secondary} numberOfLines={1}>
+        <Text variant="bodySmall" color={colors.text.secondary} numberOfLines={floating ? 1 : undefined}>
           {details}
         </Text>
         <Text variant={floating ? 'body' : 'bodyLarge'} weight="semibold" color={colors.brand[700]} style={styles.price}>

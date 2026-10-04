@@ -30,10 +30,10 @@ export function InvitationCard({ invitation, busy, disabled, onAccept, onReject 
       <View style={styles.top}>
         <PropertyThumb url={property.photoUrl} size={52} />
         <View style={styles.text}>
-          <Text variant="bodyLarge" weight="semibold" numberOfLines={1}>
+          <Text variant="bodyLarge" weight="semibold">
             {property.title}
           </Text>
-          <Text variant="bodySmall" color={colors.text.secondary} numberOfLines={1}>
+          <Text variant="bodySmall" color={colors.text.secondary}>
             {tProperties('invitations.from', { name: ownerName })}
           </Text>
         </View>
