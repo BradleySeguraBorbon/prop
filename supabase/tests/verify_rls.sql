@@ -170,13 +170,33 @@ reset role;
 -- =====================================================================
 select pg_temp.login('tenant');
 do $$
-declare v_ticket uuid;
+declare v_ticket uuid; v_first int; v_second int;
 begin
   insert into tickets (contract_id, title, category, reporter_id)
   values (pg_temp.uid('contract'), 'Fuga en el baño', 'mantenimiento', pg_temp.uid('tenant'))
-  returning id into v_ticket;
+  returning id, number into v_ticket, v_first;
   perform pg_temp.ok('3. Inquilino crea ticket', v_ticket is not null);
   perform set_config('test.ticket', v_ticket::text, true);
+
+  insert into tickets (contract_id, title, category, reporter_id)
+  values (pg_temp.uid('contract'), 'Ruido', 'convivencia', pg_temp.uid('tenant'))
+  returning number into v_second;
+  perform pg_temp.ok('3. Tickets numerados en orden dentro del contrato', v_second = v_first + 1);
+
+  begin
+    insert into tickets (contract_id, title, category, reporter_id, number)
+    values (pg_temp.uid('contract'), 'Número propio', 'otro', pg_temp.uid('tenant'), 999);
+    perform pg_temp.ok('3. Nadie fija el número al crear', false);
+  exception when insufficient_privilege then
+    perform pg_temp.ok('3. Nadie fija el número al crear', true);
+  end;
+
+  begin
+    update tickets set number = 999 where id = v_ticket;
+    perform pg_temp.ok('3. Nadie cambia el número', false);
+  exception when insufficient_privilege then
+    perform pg_temp.ok('3. Nadie cambia el número', true);
+  end;
 
   insert into ticket_updates (ticket_id, author_id, body)
   values (v_ticket, pg_temp.uid('tenant'), 'Sigue goteando');
@@ -211,6 +231,27 @@ begin
   exception when others then
     perform pg_temp.ok('Extra. Inquilino no reasigna su ticket', true);
   end;
+
+  begin
+    insert into tickets (contract_id, title, category, reporter_id)
+    values (pg_temp.uid('contract'), repeat('x', 61), 'otro', pg_temp.uid('tenant'));
+    perform pg_temp.ok('3. Título de más de 60 caracteres falla', false);
+  exception when check_violation then
+    perform pg_temp.ok('3. Título de más de 60 caracteres falla', true);
+  end;
+
+  perform pg_temp.ok('3. Inquilino no recibe posibles responsables',
+    not exists (select 1 from ticket_assignees(pg_temp.uid('contract'))));
+end $$;
+reset role;
+
+-- Posibles responsables: el dueño ve a los dos gestores activos con 'tickets'
+select pg_temp.login('owner');
+do $$
+begin
+  perform pg_temp.ok('3. Dueño ve a los gestores en ticket_assignees',
+    (select count(*) from ticket_assignees(pg_temp.uid('contract'))
+     where id in (pg_temp.uid('maint'), pg_temp.uid('coadmin'))) = 2);
 end $$;
 reset role;
 
