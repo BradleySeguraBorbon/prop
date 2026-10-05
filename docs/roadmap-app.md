@@ -124,7 +124,12 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 
 ## Historial y reseñas (rama `feat/contract-history`)
 
-- [ ] **Etapa 20 — Historial de contratos** `contracts/history`. Conecta "Historial".
+- [x] **Etapa 20 — Historial de contratos** `contracts/history`, sin migración: RLS ya limita al inquilino a sus contratos y al gestor a las propiedades que tiene asignadas.
+  - Solo contratos `finalizado`, el que terminó más recientemente primero. El inquilino ve la propiedad y su dueño; dueño y gestor, al inquilino.
+  - `?propertyId=` lo limita a una propiedad (desde el enlace del contrato). Sin él, el dueño o gestor ve los de todas sus propiedades y cada tarjeta dice de cuál fue.
+  - Tocar una tarjeta abre `contracts/[id]`, la misma pantalla del contrato con el contrato finalizado en solo lectura.
+  - Conecta el enlace del contrato y "Historial" de los inicios del propietario, el gestor y el buscador.
+  - Contrato finalizado: los tickets quedan en solo lectura también en la base (migración `ticket_writes_require_open_contract`, políticas restrictivas con `is_contract_open` e `is_ticket_open`). Los pagos siguen abiertos para cerrar las cuotas que quedaron al finalizar, con el aviso "Contrato finalizado" en Pagos.
 - [ ] **Etapa 21 — Reseñas** `contracts/[id]/review` con revelación mutua: según los tokens de diseño, la reseña de la otra parte queda oculta hasta que ambas partes envíen la suya. La política RLS actual no lo hace, así que requiere una migración.
 
 ## Cuenta (rama `feat/account`)
