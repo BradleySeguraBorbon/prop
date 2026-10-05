@@ -175,7 +175,7 @@ Contacto con el propietario: la app no tiene chat. El modal lista los canales di
 | Gestión de contrato | `contracts/[id]`; el inquilino, en la pestaña `(tabs)/contract` | `prop_gestion_contrato_propietario`, `prop_gestion_contrato_inquilino` | Ver: inquilino, dueño y gestores. Editar detalles (modal `prop_modal_editar_detalles_contrato`, sin el estado), agregar evento (modal `prop_modal_agregar_evento`, sin selector de tipo) y menú ⋮ para finalizar o reactivar: `contrato` |
 | Reactivar contrato | `contracts/[id]/reactivate` | Sin mockup | `contrato`. Envía una solicitud al mismo inquilino con los términos; el contrato vuelve a activo cuando la acepta |
 | Seguimiento de pagos | `contracts/[id]/payments` | `prop_seguimiento_pagos_propietario`, `prop_seguimiento_pagos_inquilino` | Ver: inquilino y `pagos` (el gestor de mantenimiento no, y en el contrato le aparece bloqueado). Confirmar, rechazar o marcar pagado: `pagos`. Inquilino: solo avisar un pago (`report_payment`) |
-| Tickets | `contracts/[id]/tickets` | `prop_tickets_propietario`, `prop_tickets_inquilino`, `prop_tickets_gestor` | Ver y crear: inquilino y `tickets`. El gestor filtra por los asignados a él |
+| Tickets | `contracts/[id]/tickets` | `prop_tickets_propietario`, `prop_tickets_inquilino`, `prop_tickets_gestor` | Ver y crear: inquilino y `tickets`. El dueño filtra por los sin responsable; el gestor (también el coadministrador), por los asignados a él. `?filter=mine` abre la lista ya filtrada |
 | Detalle de ticket | `contracts/[id]/tickets/[ticketId]` | `prop_detalle_ticket_propietario`, `prop_detalle_ticket_inquilino` | Mismos que la lista (ver abajo) |
 | Bitácora | `contracts/[id]/logbook` | `prop_bitacora` | Ver: todos. Agregar evento: `contrato` |
 | Reseñas | `contracts/[id]/review` | `prop_resenas` | Inquilino y dueño de un contrato finalizado, una sobre el otro |
@@ -203,7 +203,7 @@ Acciones dentro del detalle de ticket (el estado solo cambia al publicar una act
 
 ## Acceso de pago
 
-Contratos, pagos, tickets, bitácora y gestores **solo se escriben** en propiedades con `is_property_active(property_id) = true`: la propiedad está incluida en el plan y el dueño tiene una suscripción vigente. Si no se cumple, todo sigue siendo visible pero en solo lectura, y la app debe explicarlo ("Esta propiedad no tiene un plan activo") en lugar de mostrar el error de RLS. Esto aplica también al inquilino.
+Contratos, pagos, tickets, bitácora y gestores **solo se escriben** en propiedades con `is_property_active(property_id) = true`: la propiedad está incluida en el plan y el dueño tiene una suscripción vigente. Si no se cumple, todo sigue siendo visible pero en solo lectura, y la app debe explicarlo en lugar de mostrar el error de RLS. Esto aplica también al inquilino. Las pantallas lo hacen con `InactivePlanNotice` (`features/subscriptions`): al propietario le pide renovar el plan; al inquilino y al gestor les explica que depende del propietario.
 
 ## Diferencias con los mockups
 
@@ -214,4 +214,5 @@ Contratos, pagos, tickets, bitácora y gestores **solo se escriben** en propieda
 - **Panel y detalle de gestión**: sin datos en el esquema para "vistas", "Ver estadísticas" ni la calificación de la propiedad, así que no se muestran. "Destacar publicación" es de pago y lo activa el backend: queda fuera hasta el bloque de planes.
 - **Gestores**: quitar el acceso borra la asignación (siempre se permite, con o sin plan); para volver a tenerlo se invita de nuevo.
 - **Selección de propiedades del plan**: no tiene mockup. Se diseña siguiendo el estilo del panel de propiedades.
+- **Tickets del gestor**: el enlace "Tickets asignados" y el acceso "Tickets" de su inicio no tienen pantalla propia, porque los tickets son por contrato. Llevan a Propiedades con el filtro "Con tickets" (`?filter=withTickets`), y desde cada propiedad, "Tickets" abre la lista en "Asignados a mí".
 - **Accesos rápidos del inicio**: los de los mockups son una referencia inicial, no una regla. Son genéricos y se pueden cambiar libremente editando el arreglo que cada variante de inicio pasa a `QuickActions`. El acceso "Agenda" del gestor se descartó (no tenía pantalla) y lo reemplaza "Tickets".

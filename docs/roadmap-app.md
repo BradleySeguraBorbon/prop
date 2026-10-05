@@ -106,9 +106,21 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 
 ## Tickets (rama `feat/tickets`)
 
-- [ ] **Etapa 18 — Lista de tickets** `contracts/[id]/tickets`, con variantes por rol y el filtro del gestor por los asignados a él.
-  - Pantalla temporal de tickets asignados al gestor (entre propiedades): destino del acceso "Tickets" y del enlace "Tickets asignados" de su inicio.
-- [ ] **Etapa 19 — Detalle de ticket** `contracts/[id]/tickets/[ticketId]` y sus modales: crear o editar, actualizar (dueño y coadministrador, o gestor de mantenimiento) y responder (inquilino). El estado solo cambia al publicar una actualización.
+- [x] **Etapa 18 — Lista de tickets** `contracts/[id]/tickets` (migración `ticket_numbers`), con variantes por rol.
+  - Cada ticket tiene un número correlativo dentro de su contrato (#1, #2…), que asigna el trigger `tickets_set_number`.
+  - Filtros por variante: el dueño, por los sin responsable; el gestor (también el coadministrador), por los asignados a él; el inquilino, solo por estado. `?filter=mine` abre la lista ya filtrada.
+  - Tarjeta del mockup: prioridad con los tokens `priority`, categoría, estado, responsable y, abajo, la fecha comprometida, la de resolución o las fotos del reporte. `IconFlag` en `components/ui`.
+  - Conecta "Tickets" del contrato, del detalle de gestión, de los paneles del dueño y del gestor, y del inicio del inquilino.
+  - Sin pantalla temporal del gestor: "Tickets asignados" y "Tickets" de su inicio llevan a Propiedades con el filtro "Con tickets", y "Tickets" de cada propiedad abre la lista en "Asignados a mí".
+  - El "+" se ve con contrato activo y plan vigente.
+  - Ajustes compartidos: `FilterPills` en una sola línea con scroll horizontal; `Avatar` con la letra proporcional al círculo y centrada; `InactivePlanNotice` (aviso de plan inactivo, con un texto para el propietario y otro para los demás) en contrato, pagos, tickets y gestores.
+- [x] **Etapa 19 — Detalle de ticket** `contracts/[id]/tickets/[ticketId]` y sus modales (migración `ticket_details`). El estado solo cambia al registrar un avance.
+  - Detalle: resumen, responsable y fecha, evidencia (fotos con URL firmada, a pantalla completa al tocarlas) y la línea de tiempo de actualizaciones.
+  - "Editar datos" (título, categoría, prioridad, descripción y fotos): quien tiene `tickets`, o el inquilino que lo reportó mientras está abierto, sin la prioridad. Al editar, las fotos solo se agregan: los adjuntos no se borran.
+  - "Registrar avance": estado, fecha, mensaje y fotos. Reasignar requiere además `contrato` (dueño y coadministrador); los posibles responsables salen de `ticket_assignees`. El inquilino ve "Responder": mensaje y fotos.
+  - Conecta el "+" de la lista (crear, que abre el ticket nuevo) y el toque en cada tarjeta. El ticket nuevo se asigna al gestor predeterminado de la propiedad.
+  - Límites: título de 60 caracteres, y descripción y mensajes de 280 (zod y `check` en la base). La tarjeta corta título y descripción a 2 líneas.
+  - `lib/photos.ts`: compresión de fotos compartida con propiedades. `ChipSelect` acepta íconos.
 
 ## Historial y reseñas (rama `feat/contract-history`)
 
@@ -146,6 +158,8 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 - Textos en `es`, con tuteo, y en `en`.
 - Los accesos rápidos del inicio son genéricos y reemplazables: los de los mockups son solo una referencia inicial.
 - Agenda (inicio del gestor) se descarta; en su lugar va un acceso a Tickets.
+- Los tickets del gestor no tienen pantalla propia entre propiedades: sus accesos del inicio llevan a Propiedades con el filtro "Con tickets", y de ahí a la lista de cada contrato en "Asignados a mí".
+- Los tickets se numeran por contrato, no de forma global: el número es corto y no revela el volumen de la plataforma.
 - El correo vive solo en `auth.users` y se lee con `get_user_emails`, con la misma visibilidad que el teléfono: el dueño de una propiedad publicada es contactable desde el catálogo.
 - El inquilino contacta al dueño por fuera de la app (WhatsApp o correo); el contrato lo crea el dueño buscando al inquilino por correo.
 - La API de Express solo hace lo que necesita secretos o servicios externos; lo demás va directo a Supabase con RLS. Usa la misma autenticación de Supabase. Por ahora corre local.

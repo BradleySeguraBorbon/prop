@@ -27,7 +27,6 @@ type NextPaymentCardProps = {
  */
 export function NextPaymentCard({ payment, isActive, busy, onReport }: NextPaymentCardProps) {
   const { t } = useTranslation('payments');
-  const { t: tCommon } = useTranslation();
   const { colors } = useTheme();
   const format = useFormatters();
   const monthLabel = useMonthLabel();
@@ -64,11 +63,8 @@ export function NextPaymentCard({ payment, isActive, busy, onReport }: NextPayme
         <Text variant="bodySmall" color={colors.text.onBrand}>
           {t('next.awaiting', { date: reported ? format.shortDate(new Date(reported)) : '' })}
         </Text>
-      ) : !isActive ? (
-        <Text variant="bodySmall" color={colors.brand[100]}>
-          {tCommon('errors.propertyInactive')}
-        </Text>
-      ) : (
+      ) : !isActive ? null : (
+        // Sin plan vigente no hay aviso: lo explica InactivePlanNotice arriba de la tarjeta
         <View style={styles.form}>
           <DateField label={t('next.paidOn')} placeholder={t('next.paidOn')} value={paidOn} onChange={setPaidOn} inlineLabel />
           <TextField

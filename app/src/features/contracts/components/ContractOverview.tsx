@@ -31,6 +31,7 @@ import {
   Text,
 } from '@/components/ui';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { InactivePlanNotice } from '@/features/subscriptions/components/InactivePlanNotice';
 import { daysBetween, today } from '@/lib/dates';
 import { translateError } from '@/lib/errors';
 import { radii, spacing, useStyles, useTheme, type Theme } from '@/theme';
@@ -211,14 +212,7 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
         ) : null}
 
         <View style={styles.body}>
-          {!isActive ? (
-            <View style={styles.notice}>
-              <IconLock size={16} color={colors.text.muted} />
-              <Text variant="bodySmall" color={colors.text.secondary} style={styles.flex}>
-                {tCommon('errors.propertyInactive')}
-              </Text>
-            </View>
-          ) : null}
+          {!isActive ? <InactivePlanNotice /> : null}
 
           <Section
             title={t('detail.terms')}
@@ -255,7 +249,7 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
             <ContractEvents detail={data} />
           </Section>
 
-          {/* Destinos en sus etapas: pagos (17), tickets (18), reseñas (21) e historial (20) */}
+          {/* Destinos en sus etapas: reseñas (21) e historial (20) */}
           <Section title={t('detail.management')}>
             <View style={styles.grid}>
               {/* Pagos: inquilino y `pagos`; el gestor de mantenimiento lo ve bloqueado */}
@@ -268,7 +262,12 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
               ) : (
                 <Tile icon={IconLock} label={t('detail.actions.payments')} helper={t('detail.actions.noAccess')} locked />
               )}
-              <Tile icon={IconTool} label={t('detail.actions.tickets')} badge={openTickets} />
+              <Tile
+                icon={IconTool}
+                label={t('detail.actions.tickets')}
+                badge={openTickets}
+                onPress={() => router.push({ pathname: '/contracts/[id]/tickets', params: { id: contractId } })}
+              />
               <Tile
                 icon={IconClock}
                 label={t('detail.actions.logbook')}
@@ -520,14 +519,6 @@ const createStyles = ({ colors, shadows }: Theme) =>
     barDivider: { width: 1, marginVertical: 8, backgroundColor: colors.border.default },
 
     body: { paddingHorizontal: SCREEN_X, paddingTop: 20, gap: 22 },
-    notice: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 8,
-      padding: 12,
-      borderRadius: radii.card,
-      backgroundColor: colors.surface.neutralChip,
-    },
     section: { gap: 10 },
     sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     readOnly: { flexDirection: 'row', alignItems: 'center', gap: 4 },

@@ -100,10 +100,17 @@ export function TenantHome({ contract }: { contract: ActiveContract }) {
             </View>
           </HeroCard>
 
-          {/* Tickets y Reseñas se conectan cuando existan sus pantallas */}
+          {/* Reseñas se conecta cuando exista su pantalla */}
           <QuickActions
             actions={[
-              { key: 'tickets', icon: IconTool, label: t('quickActions.tickets'), badge: data.openTickets, badgeTone: 'alert' },
+              {
+                key: 'tickets',
+                icon: IconTool,
+                label: t('quickActions.tickets'),
+                badge: data.openTickets,
+                badgeTone: 'alert',
+                onPress: () => router.push({ pathname: '/contracts/[id]/tickets', params: { id: contract.id } }),
+              },
               {
                 key: 'logbook',
                 icon: IconClock,

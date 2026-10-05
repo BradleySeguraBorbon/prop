@@ -4,9 +4,10 @@ import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
 
 import { EmptyState, FilterPills, IconAlertCircle, IconCash, IconLock, InfoIndicator, Screen, Text, TitleHeader } from '@/components/ui';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { InactivePlanNotice } from '@/features/subscriptions/components/InactivePlanNotice';
 import { today, toISODate } from '@/lib/dates';
 import { translateError } from '@/lib/errors';
-import { useStyles, useTheme, type Theme } from '@/theme';
+import { spacing, useStyles, useTheme, type Theme } from '@/theme';
 
 import { confirmPayment, markPaymentPaid, rejectPayment, reportPayment, type Payment, type PaymentsScreenData } from '../api';
 import { usePaymentAction } from '../hooks/usePaymentAction';
@@ -85,7 +86,6 @@ type VariantProps = { data: PaymentsScreenData; onChanged: () => void };
 // Dueño o gestor con `pagos`: indicadores, filtros y la lista con sus acciones
 function OwnerPayments({ data, onChanged }: VariantProps) {
   const { t } = useTranslation('payments');
-  const { t: tCommon } = useTranslation();
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
   const monthLabel = useMonthLabel();
@@ -137,13 +137,10 @@ function OwnerPayments({ data, onChanged }: VariantProps) {
         ]}
         value={filter}
         onChange={setFilter}
+        inset={spacing.screenX * 1.5}
       />
 
-      {!data.isActive ? (
-        <Text variant="bodySmall" color={colors.text.secondary}>
-          {tCommon('errors.propertyInactive')}
-        </Text>
-      ) : null}
+      {!data.isActive ? <InactivePlanNotice /> : null}
       {error ? (
         <Text variant="body" color={colors.semantic.danger.solid} accessibilityRole="alert">
           {error}
@@ -186,6 +183,7 @@ function TenantPayments({ data, onChanged }: VariantProps) {
 
   return (
     <View style={styles.content}>
+      {!data.isActive ? <InactivePlanNotice /> : null}
       <NextPaymentCard
         payment={next}
         isActive={data.isActive}
@@ -213,6 +211,7 @@ function TenantPayments({ data, onChanged }: VariantProps) {
           ]}
           value={filter}
           onChange={setFilter}
+          inset={spacing.screenX * 1.5}
         />
       </View>
 

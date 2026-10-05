@@ -28,7 +28,18 @@ export function Avatar({ name, lastName, size = 44, tone = 'brand' }: AvatarProp
 
   return (
     <View style={[styles.circle, { width: size, height: size, backgroundColor: palette.bg }]} accessibilityElementsHidden>
-      <Text variant={size < 40 ? 'bodySmall' : 'bodyLarge'} weight="semibold" color={palette.text}>
+      {/*
+        Letra proporcional al círculo (como en los mockups, ~0.42 del diámetro): con un tamaño
+        fijo, en círculos chicos el texto no cabe y Android lo pega a la izquierda.
+        Sin escalado por accesibilidad, que lo sacaría del círculo.
+      */}
+      <Text
+        weight="semibold"
+        color={palette.text}
+        numberOfLines={1}
+        allowFontScaling={false}
+        style={[styles.initials, { fontSize: Math.round(size * 0.42) }]}
+      >
         {initials}
       </Text>
     </View>
@@ -37,4 +48,5 @@ export function Avatar({ name, lastName, size = 44, tone = 'brand' }: AvatarProp
 
 const styles = StyleSheet.create({
   circle: { borderRadius: radii.circle, alignItems: 'center', justifyContent: 'center' },
+  initials: { textAlign: 'center', includeFontPadding: false },
 });

@@ -92,6 +92,9 @@ Luego commitear el archivo. El otro colaborador solo necesita `git pull`, ya que
 - El estado de un ticket no se cambia con un `update` directo: se inserta una fila en `ticket_updates` con `new_status`, y un trigger actualiza el ticket y registra el evento en la bitácora. Un `update` directo dejaría el cambio sin autor ni rastro.
 - `ticket_attachments` guarda las imágenes del reporte y de las respuestas, con la ruta del bucket en `storage_path`, no una URL pública.
 - Un ticket nuevo se asigna automáticamente al gestor marcado como `is_default` en su propiedad; si no hay ninguno, queda sin responsable.
+- Cada ticket tiene un `number` correlativo dentro de su contrato (#1, #2…), que asigna el trigger `tickets_set_number`. El cliente no lo fija ni lo cambia: los grants por columna no lo incluyen.
+- Reasignar un ticket requiere `contrato` además de `tickets` en la app (dueño y coadministrador). Los posibles responsables salen de `ticket_assignees(contrato)`, porque RLS no deja que un gestor vea las asignaciones de los demás.
+- Largo máximo: título de 60 caracteres, y descripción y mensajes de 280 (`check` en la base).
 
 ## Políticas RLS
 

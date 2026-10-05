@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { IconCamera, IconCameraPlus, IconPlus, IconX, Text } from '@/components/ui';
+import { pickPhotos } from '@/lib/photos';
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
-import { pickPhotos } from '../photos';
 import { MAX_PHOTOS, type FormPhoto } from '../schemas';
 import { PropertyImage } from './PropertyImage';
 

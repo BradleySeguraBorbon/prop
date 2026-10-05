@@ -29,6 +29,7 @@ export { default as IconEdit } from '@tabler/icons-react-native/IconEdit';
 export { default as IconEye } from '@tabler/icons-react-native/IconEye';
 export { default as IconEyeOff } from '@tabler/icons-react-native/IconEyeOff';
 export { default as IconFileText } from '@tabler/icons-react-native/IconFileText';
+export { default as IconFlag } from '@tabler/icons-react-native/IconFlag';
 export { default as IconHeart } from '@tabler/icons-react-native/IconHeart';
 export { default as IconHeartFilled } from '@tabler/icons-react-native/IconHeartFilled';
 export { default as IconHistory } from '@tabler/icons-react-native/IconHistory';
@@ -42,6 +43,7 @@ export { default as IconMailCheck } from '@tabler/icons-react-native/IconMailChe
 export { default as IconMap } from '@tabler/icons-react-native/IconMap';
 export { default as IconMapPin } from '@tabler/icons-react-native/IconMapPin';
 export { default as IconMapPinFilled } from '@tabler/icons-react-native/IconMapPinFilled';
+export { default as IconMessagePlus } from '@tabler/icons-react-native/IconMessagePlus';
 export { default as IconMinus } from '@tabler/icons-react-native/IconMinus';
 export { default as IconPhoto } from '@tabler/icons-react-native/IconPhoto';
 export { default as IconPlus } from '@tabler/icons-react-native/IconPlus';

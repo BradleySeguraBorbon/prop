@@ -1,12 +1,16 @@
+import type { ComponentType } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
 import { Text } from './Text';
 
+type IconComponent = ComponentType<{ size?: number; color?: string }>;
+
 type ChipSelectProps<T extends string> = {
   label: string;
-  options: { value: T; label: string }[];
+  /** Ícono opcional antes del texto (ej. categoría de ticket) */
+  options: { value: T; label: string; icon?: IconComponent }[];
   value: T;
   onChange: (value: T) => void;
 };
@@ -24,6 +28,8 @@ export function ChipSelect<T extends string>({ label, options, value, onChange }
       <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel={label}>
         {options.map((option) => {
           const selected = option.value === value;
+          const color = selected ? colors.text.onBrand : colors.text.secondary;
+          const Icon = option.icon;
           return (
             <Pressable
               key={option.value}
@@ -32,7 +38,8 @@ export function ChipSelect<T extends string>({ label, options, value, onChange }
               onPress={() => onChange(option.value)}
               style={[styles.chip, selected && styles.selected]}
             >
-              <Text variant="body" weight="medium" color={selected ? colors.text.onBrand : colors.text.secondary}>
+              {Icon ? <Icon size={15} color={color} /> : null}
+              <Text variant="body" weight="medium" color={color}>
                 {option.label}
               </Text>
             </Pressable>
@@ -48,6 +55,9 @@ const createStyles = ({ colors }: Theme) =>
     container: { gap: 8 },
     row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     chip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
       paddingVertical: 9,
       paddingHorizontal: 18,
       borderRadius: radii.pill,
