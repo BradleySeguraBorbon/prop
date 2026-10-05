@@ -125,7 +125,7 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 ## Historial y reseñas (rama `feat/contract-history`)
 
 - [x] **Etapa 20 — Historial de contratos** `contracts/history`, sin migración: RLS ya limita al inquilino a sus contratos y al gestor a las propiedades que tiene asignadas.
-  - Solo contratos `finalizado`, el que terminó más recientemente primero. El inquilino ve la propiedad y su dueño; dueño y gestor, al inquilino.
+  - Solo contratos `finalizado`, el más reciente primero (por fecha de inicio: finalizar no guarda la fecha real de fin, y `end_date` es la prevista). El inquilino ve la propiedad y su dueño; dueño y gestor, al inquilino.
   - `?propertyId=` lo limita a una propiedad (desde el enlace del contrato). Sin él, el dueño o gestor ve los de todas sus propiedades y cada tarjeta dice de cuál fue.
   - Tocar una tarjeta abre `contracts/[id]`, la misma pantalla del contrato con el contrato finalizado en solo lectura.
   - Conecta el enlace del contrato y "Historial" de los inicios del propietario, el gestor y el buscador.

@@ -344,7 +344,7 @@ type ContractHistoryFilter = {
 };
 
 /**
- * Contratos finalizados, el que terminó más recientemente primero, con la
+ * Contratos finalizados, el más reciente primero (por inicio: finalizar no guarda la fecha real de fin), con la
  * propiedad (foto y dueño) y el inquilino. RLS ya limita al inquilino a los
  * suyos y al gestor a las propiedades que tiene asignadas. Con `propertyId`
  * trae también el título de la propiedad para el encabezado, aunque no haya contratos.
@@ -358,8 +358,8 @@ export async function fetchContractHistory({ tenantId, propertyId }: ContractHis
       tenant:users(name, last_name)`,
     )
     .eq('status', 'finalizado')
-    .order('end_date', { ascending: false, nullsFirst: false })
-    .order('start_date', { ascending: false });
+    .order('start_date', { ascending: false })
+    .order('created_at', { ascending: false });
 
   if (tenantId) query = query.eq('tenant_id', tenantId);
   if (propertyId) query = query.eq('property_id', propertyId);
