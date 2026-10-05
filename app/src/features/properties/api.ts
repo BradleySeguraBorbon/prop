@@ -29,7 +29,11 @@ export async function fetchOwnerPanel(ownerId: string) {
       .eq('owner_id', ownerId)
       .eq('contracts.status', 'activo')
       .order('created_at', { ascending: false }),
-    supabase.from('tickets').select('id, contract:contracts!inner(property_id)').neq('status', 'resuelto'),
+    supabase
+      .from('tickets')
+      .select('id, contract:contracts!inner(property_id)')
+      .eq('contract.status', 'activo')
+      .neq('status', 'resuelto'),
     supabase
       .from('payments')
       .select('id, status, due_date, contract:contracts!inner(status, property_id)')
@@ -62,6 +66,7 @@ export async function fetchManagerPanel(managerId: string) {
     supabase
       .from('tickets')
       .select('id, status, assignee_id, scheduled_for, contract:contracts!inner(property_id)')
+      .eq('contract.status', 'activo')
       .neq('status', 'resuelto'),
   ]);
 
@@ -291,6 +296,7 @@ export async function fetchPropertyDetail(propertyId: string) {
       .from('tickets')
       .select('id, contract:contracts!inner(property_id)', { count: 'exact', head: true })
       .eq('contract.property_id', propertyId)
+      .eq('contract.status', 'activo')
       .neq('status', 'resuelto'),
     supabase.rpc('has_property_permission', { p_property_id: propertyId, p_permission: 'propiedad' }),
     supabase.rpc('has_property_permission', { p_property_id: propertyId, p_permission: 'contrato' }),

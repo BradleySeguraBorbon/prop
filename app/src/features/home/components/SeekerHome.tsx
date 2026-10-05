@@ -40,7 +40,7 @@ export function SeekerHome({ tenantId }: { tenantId: string }) {
             actions={[
               { key: 'map', icon: IconMap, label: t('quickActions.map'), onPress: () => router.push({ pathname: '/search', params: { view: 'map' } }) },
               { key: 'saved', icon: IconHeart, label: t('quickActions.saved'), onPress: () => router.navigate('/saved') },
-              { key: 'history', icon: IconHistory, label: t('quickActions.history') },
+              { key: 'history', icon: IconHistory, label: t('quickActions.history'), onPress: () => router.push('/contracts/history') },
               { key: 'reviews', icon: IconStar, label: t('quickActions.reviews') },
             ]}
           />

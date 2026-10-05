@@ -12,6 +12,7 @@ export async function fetchOwnerHome(ownerId: string) {
     supabase
       .from('tickets')
       .select('id, contract:contracts!inner(property:properties!inner(id, title))')
+      .eq('contract.status', 'activo')
       .neq('status', 'resuelto'),
     supabase
       .from('payments')
@@ -33,6 +34,7 @@ export async function fetchManagerHome(managerId: string) {
     supabase
       .from('tickets')
       .select('id, title, assignee_id, scheduled_for, contract:contracts!inner(property:properties!inner(id, title))')
+      .eq('contract.status', 'activo')
       .neq('status', 'resuelto'),
   ]);
 
