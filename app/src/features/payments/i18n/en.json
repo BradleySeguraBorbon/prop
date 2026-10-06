@@ -5,6 +5,10 @@
   "forbidden": "You don't have access to this contract's payments.",
   "history": "History",
   "empty": "No payments to show.",
+  "ended": {
+    "title": "Contract ended",
+    "message": "No new payments are generated. The ones that remain can still be reported and confirmed."
+  },
   "indicators": {
     "paid_one": "{{count}} paid",
     "paid_other": "{{count}} paid",

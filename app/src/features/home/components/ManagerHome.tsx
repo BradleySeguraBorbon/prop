@@ -34,7 +34,6 @@ export function ManagerHome({ managerId }: { managerId: string }) {
             <HeroLink icon={IconTool} label={t('manager.assignedTickets')} onPress={goToTicketProperties} />
           </HeroCard>
 
-          {/* Historial (contracts/history) se conecta cuando exista */}
           <QuickActions
             actions={[
               { key: 'panel', icon: IconBuilding, label: t('quickActions.panel'), onPress: () => router.navigate('/properties') },
@@ -46,7 +45,7 @@ export function ManagerHome({ managerId }: { managerId: string }) {
                 onPress: () => router.navigate('/notifications'),
               },
               { key: 'tickets', icon: IconTool, label: t('quickActions.tickets'), onPress: goToTicketProperties },
-              { key: 'history', icon: IconHistory, label: t('quickActions.history') },
+              { key: 'history', icon: IconHistory, label: t('quickActions.history'), onPress: () => router.push('/contracts/history') },
             ]}
           />
 

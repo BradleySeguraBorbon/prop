@@ -159,6 +159,21 @@
     "history": "Ver contratos anteriores de esta propiedad",
     "myHistory": "Ver mis contratos anteriores"
   },
+  "history": {
+    "title": "Historial de contratos",
+    "tenantTitle": "Mis contratos anteriores",
+    "count_one": "{{count}} contrato finalizado",
+    "count_other": "{{count}} contratos finalizados",
+    "owner": "Propietario: {{name}}",
+    "since": "Desde {{date}}",
+    "perMonth": "{{amount}}/mes",
+    "unknownTenant": "Inquilino",
+    "loadError": "No se pudo cargar el historial",
+    "empty": {
+      "title": "Aún no hay contratos finalizados",
+      "message": "Aquí aparecerán los contratos que terminen."
+    }
+  },
   "edit": {
     "title": "Editar detalles",
     "submit": "Guardar cambios"

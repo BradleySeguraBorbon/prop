@@ -159,6 +159,21 @@
     "history": "View previous contracts for this property",
     "myHistory": "View my previous contracts"
   },
+  "history": {
+    "title": "Contract history",
+    "tenantTitle": "My previous contracts",
+    "count_one": "{{count}} ended contract",
+    "count_other": "{{count}} ended contracts",
+    "owner": "Owner: {{name}}",
+    "since": "Since {{date}}",
+    "perMonth": "{{amount}}/month",
+    "unknownTenant": "Tenant",
+    "loadError": "Couldn't load the history",
+    "empty": {
+      "title": "No ended contracts yet",
+      "message": "Contracts that end will show up here."
+    }
+  },
   "edit": {
     "title": "Edit details",
     "submit": "Save changes"

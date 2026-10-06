@@ -281,12 +281,23 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
             </View>
           </Section>
 
-          <View style={styles.historyLink}>
+          <Pressable
+            accessibilityRole="link"
+            hitSlop={8}
+            style={styles.historyLink}
+            onPress={() =>
+              router.push(
+                isTenant
+                  ? '/contracts/history'
+                  : { pathname: '/contracts/history', params: { propertyId: contract.property.id } },
+              )
+            }
+          >
             <Text variant="bodySmall" color={colors.text.link}>
               {isTenant ? t('detail.myHistory') : t('detail.history')}
             </Text>
             <IconChevronRight size={14} color={colors.text.link} />
-          </View>
+          </Pressable>
         </View>
       </Animated.ScrollView>
 

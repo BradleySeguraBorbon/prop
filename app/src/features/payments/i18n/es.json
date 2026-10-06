@@ -5,6 +5,10 @@
   "forbidden": "No tienes acceso a los pagos de este contrato.",
   "history": "Historial",
   "empty": "No hay pagos para mostrar.",
+  "ended": {
+    "title": "Contrato finalizado",
+    "message": "Ya no se generan cuotas nuevas. Las que quedaron todavía se pueden avisar y confirmar."
+  },
   "indicators": {
     "paid_one": "{{count}} pagado",
     "paid_other": "{{count}} pagados",

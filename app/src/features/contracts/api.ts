@@ -331,3 +331,49 @@ export async function addContractEvent(contractId: string, actorId: string, inpu
   });
   if (error) throw error;
 }
+
+// ---------------------------------------------------------------------
+// Historial: contratos finalizados
+// ---------------------------------------------------------------------
+
+type ContractHistoryFilter = {
+  /** Historial del inquilino: solo sus contratos */
+  tenantId?: string;
+  /** Historial de una propiedad (dueño y gestor); sin él, el de todas las que ve */
+  propertyId?: string;
+};
+
+/**
+ * Contratos finalizados, el más reciente primero (por inicio: finalizar no guarda la fecha real de fin), con la
+ * propiedad (foto y dueño) y el inquilino. RLS ya limita al inquilino a los
+ * suyos y al gestor a las propiedades que tiene asignadas. Con `propertyId`
+ * trae también el título de la propiedad para el encabezado, aunque no haya contratos.
+ */
+export async function fetchContractHistory({ tenantId, propertyId }: ContractHistoryFilter) {
+  let query = supabase
+    .from('contracts')
+    .select(
+      `id, start_date, end_date, monthly_amount,
+      property:properties(id, title, owner:users(name, last_name), photos:property_photos(url, sort_order)),
+      tenant:users(name, last_name)`,
+    )
+    .eq('status', 'finalizado')
+    .order('start_date', { ascending: false })
+    .order('created_at', { ascending: false });
+
+  if (tenantId) query = query.eq('tenant_id', tenantId);
+  if (propertyId) query = query.eq('property_id', propertyId);
+
+  const [contracts, property] = await Promise.all([
+    query,
+    propertyId ? supabase.from('properties').select('title').eq('id', propertyId).maybeSingle() : null,
+  ]);
+
+  if (contracts.error) throw contracts.error;
+  if (property?.error) throw property.error;
+
+  return { contracts: contracts.data, propertyTitle: property?.data?.title ?? null };
+}
+
+export type ContractHistory = Awaited<ReturnType<typeof fetchContractHistory>>;
+export type HistoryContract = ContractHistory['contracts'][number];

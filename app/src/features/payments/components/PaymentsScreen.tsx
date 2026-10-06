@@ -21,6 +21,7 @@ import {
   type OwnerFilter,
   type TenantFilter,
 } from '../list';
+import { EndedContractNotice } from './EndedContractNotice';
 import { NextPaymentCard } from './NextPaymentCard';
 import { PaymentCard } from './PaymentCard';
 import { useMonthLabel } from './useMonthLabel';
@@ -140,6 +141,7 @@ function OwnerPayments({ data, onChanged }: VariantProps) {
         inset={spacing.screenX * 1.5}
       />
 
+      {data.contract.status === 'finalizado' ? <EndedContractNotice /> : null}
       {!data.isActive ? <InactivePlanNotice /> : null}
       {error ? (
         <Text variant="body" color={colors.semantic.danger.solid} accessibilityRole="alert">
@@ -175,6 +177,7 @@ function TenantPayments({ data, onChanged }: VariantProps) {
 
   const todayISO = toISODate(today());
   const next = nextUnpaid(data.payments);
+  const ended = data.contract.status === 'finalizado';
   const year = today().getFullYear();
   const history = visiblePayments(data.payments, todayISO)
     .filter((payment) => payment.id !== next?.id)
@@ -183,13 +186,17 @@ function TenantPayments({ data, onChanged }: VariantProps) {
 
   return (
     <View style={styles.content}>
+      {ended ? <EndedContractNotice /> : null}
       {!data.isActive ? <InactivePlanNotice /> : null}
-      <NextPaymentCard
-        payment={next}
-        isActive={data.isActive}
-        busy={next !== null && pendingId === next.id}
-        onReport={(paidOn, reference) => next && run(next.id, () => reportPayment(next.id, paidOn, reference))}
-      />
+      {/* Terminado el contrato no hay "próximo pago": la tarjeta solo queda si sobró una cuota por avisar */}
+      {ended && !next ? null : (
+        <NextPaymentCard
+          payment={next}
+          isActive={data.isActive}
+          busy={next !== null && pendingId === next.id}
+          onReport={(paidOn, reference) => next && run(next.id, () => reportPayment(next.id, paidOn, reference))}
+        />
+      )}
       {error ? (
         <Text variant="body" color={colors.semantic.danger.solid} accessibilityRole="alert">
           {error}
