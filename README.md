@@ -87,6 +87,19 @@ Luego commitear el archivo. El otro colaborador solo necesita `git pull`, ya que
 - Los eventos manuales son los que inserta el propietario desde "Agregar evento", y son los únicos que entran con `event_type = 'evento'`. Su `occurred_on` es el día en que ocurrió u ocurrirá (puede ser futuro) y lo ubica en el calendario del contrato; `created_at` es cuándo se registró.
 - **Toda acción nueva que deba quedar registrada se implementa como trigger, no escribiendo desde el cliente.**
 
+## Notificaciones
+
+Avisos dentro de la app (sin push por ahora). Como la bitácora, guardan `code` + `data` y la app arma el texto; `title` y `body` solo quedan para filas anteriores.
+
+- **Las crean triggers `security definer`**, nunca el cliente, mediante `notify()`, que descarta al autor de la acción (`auth.uid()`). `contract_property_members(contrato, permiso)` da el dueño y los gestores activos con ese permiso.
+- **Qué avisa a quién:**
+  - desde la bitácora: ticket creado (dueño, gestores con `tickets` e inquilino), asignado (responsable), avance o respuesta (quien lo reportó, responsable y dueño); aviso de pago (quien tiene `pagos`), pago registrado, devuelto a pendiente o atrasado (inquilino); contrato finalizado o cancelado (ambas partes) y editado (inquilino);
+  - solicitudes de contrato: recibida y cancelada (inquilino), aceptada o rechazada (quien la envió);
+  - gestores: invitación (gestor) y su respuesta (dueño);
+  - reseñas: recibida (destinatario), sin su contenido.
+- **Duran 7 días.** La política de lectura oculta las vencidas y el trabajo `purge-old-notifications` de `pg_cron` las borra a diario (3:00 de Costa Rica). El historial permanente es la bitácora.
+- Un código nuevo necesita su traducción en la app (`features/notifications`).
+
 ## Tickets
 
 - El estado de un ticket no se cambia con un `update` directo: se inserta una fila en `ticket_updates` con `new_status`, y un trigger actualiza el ticket y registra el evento en la bitácora. Un `update` directo dejaría el cambio sin autor ni rastro.
@@ -218,7 +231,7 @@ Publicar propiedades es gratis. La parte de pago (contratos, pagos, tickets, bit
 Dos buckets públicos en lectura, con escritura restringida por políticas:
 
 - `property-photos/{property_id}/{archivo}`: cada foto va con su miniatura, `{archivo}-thumb.jpg` (unos 480 px), que es la que descargan las listas. La tabla `property_photos` guarda solo la URL de la original.
-- `profile-photos/{user_id}/{archivo}`
+- `profile-photos/{user_id}/{archivo}`: cada foto lleva un nombre nuevo (así la caché no muestra la anterior) y la anterior se borra; cada usuario borra solo en su carpeta.
 
 Y uno privado, cuyo contenido se sirve con URLs firmadas:
 

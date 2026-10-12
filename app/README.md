@@ -143,8 +143,8 @@ Permisos: `contrato`, `pagos` y `tickets` son los del subrol del gestor. El prop
 | Bienvenida (splash) | `(auth)/welcome` | `4. Login/prop_splash` | Sin sesión |
 | Inicio de sesión | `(auth)/login` | `4. Login/prop_login` | Sin sesión. Correo o Google |
 | Registro | `(auth)/register` | `4. Login/prop_registro` | Sin sesión. Rol: inquilino, propietario o gestor |
-| Inicio | `(tabs)/index` | `0. Global/Home/*` (4 variantes) | Todos. Variante por rol y por contrato activo. El inquilino sin contrato ve arriba su solicitud de contrato más reciente (y un enlace a las demás, que llevará a Notificaciones) |
-| Notificaciones | `(tabs)/notifications` | `0. Global/prop_notificaciones` | Todos |
+| Inicio | `(tabs)/index` | `0. Global/Home/*` (4 variantes) | Todos. Variante por rol y por contrato activo. El inquilino sin contrato ve arriba su solicitud de contrato más reciente (y un enlace a las demás, en Notificaciones) |
+| Notificaciones | `(tabs)/notifications` | `0. Global/prop_notificaciones` | Todos. Las de los últimos 7 días, en hoy y esta semana; tocar una la marca leída y abre su pantalla. Las invitaciones a gestionar se responden ahí. La pestaña, los inicios y la campana del panel muestran las no leídas |
 
 ### Descubrimiento
 
@@ -194,9 +194,9 @@ Acciones dentro del detalle de ticket (el estado solo cambia al publicar una act
 
 | Pantalla | Ruta | Mockup | Quién |
 |---|---|---|---|
-| Perfil | `(tabs)/profile` | `prop_perfil` | Todos |
-| Editar perfil | `profile/edit` | `prop_editar_perfil` | Todos |
-| Ajustes | `settings` | `prop_ajustes` | Todos |
+| Perfil | `(tabs)/profile` | `prop_perfil` | Todos. Métricas según el rol, contacto y menú con "Cerrar sesión" |
+| Editar perfil | `profile/edit` | `prop_editar_perfil` | Todos. Foto, nombre, apellido y teléfono; el correo y el rol no se cambian |
+| Ajustes | `settings` | `prop_ajustes` | Todos. Editar perfil, "Mi plan" (propietario), idioma y cerrar sesión |
 | Planes | `plans` | `prop_planes_propietario` | Propietario |
 | Selección de propiedades del plan | `plans/properties` | Sin mockup | Propietario. Marca y desmarca `is_managed`, hasta el límite del plan |
 | Checkout | `checkout` | `prop_checkout` | Propietario. El pago va por la API; la pasarela está por definir |
@@ -216,3 +216,5 @@ Contratos, pagos, tickets, bitácora y gestores **solo se escriben** en propieda
 - **Selección de propiedades del plan**: no tiene mockup. Se diseña siguiendo el estilo del panel de propiedades.
 - **Tickets del gestor**: el enlace "Tickets asignados" y el acceso "Tickets" de su inicio no tienen pantalla propia, porque los tickets son por contrato. Llevan a Propiedades con el filtro "Con tickets" (`?filter=withTickets`), y desde cada propiedad, "Tickets" abre la lista en "Asignados a mí".
 - **Accesos rápidos del inicio**: los de los mockups son una referencia inicial, no una regla. Son genéricos y se pueden cambiar libremente editando el arreglo que cada variante de inicio pasa a `QuickActions`. El acceso "Agenda" del gestor se descartó (no tenía pantalla) y lo reemplaza "Tickets".
+- **Perfil y ajustes**: el rol no se cambia (el mockup sugiere activarlo desde soporte; aquí se usa otra cuenta). Quedan fuera por ahora cambiar contraseña, eliminar la cuenta, "Ayuda y soporte" y moneda (solo hay CRC). Las métricas del perfil cambian según el rol en lugar de "Estado de cuenta".
+- **Notificaciones**: solo dentro de la app y por 7 días; sin push ni grupo "Anteriores". El contador se actualiza al cambiar de pestaña y al volver a la app, no en tiempo real.
