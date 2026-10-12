@@ -901,6 +901,9 @@ begin
                 and status = 'pendiente' and due_date > current_date));
   perform pg_temp.ok('Cuotas. Al finalizar se conservan las anteriores',
     exists (select 1 from payments where id = pg_temp.uid('pay_past') and status = 'pagado'));
+  perform pg_temp.ok('Fin. Al finalizar se fijan la fecha de fin y el plazo de reseñas',
+    exists (select 1 from contracts where id = pg_temp.uid('pay_contract')
+            and ended_at = now() and review_deadline = now() + interval '14 days'));
 end $$;
 
 -- Reactivar (como lo hace respond_contract_request): se generan desde hoy
@@ -912,7 +915,168 @@ begin
   perform pg_temp.ok('Cuotas. Al reactivar vuelven las cuotas futuras',
     exists (select 1 from payments where contract_id = pg_temp.uid('pay_contract')
             and status = 'pendiente' and due_date > current_date));
+  perform pg_temp.ok('Fin. Al reactivar se borran la fecha de fin y el plazo',
+    exists (select 1 from contracts where id = pg_temp.uid('pay_contract')
+            and ended_at is null and review_deadline is null));
 end $$;
+
+-- El cliente no fija la fecha de fin: la base la conserva
+select pg_temp.login('owner');
+update contracts set ended_at = now() - interval '1 year' where id = pg_temp.uid('pay_contract');
+reset role;
+
+do $$
+begin
+  perform pg_temp.ok('Fin. El dueño no fija la fecha de fin a mano',
+    (select ended_at from contracts where id = pg_temp.uid('pay_contract')) is null);
+end $$;
+
+-- =====================================================================
+-- Reseñas: ocultas hasta que ambas partes envían la suya o vence el plazo
+-- =====================================================================
+do $$
+declare v_prop uuid; v_contract uuid; v_late uuid;
+begin
+  insert into properties (location_id, owner_id, title, type, capacity, monthly_price, status)
+  select location_id, owner_id, 'RLS reseñas', 'casa', 2, 150000, 'pausada'
+  from properties where id = pg_temp.uid('prop')
+  returning id into v_prop;
+
+  insert into property_managers (property_id, manager_id, role_id, status)
+  values (v_prop, pg_temp.uid('coadmin'), 'coadministrador', 'activo');
+
+  -- Uno con el inquilino y otro con el buscador, ambos ya finalizados
+  insert into contracts (property_id, tenant_id, start_date, monthly_amount, payment_day, status)
+  values (v_prop, pg_temp.uid('tenant'), current_date - 60, 150000, 5, 'finalizado')
+  returning id into v_contract;
+
+  insert into contracts (property_id, tenant_id, start_date, monthly_amount, payment_day, status)
+  values (v_prop, pg_temp.uid('seeker'), current_date - 90, 150000, 5, 'finalizado')
+  returning id into v_late;
+
+  -- El dueño ya reseñó al buscador
+  insert into reviews (contract_id, author_id, recipient_id, rating, comment)
+  values (v_late, pg_temp.uid('owner'), pg_temp.uid('seeker'), 3, 'Regular');
+
+  perform set_config('test.rev_contract', v_contract::text, true);
+  perform set_config('test.rev_late', v_late::text, true);
+end $$;
+
+select pg_temp.login('tenant');
+do $$
+begin
+  insert into reviews (contract_id, author_id, recipient_id, rating, comment)
+  values (pg_temp.uid('rev_contract'), pg_temp.uid('tenant'), pg_temp.uid('owner'), 4, 'Buen dueño');
+  perform pg_temp.ok('Reseñas. El inquilino reseña al dueño', true);
+
+  perform pg_temp.ok('Reseñas. El autor ve la suya',
+    exists (select 1 from reviews where contract_id = pg_temp.uid('rev_contract') and author_id = pg_temp.uid('tenant')));
+
+  begin
+    insert into reviews (contract_id, author_id, recipient_id, rating)
+    values (pg_temp.uid('contract'), pg_temp.uid('tenant'), pg_temp.uid('owner'), 5);
+    perform pg_temp.ok('Reseñas. No se reseña un contrato activo', false);
+  exception when others then
+    perform pg_temp.ok('Reseñas. No se reseña un contrato activo', sqlerrm = 'CONTRACT_NOT_ENDED');
+  end;
+end $$;
+reset role;
+
+select pg_temp.login('owner');
+do $$
+begin
+  perform pg_temp.ok('Reseñas. El destinatario no la ve antes de enviar la suya',
+    not exists (select 1 from reviews where contract_id = pg_temp.uid('rev_contract')));
+  perform pg_temp.ok('Reseñas. El destinatario sabe que la otra parte ya envió la suya',
+    has_counterpart_reviewed(pg_temp.uid('rev_contract')));
+
+  begin
+    insert into reviews (contract_id, author_id, recipient_id, rating, comment)
+    values (pg_temp.uid('rev_contract'), pg_temp.uid('owner'), pg_temp.uid('tenant'), 5, repeat('x', 281));
+    perform pg_temp.ok('Reseñas. El comentario no pasa de 280 caracteres', false);
+  exception when check_violation then
+    perform pg_temp.ok('Reseñas. El comentario no pasa de 280 caracteres', true);
+  end;
+
+  begin
+    insert into reviews (contract_id, author_id, recipient_id, rating)
+    values (pg_temp.uid('rev_contract'), pg_temp.uid('owner'), pg_temp.uid('coadmin'), 5);
+    perform pg_temp.ok('Reseñas. Solo se reseña a la otra parte', false);
+  exception when others then
+    perform pg_temp.ok('Reseñas. Solo se reseña a la otra parte', true);
+  end;
+
+  insert into reviews (contract_id, author_id, recipient_id, rating, comment)
+  values (pg_temp.uid('rev_contract'), pg_temp.uid('owner'), pg_temp.uid('tenant'), 5, 'Buen inquilino');
+
+  perform pg_temp.ok('Reseñas. Con ambas enviadas, el dueño ve la del inquilino',
+    exists (select 1 from reviews where contract_id = pg_temp.uid('rev_contract') and author_id = pg_temp.uid('tenant')));
+
+  update reviews set rating = 1 where contract_id = pg_temp.uid('rev_contract');
+  perform pg_temp.ok('Reseñas. Nadie edita una reseña',
+    not exists (select 1 from reviews where contract_id = pg_temp.uid('rev_contract') and rating = 1));
+end $$;
+reset role;
+
+select pg_temp.login('tenant');
+do $$
+begin
+  perform pg_temp.ok('Reseñas. Con ambas enviadas, el inquilino ve la del dueño',
+    exists (select 1 from reviews where contract_id = pg_temp.uid('rev_contract') and author_id = pg_temp.uid('owner')));
+end $$;
+reset role;
+
+select pg_temp.login('coadmin');
+do $$
+begin
+  perform pg_temp.ok('Reseñas. El gestor no ve las reseñas',
+    not exists (select 1 from reviews where contract_id = pg_temp.uid('rev_contract')));
+  perform pg_temp.ok('Reseñas. El gestor no sabe si alguien reseñó',
+    not has_counterpart_reviewed(pg_temp.uid('rev_contract')));
+
+  begin
+    insert into reviews (contract_id, author_id, recipient_id, rating)
+    values (pg_temp.uid('rev_contract'), pg_temp.uid('coadmin'), pg_temp.uid('tenant'), 3);
+    perform pg_temp.ok('Reseñas. El gestor no reseña', false);
+  exception when others then
+    perform pg_temp.ok('Reseñas. El gestor no reseña', sqlerrm <> 'CONTRACT_NOT_ENDED');
+  end;
+end $$;
+reset role;
+
+select pg_temp.login('seeker');
+do $$
+begin
+  perform pg_temp.ok('Reseñas. Otro inquilino ve una reseña revelada sobre el dueño',
+    exists (select 1 from reviews where contract_id = pg_temp.uid('rev_contract') and author_id = pg_temp.uid('tenant')));
+  perform pg_temp.ok('Reseñas. Oculta para el destinatario antes del plazo',
+    not exists (select 1 from reviews where contract_id = pg_temp.uid('rev_late')));
+end $$;
+reset role;
+
+-- Vence el plazo del contrato del buscador. El trigger pisa estas columnas,
+-- así que se apaga solo para mover la fecha (la transacción se descarta).
+alter table contracts disable trigger contracts_set_ended_at;
+update contracts
+set ended_at = now() - interval '20 days', review_deadline = now() - interval '6 days'
+where id = pg_temp.uid('rev_late');
+alter table contracts enable trigger contracts_set_ended_at;
+
+select pg_temp.login('seeker');
+do $$
+begin
+  perform pg_temp.ok('Reseñas. Al vencer el plazo se revela aunque falte una',
+    exists (select 1 from reviews where contract_id = pg_temp.uid('rev_late')));
+
+  begin
+    insert into reviews (contract_id, author_id, recipient_id, rating)
+    values (pg_temp.uid('rev_late'), pg_temp.uid('seeker'), pg_temp.uid('owner'), 2);
+    perform pg_temp.ok('Reseñas. No se reseña después del plazo', false);
+  exception when others then
+    perform pg_temp.ok('Reseñas. No se reseña después del plazo', sqlerrm = 'REVIEW_WINDOW_CLOSED');
+  end;
+end $$;
+reset role;
 
 -- Reporte final. Sale como error a propósito: así el editor lo muestra
 -- y la transacción se descarta, sin dejar datos de prueba.
