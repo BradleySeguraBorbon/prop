@@ -125,12 +125,17 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 ## Historial y reseñas (rama `feat/contract-history`)
 
 - [x] **Etapa 20 — Historial de contratos** `contracts/history`, sin migración: RLS ya limita al inquilino a sus contratos y al gestor a las propiedades que tiene asignadas.
-  - Solo contratos `finalizado`, el más reciente primero (por fecha de inicio: finalizar no guarda la fecha real de fin, y `end_date` es la prevista). El inquilino ve la propiedad y su dueño; dueño y gestor, al inquilino.
+  - Solo contratos `finalizado`, el que terminó más recientemente primero (`ended_at`, desde la etapa 21; antes se ordenaba por inicio). El inquilino ve la propiedad y su dueño; dueño y gestor, al inquilino.
   - `?propertyId=` lo limita a una propiedad (desde el enlace del contrato). Sin él, el dueño o gestor ve los de todas sus propiedades y cada tarjeta dice de cuál fue.
   - Tocar una tarjeta abre `contracts/[id]`, la misma pantalla del contrato con el contrato finalizado en solo lectura.
   - Conecta el enlace del contrato y "Historial" de los inicios del propietario, el gestor y el buscador.
   - Contrato finalizado: los tickets quedan en solo lectura también en la base (migración `ticket_writes_require_open_contract`, políticas restrictivas con `is_contract_open` e `is_ticket_open`). Los pagos siguen abiertos para cerrar las cuotas que quedaron al finalizar, con el aviso "Contrato finalizado" en Pagos.
-- [ ] **Etapa 21 — Reseñas** `contracts/[id]/review` con revelación mutua: según los tokens de diseño, la reseña de la otra parte queda oculta hasta que ambas partes envíen la suya. La política RLS actual no lo hace, así que requiere una migración.
+- [x] **Etapa 21 — Reseñas** `contracts/[id]/review` (migración `review_mutual_reveal`), entre el inquilino y el dueño, una sobre el otro.
+  - Revelación mutua: la reseña de la otra parte queda oculta hasta que ambas envían la suya o vence el plazo de 14 días desde que terminó el contrato. Después del plazo ya no se reseña.
+  - `contracts.ended_at` guarda la fecha real de fin y `review_deadline` el plazo; las fija un trigger, no el cliente.
+  - La pantalla avisa si la otra parte ya envió la suya (`has_counterpart_reviewed`), sin mostrarla. Calificación de 1 a 5 obligatoria y comentario opcional de hasta 280 caracteres. Enviada, no se edita.
+  - Conecta la casilla "Reseñas" del contrato finalizado (el gestor la ve bloqueada: "Entre inquilino y dueño") y el acceso "Reseñas" de los inicios del inquilino, que lleva al historial. Cada tarjeta del historial muestra "Reseña pendiente" mientras puedas reseñar.
+  - `StarRating` en `components/ui`. No queda en la bitácora.
 
 ## Cuenta (rama `feat/account`)
 
