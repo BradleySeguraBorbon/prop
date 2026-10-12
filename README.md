@@ -103,7 +103,8 @@ Las políticas aplican igual desde la app y desde la API, porque ambas usan el J
 - **Funciones auxiliares.** La lógica que cruza tablas vive en funciones `security definer`, que no pasan por RLS y evitan la recursión entre políticas:
   - `is_property_member`, `can_view_property` y `can_view_user`;
   - `has_contract_permission`, `has_contract_property_permission` y `can_view_contract`;
-  - `can_view_ticket`, `has_ticket_permission` y `user_role_of`.
+  - `can_view_ticket`, `has_ticket_permission` y `user_role_of`;
+  - `contract_review_counterpart`, `are_reviews_revealed` y `has_counterpart_reviewed`.
 
   Todas se apoyan en `has_property_permission`.
 - **Grants por columna.** RLS limita filas, no columnas. Donde un usuario puede editar su fila pero no todos sus campos, se retira el `update` general y se otorga solo sobre las columnas permitidas:
@@ -137,6 +138,12 @@ Las políticas aplican igual desde la app y desde la API, porque ambas usan el J
 - **No es un contrato legal.** La app apoya el proceso, pero no sustituye al contrato. Por eso editar los términos no pide la aceptación del inquilino (queda en la bitácora); crear y reactivar sí.
 - **Cuotas de pago.** Las filas de `payments` las genera la base, una por mes: al crear el contrato, al reactivarlo (desde hoy) y al editar sus términos (se recalculan las futuras pendientes). Sin fecha de fin se mantienen 12 meses por delante con `ensure_contract_payments`, que la app llama al abrir el contrato o sus pagos. Al finalizar se borran las futuras pendientes.
 - **Lectura de pagos.** Solo el inquilino y quien tiene `pagos` (`has_contract_permission`); el gestor de mantenimiento ve el contrato, pero no sus pagos.
+- **Fin del contrato.** `contracts.ended_at` es cuándo terminó de verdad (`end_date` es la fecha prevista) y `review_deadline` el plazo para reseñar, 14 días después. Las fija el trigger `contracts_set_ended_at` al finalizar o cancelar y las borra al reactivar; pisa lo que mande el cliente.
+- **Reseñas.** El inquilino y el dueño de un contrato `finalizado` se reseñan una vez, uno al otro; los gestores no reseñan ni las ven. No admiten `update` ni `delete`.
+  - **Revelación mutua.** El autor ve la suya siempre. La del otro (y la lectura por rol) se ve solo cuando ambas partes enviaron la suya o venció el plazo (`are_reviews_revealed`).
+  - `has_counterpart_reviewed` le dice a una parte si la otra ya envió la suya, sin revelar nada.
+  - El trigger `check_review` exige contrato finalizado (`CONTRACT_NOT_ENDED`) y plazo abierto (`REVIEW_WINDOW_CLOSED`). La política exige que el destinatario sea la otra parte (`contract_review_counterpart`, que compara con `owner_id` a propósito: es la persona, no un permiso).
+  - Comentario opcional de hasta 280 caracteres.
 - **Estado de la propiedad.** Un trigger en `contracts` la pasa a `ocupada` al crearse o reactivarse un contrato y a `pausada` cuando termina o se cancela. El dueño la vuelve a publicar a mano, porque tras un desalojo suele hacer falta mantenimiento.
 
 ## Estado actual

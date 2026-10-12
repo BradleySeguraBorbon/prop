@@ -214,7 +214,7 @@ export async function fetchContractDetail(contractId: string) {
     .from('contracts')
     .select(
       `id, status, start_date, end_date, monthly_amount, payment_day, tenant_id,
-      property:properties(id, title, location:locations(locality, admin_area_2), owner:users(name, last_name)),
+      property:properties(id, title, owner_id, location:locations(locality, admin_area_2), owner:users(name, last_name)),
       tenant:users(name, last_name)`,
     )
     .eq('id', contractId)
@@ -344,8 +344,9 @@ type ContractHistoryFilter = {
 };
 
 /**
- * Contratos finalizados, el más reciente primero (por inicio: finalizar no guarda la fecha real de fin), con la
- * propiedad (foto y dueño) y el inquilino. RLS ya limita al inquilino a los
+ * Contratos finalizados, el que terminó más recientemente primero (`ended_at`), con la
+ * propiedad (foto y dueño), el inquilino y los autores de sus reseñas (RLS siempre deja
+ * ver la propia, así se sabe si falta la tuya). RLS ya limita al inquilino a los
  * suyos y al gestor a las propiedades que tiene asignadas. Con `propertyId`
  * trae también el título de la propiedad para el encabezado, aunque no haya contratos.
  */
@@ -353,11 +354,13 @@ export async function fetchContractHistory({ tenantId, propertyId }: ContractHis
   let query = supabase
     .from('contracts')
     .select(
-      `id, start_date, end_date, monthly_amount,
-      property:properties(id, title, owner:users(name, last_name), photos:property_photos(url, sort_order)),
-      tenant:users(name, last_name)`,
+      `id, start_date, end_date, monthly_amount, tenant_id, review_deadline,
+      property:properties(id, title, owner_id, owner:users(name, last_name), photos:property_photos(url, sort_order)),
+      tenant:users(name, last_name),
+      reviews(author_id)`,
     )
     .eq('status', 'finalizado')
+    .order('ended_at', { ascending: false, nullsFirst: false })
     .order('start_date', { ascending: false })
     .order('created_at', { ascending: false });
 

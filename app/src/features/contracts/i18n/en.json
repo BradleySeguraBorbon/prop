@@ -154,6 +154,7 @@
       "logbook": "Logbook",
       "reviews": "Reviews",
       "reviewsLocked": "When it ends",
+      "reviewsParties": "Tenant and owner only",
       "noAccess": "No access"
     },
     "history": "View previous contracts for this property",
@@ -168,6 +169,7 @@
     "since": "Since {{date}}",
     "perMonth": "{{amount}}/month",
     "unknownTenant": "Tenant",
+    "pendingReview": "Review pending",
     "loadError": "Couldn't load the history",
     "empty": {
       "title": "No ended contracts yet",

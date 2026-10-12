@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Avatar, IconChevronRight, Text } from '@/components/ui';
+import { Avatar, Badge, IconChevronRight, Text } from '@/components/ui';
 import { coverPhotoUrl } from '@/features/properties/api';
 import { PropertyThumb } from '@/features/properties/components/PropertyThumb';
 import { useFormatters } from '@/lib/format';
@@ -15,6 +15,8 @@ type HistoryCardProps = {
   isTenant: boolean;
   /** Dueño y gestor sin propiedad fija: la tarjeta dice de cuál fue el contrato */
   showProperty: boolean;
+  /** Quien mira todavía puede reseñar este contrato */
+  pendingReview: boolean;
   onPress: () => void;
 };
 
@@ -22,7 +24,7 @@ type HistoryCardProps = {
  * Un contrato finalizado (mockups prop_historial_contratos_*): sin badge de estado,
  * porque todos lo comparten; el chevron indica que abre el contrato.
  */
-export function HistoryCard({ contract, isTenant, showProperty, onPress }: HistoryCardProps) {
+export function HistoryCard({ contract, isTenant, showProperty, pendingReview, onPress }: HistoryCardProps) {
   const { t } = useTranslation('contracts');
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
@@ -76,6 +78,11 @@ export function HistoryCard({ contract, isTenant, showProperty, onPress }: Histo
             </Text>
           </>
         )}
+        {pendingReview ? (
+          <View style={styles.badge}>
+            <Badge label={t('history.pendingReview')} tone="warning" />
+          </View>
+        ) : null}
       </View>
 
       <IconChevronRight size={15} color={colors.text.mutedIcon} />
@@ -96,5 +103,6 @@ const createStyles = ({ colors }: Theme) =>
       backgroundColor: colors.surface.card,
     },
     text: { flex: 1, gap: 3 },
+    badge: { alignSelf: 'flex-start', marginTop: 3 },
     pressed: { opacity: 0.85 },
   });

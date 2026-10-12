@@ -18,6 +18,7 @@ export { Screen } from './Screen';
 export { SegmentedControl } from './SegmentedControl';
 export { SelectField } from './SelectField';
 export { Sheet } from './Sheet';
+export { StarRating } from './StarRating';
 export { Stepper } from './Stepper';
 export { SwitchRow } from './SwitchRow';
 export { Text, type TextProps } from './Text';

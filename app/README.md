@@ -178,7 +178,7 @@ Contacto con el propietario: la app no tiene chat. El modal lista los canales di
 | Tickets | `contracts/[id]/tickets` | `prop_tickets_propietario`, `prop_tickets_inquilino`, `prop_tickets_gestor` | Ver y crear: inquilino y `tickets`. El dueño filtra por los sin responsable; el gestor (también el coadministrador), por los asignados a él. `?filter=mine` abre la lista ya filtrada |
 | Detalle de ticket | `contracts/[id]/tickets/[ticketId]` | `prop_detalle_ticket_propietario`, `prop_detalle_ticket_inquilino` | Mismos que la lista (ver abajo) |
 | Bitácora | `contracts/[id]/logbook` | `prop_bitacora` | Ver: todos. Agregar evento: `contrato` |
-| Reseñas | `contracts/[id]/review` | `prop_resenas` | Inquilino y dueño de un contrato finalizado, una sobre el otro |
+| Reseñas | `contracts/[id]/review` | `prop_resenas` | Inquilino y dueño de un contrato finalizado, una sobre el otro, hasta 14 días después de que termina. La del otro se ve cuando ambos enviaron la suya o vence el plazo. El gestor ve la casilla bloqueada. Desde los inicios del inquilino, "Reseñas" lleva al historial, que marca las pendientes |
 | Historial de contratos | `contracts/history` | `prop_historial_contratos_propietario`, `prop_historial_contratos_inquilino` | Propietario, inquilino y gestor |
 
 Acciones dentro del detalle de ticket (el estado solo cambia al publicar una actualización, nunca con un update directo):

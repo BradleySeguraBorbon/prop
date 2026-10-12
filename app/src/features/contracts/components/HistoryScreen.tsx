@@ -4,6 +4,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 
 import { EmptyState, IconAlertCircle, IconHistory, InfoIndicator, Screen, TitleHeader } from '@/components/ui';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { isReviewPending } from '@/features/reviews/status';
 import { translateError } from '@/lib/errors';
 import { spacing, useStyles, useTheme, type Theme } from '@/theme';
 
@@ -67,6 +68,7 @@ export function HistoryScreen({ propertyId }: HistoryScreenProps) {
                   contract={contract}
                   isTenant={isTenant}
                   showProperty={!propertyId}
+                  pendingReview={isReviewPending(contract, profile?.id)}
                   onPress={() => router.push({ pathname: '/contracts/[id]', params: { id: contract.id } })}
                 />
               ))}
