@@ -1,9 +1,6 @@
-import { useTranslation } from 'react-i18next';
+import { NotificationsScreen } from '@/features/notifications/components/NotificationsScreen';
 
-import { ComingSoon } from '@/components/ui';
-
-// PROVISIONAL: notificaciones, ver app/README.md
+// Notificaciones de los últimos 7 días (mockup prop_notificaciones). Todos los roles
 export default function Notifications() {
-  const { t } = useTranslation();
-  return <ComingSoon title={t('tabs.notifications')} />;
+  return <NotificationsScreen />;
 }

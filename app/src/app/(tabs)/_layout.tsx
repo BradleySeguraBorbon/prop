@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { IconBell, IconBuilding, IconFileText, IconHeart, IconHome, IconUser } from '@/components/ui';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useActiveContract } from '@/features/contracts/ActiveContractProvider';
+import { UnreadNotificationsProvider, useUnreadNotifications } from '@/features/notifications/UnreadNotificationsProvider';
 import { fontSizes, fonts, useTheme } from '@/theme';
 
 type IconComponent = ComponentType<{ size?: number; color?: string }>;
@@ -22,12 +23,22 @@ function tabIcon(Icon: IconComponent) {
  *   Inquilino con contrato activo: Inicio · Contrato · Notificaciones · Perfil
  *   Inquilino sin contrato: Inicio · Guardados · Notificaciones · Perfil
  * Todas las rutas existen siempre; las que no corresponden se ocultan con href: null.
+ * Notificaciones lleva el número de no leídas, que se vuelve a contar al cambiar de pestaña.
  */
 export default function TabsLayout() {
+  return (
+    <UnreadNotificationsProvider>
+      <RoleTabs />
+    </UnreadNotificationsProvider>
+  );
+}
+
+function RoleTabs() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { profile } = useAuth();
   const { contract, isLoading } = useActiveContract();
+  const { unread, refresh } = useUnreadNotifications();
 
   const managesProperties = profile?.role === 'propietario' || profile?.role === 'gestor';
   const isTenant = profile?.role === 'inquilino';
@@ -38,6 +49,7 @@ export default function TabsLayout() {
 
   return (
     <Tabs
+      screenListeners={{ focus: refresh }}
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.brand[500],
@@ -59,7 +71,15 @@ export default function TabsLayout() {
         name="saved"
         options={{ title: t('tabs.saved'), tabBarIcon: tabIcon(IconHeart), ...visibleIf(isTenant && !contract) }}
       />
-      <Tabs.Screen name="notifications" options={{ title: t('tabs.notifications'), tabBarIcon: tabIcon(IconBell) }} />
+      <Tabs.Screen
+        name="notifications"
+        options={{
+          title: t('tabs.notifications'),
+          tabBarIcon: tabIcon(IconBell),
+          tabBarBadge: unread > 0 ? (unread > 9 ? '9+' : unread) : undefined,
+          tabBarBadgeStyle: { backgroundColor: colors.semantic.danger.solid, fontFamily: fonts.body.semibold },
+        }}
+      />
       <Tabs.Screen name="profile" options={{ title: t('tabs.profile'), tabBarIcon: tabIcon(IconUser) }} />
     </Tabs>
   );

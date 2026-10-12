@@ -12,8 +12,12 @@ import homeEn from '@/features/home/i18n/en.json';
 import homeEs from '@/features/home/i18n/es.json';
 import managersEn from '@/features/managers/i18n/en.json';
 import managersEs from '@/features/managers/i18n/es.json';
+import notificationsEn from '@/features/notifications/i18n/en.json';
+import notificationsEs from '@/features/notifications/i18n/es.json';
 import paymentsEn from '@/features/payments/i18n/en.json';
 import paymentsEs from '@/features/payments/i18n/es.json';
+import profileEn from '@/features/profile/i18n/en.json';
+import profileEs from '@/features/profile/i18n/es.json';
 import propertiesEn from '@/features/properties/i18n/en.json';
 import propertiesEs from '@/features/properties/i18n/es.json';
 import reviewsEn from '@/features/reviews/i18n/en.json';
@@ -33,12 +37,12 @@ export const DEFAULT_LANGUAGE: Language = 'es';
  * en ambos idiomas (y su tipo en i18next.d.ts).
  */
 export const resources = {
-  es: { common: commonEs, auth: authEs, contracts: contractsEs, discovery: discoveryEs, home: homeEs, managers: managersEs, payments: paymentsEs, properties: propertiesEs, reviews: reviewsEs, tickets: ticketsEs },
-  en: { common: commonEn, auth: authEn, contracts: contractsEn, discovery: discoveryEn, home: homeEn, managers: managersEn, payments: paymentsEn, properties: propertiesEn, reviews: reviewsEn, tickets: ticketsEn },
+  es: { common: commonEs, auth: authEs, contracts: contractsEs, discovery: discoveryEs, home: homeEs, managers: managersEs, notifications: notificationsEs, payments: paymentsEs, profile: profileEs, properties: propertiesEs, reviews: reviewsEs, tickets: ticketsEs },
+  en: { common: commonEn, auth: authEn, contracts: contractsEn, discovery: discoveryEn, home: homeEn, managers: managersEn, notifications: notificationsEn, payments: paymentsEn, profile: profileEn, properties: propertiesEn, reviews: reviewsEn, tickets: ticketsEn },
 } as const;
 
 // Idioma del teléfono si está soportado; si no, español
-function deviceLanguage(): Language {
+export function deviceLanguage(): Language {
   const code = getLocales()[0]?.languageCode;
   return SUPPORTED_LANGUAGES.find((language) => language === code) ?? DEFAULT_LANGUAGE;
 }
@@ -47,10 +51,11 @@ function deviceLanguage(): Language {
 // eslint-disable-next-line import/no-named-as-default-member
 i18n.use(initReactI18next).init({
   resources,
+  // Arranca en el del teléfono; la preferencia guardada se aplica antes de ocultar el splash (language.ts)
   lng: deviceLanguage(),
   fallbackLng: DEFAULT_LANGUAGE,
   defaultNS: 'common',
-  ns: ['common', 'auth', 'contracts', 'discovery', 'home', 'managers', 'payments', 'properties', 'reviews', 'tickets'],
+  ns: ['common', 'auth', 'contracts', 'discovery', 'home', 'managers', 'notifications', 'payments', 'profile', 'properties', 'reviews', 'tickets'],
   interpolation: { escapeValue: false }, // React ya escapa
 });
 

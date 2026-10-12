@@ -5,6 +5,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'reac
 import { useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
 
 import { EmptyState, IconAlertCircle, IconBell, Screen, Text } from '@/components/ui';
+import { useUnreadCount } from '@/features/notifications/hooks/useUnreadCount';
 import { translateError } from '@/lib/errors';
 import { radii, spacing, useStyles, useTheme, type Theme } from '@/theme';
 
@@ -33,6 +34,7 @@ export function PanelLayout({ eyebrow, title, stats, filters, isLoading, error, 
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
   const insets = useSafeAreaInsets();
+  const unread = useUnreadCount();
 
   if (!hasData) {
     return (
@@ -72,6 +74,13 @@ export function PanelLayout({ eyebrow, title, stats, filters, isLoading, error, 
               style={styles.bell}
             >
               <IconBell size={22} color={colors.text.onBrand} />
+              {unread > 0 ? (
+                <View style={styles.bellBadge}>
+                  <Text variant="micro" weight="semibold" color={colors.text.onBrand}>
+                    {unread > 9 ? '9+' : unread}
+                  </Text>
+                </View>
+              ) : null}
             </Pressable>
           </View>
           <View style={styles.stats}>
@@ -121,6 +130,18 @@ const createStyles = ({ colors }: Theme) =>
       backgroundColor: colors.overlayOnBrand.strong,
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    bellBadge: {
+      position: 'absolute',
+      top: -2,
+      right: -2,
+      minWidth: 18,
+      height: 18,
+      paddingHorizontal: 4,
+      borderRadius: radii.circle,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.semantic.danger.solid,
     },
     stats: { flexDirection: 'row', gap: 10 },
     stat: {
