@@ -73,7 +73,8 @@
     "positiveAmount": "Ingresa un monto mayor que cero",
     "location": "Completa la ubicación",
     "endAfterStart": "La fecha de fin debe ser posterior al inicio",
-    "maxLength": "Máximo {{max}} caracteres"
+    "maxLength": "Máximo {{max}} caracteres",
+    "rating": "Elige una calificación"
   },
   "inactivePlan": {
     "title": "Plan inactivo",
@@ -97,8 +98,14 @@
     "CONTRACT_REQUEST_NOT_PENDING": "Esta solicitud ya no está pendiente.",
     "CONTRACT_NOT_ENDED": "Ese contrato no está terminado o no corresponde a esa persona.",
     "CONTRACT_REACTIVATION_REQUIRES_REQUEST": "Para reactivar el contrato, envía una solicitud al inquilino.",
+    "REVIEW_WINDOW_CLOSED": "El plazo para reseñar este contrato ya terminó.",
     "UNAUTHORIZED": "Tu sesión expiró. Inicia sesión de nuevo.",
     "VALIDATION_FAILED": "Revisa los datos e inténtalo de nuevo.",
     "NOT_FOUND": "No encontramos lo que buscas."
+  },
+  "rating": {
+    "label": "{{value}} de {{max}} estrellas",
+    "star_one": "{{count}} estrella",
+    "star_other": "{{count}} estrellas"
   }
 }

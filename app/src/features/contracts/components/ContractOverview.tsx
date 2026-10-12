@@ -132,6 +132,8 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
 
   const { contract, canContract, isActive, tickets } = data;
   const isTenant = contract.tenant_id === profile?.id;
+  // Las reseñas son entre el inquilino y el dueño, no un permiso: los gestores no reseñan
+  const isReviewer = isTenant || contract.property.owner_id === profile?.id;
   const isOpen = contract.status === 'activo';
   const counterpart = isTenant ? contract.property.owner : contract.tenant;
   const place = [contract.property.title, contract.property.location?.locality].filter(Boolean).join(', ');
@@ -249,7 +251,6 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
             <ContractEvents detail={data} />
           </Section>
 
-          {/* Destinos en sus etapas: reseñas (21) e historial (20) */}
           <Section title={t('detail.management')}>
             <View style={styles.grid}>
               {/* Pagos: inquilino y `pagos`; el gestor de mantenimiento lo ve bloqueado */}
@@ -275,8 +276,14 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
               />
               {isOpen ? (
                 <Tile icon={IconLock} label={t('detail.actions.reviews')} helper={t('detail.actions.reviewsLocked')} locked />
+              ) : isReviewer ? (
+                <Tile
+                  icon={IconStar}
+                  label={t('detail.actions.reviews')}
+                  onPress={() => router.push({ pathname: '/contracts/[id]/review', params: { id: contractId } })}
+                />
               ) : (
-                <Tile icon={IconStar} label={t('detail.actions.reviews')} />
+                <Tile icon={IconLock} label={t('detail.actions.reviews')} helper={t('detail.actions.reviewsParties')} locked />
               )}
             </View>
           </Section>
@@ -412,11 +419,11 @@ type TileProps = {
   /** Función bloqueada (lockedFeatureCard), ej. Reseñas antes de finalizar */
   locked?: boolean;
   helper?: string;
-  /** Sin ella, el tile queda inerte (destino aún por construir) */
+  /** Sin ella, el tile queda inerte */
   onPress?: () => void;
 };
 
-// Acceso de la cuadrícula de Gestión. Sin onPress, navegan en sus etapas
+// Acceso de la cuadrícula de Gestión
 function Tile({ icon: Icon, label, badge = 0, locked = false, helper, onPress }: TileProps) {
   const { colors } = useTheme();
   const styles = useStyles(createStyles);

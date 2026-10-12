@@ -35,6 +35,7 @@ export { default as IconHeartFilled } from '@tabler/icons-react-native/IconHeart
 export { default as IconHistory } from '@tabler/icons-react-native/IconHistory';
 export { default as IconHome } from '@tabler/icons-react-native/IconHome';
 export { default as IconHomePlus } from '@tabler/icons-react-native/IconHomePlus';
+export { default as IconHourglass } from '@tabler/icons-react-native/IconHourglass';
 export { default as IconInbox } from '@tabler/icons-react-native/IconInbox';
 export { default as IconList } from '@tabler/icons-react-native/IconList';
 export { default as IconLock } from '@tabler/icons-react-native/IconLock';
@@ -51,6 +52,7 @@ export { default as IconSearch } from '@tabler/icons-react-native/IconSearch';
 export { default as IconSettingsAutomation } from '@tabler/icons-react-native/IconSettingsAutomation';
 export { default as IconSparkles } from '@tabler/icons-react-native/IconSparkles';
 export { default as IconStar } from '@tabler/icons-react-native/IconStar';
+export { default as IconStarFilled } from '@tabler/icons-react-native/IconStarFilled';
 export { default as IconTicket } from '@tabler/icons-react-native/IconTicket';
 export { default as IconTool } from '@tabler/icons-react-native/IconTool';
 export { default as IconTrash } from '@tabler/icons-react-native/IconTrash';

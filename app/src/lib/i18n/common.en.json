@@ -73,7 +73,8 @@
     "positiveAmount": "Enter an amount greater than zero",
     "location": "Complete the location",
     "endAfterStart": "The end date must be after the start date",
-    "maxLength": "Up to {{max}} characters"
+    "maxLength": "Up to {{max}} characters",
+    "rating": "Choose a rating"
   },
   "inactivePlan": {
     "title": "Inactive plan",
@@ -97,8 +98,14 @@
     "CONTRACT_REQUEST_NOT_PENDING": "This request is no longer pending.",
     "CONTRACT_NOT_ENDED": "That contract hasn't ended or doesn't belong to that person.",
     "CONTRACT_REACTIVATION_REQUIRES_REQUEST": "To reactivate the contract, send a request to the tenant.",
+    "REVIEW_WINDOW_CLOSED": "The time to review this contract is over.",
     "UNAUTHORIZED": "Your session expired. Please sign in again.",
     "VALIDATION_FAILED": "Check the information and try again.",
     "NOT_FOUND": "We couldn't find what you're looking for."
+  },
+  "rating": {
+    "label": "{{value}} of {{max}} stars",
+    "star_one": "{{count}} star",
+    "star_other": "{{count}} stars"
   }
 }

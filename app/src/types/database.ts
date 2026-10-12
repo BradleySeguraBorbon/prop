@@ -209,10 +209,12 @@ export type Database = {
         Row: {
           created_at: string
           end_date: string | null
+          ended_at: string | null
           id: string
           monthly_amount: number
           payment_day: number
           property_id: string
+          review_deadline: string | null
           start_date: string
           status: Database["public"]["Enums"]["contract_status"]
           tenant_id: string
@@ -220,10 +222,12 @@ export type Database = {
         Insert: {
           created_at?: string
           end_date?: string | null
+          ended_at?: string | null
           id?: string
           monthly_amount: number
           payment_day: number
           property_id: string
+          review_deadline?: string | null
           start_date: string
           status?: Database["public"]["Enums"]["contract_status"]
           tenant_id: string
@@ -231,10 +235,12 @@ export type Database = {
         Update: {
           created_at?: string
           end_date?: string | null
+          ended_at?: string | null
           id?: string
           monthly_amount?: number
           payment_day?: number
           property_id?: string
+          review_deadline?: string | null
           start_date?: string
           status?: Database["public"]["Enums"]["contract_status"]
           tenant_id?: string
@@ -996,6 +1002,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      are_reviews_revealed: {
+        Args: { p_contract_id: string }
+        Returns: boolean
+      }
       can_view_contract: { Args: { p_contract_id: string }; Returns: boolean }
       can_view_property: { Args: { p_property_id: string }; Returns: boolean }
       can_view_ticket: { Args: { p_ticket_id: string }; Returns: boolean }
@@ -1003,6 +1013,10 @@ export type Database = {
       cancel_contract_request: {
         Args: { p_request_id: string }
         Returns: undefined
+      }
+      contract_review_counterpart: {
+        Args: { p_contract_id: string }
+        Returns: string
       }
       ensure_contract_payments: {
         Args: { p_contract_id: string }
@@ -1039,15 +1053,21 @@ export type Database = {
         Args: { p_contract_id: string; p_permission: string }
         Returns: boolean
       }
+      has_counterpart_reviewed: {
+        Args: { p_contract_id: string }
+        Returns: boolean
+      }
       has_property_permission: {
         Args: { p_permission: string; p_property_id: string }
         Returns: boolean
       }
       has_ticket_permission: { Args: { p_ticket_id: string }; Returns: boolean }
       is_contract_active: { Args: { p_contract_id: string }; Returns: boolean }
+      is_contract_open: { Args: { p_contract_id: string }; Returns: boolean }
       is_property_active: { Args: { p_property_id: string }; Returns: boolean }
       is_property_member: { Args: { p_property_id: string }; Returns: boolean }
       is_ticket_active: { Args: { p_ticket_id: string }; Returns: boolean }
+      is_ticket_open: { Args: { p_ticket_id: string }; Returns: boolean }
       owner_active_units: { Args: { p_owner_id: string }; Returns: number }
       report_payment: {
         Args: { p_paid_at: string; p_payment_id: string; p_reference?: string }

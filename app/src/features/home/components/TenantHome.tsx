@@ -100,7 +100,6 @@ export function TenantHome({ contract }: { contract: ActiveContract }) {
             </View>
           </HeroCard>
 
-          {/* Reseñas se conecta cuando exista su pantalla */}
           <QuickActions
             actions={[
               {
@@ -117,7 +116,8 @@ export function TenantHome({ contract }: { contract: ActiveContract }) {
                 label: t('quickActions.logbook'),
                 onPress: () => router.push({ pathname: '/contracts/[id]/logbook', params: { id: contract.id } }),
               },
-              { key: 'reviews', icon: IconStar, label: t('quickActions.reviews') },
+              // Las reseñas son de contratos terminados: el historial marca las pendientes
+              { key: 'reviews', icon: IconStar, label: t('quickActions.reviews'), onPress: () => router.push('/contracts/history') },
               { key: 'search', icon: IconSearch, label: t('quickActions.search'), neutral: true, onPress: () => router.push('/search') },
             ]}
           />

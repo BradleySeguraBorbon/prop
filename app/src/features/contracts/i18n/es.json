@@ -154,6 +154,7 @@
       "logbook": "Bitácora",
       "reviews": "Reseñas",
       "reviewsLocked": "Al finalizar",
+      "reviewsParties": "Entre inquilino y dueño",
       "noAccess": "Sin acceso"
     },
     "history": "Ver contratos anteriores de esta propiedad",
@@ -168,6 +169,7 @@
     "since": "Desde {{date}}",
     "perMonth": "{{amount}}/mes",
     "unknownTenant": "Inquilino",
+    "pendingReview": "Reseña pendiente",
     "loadError": "No se pudo cargar el historial",
     "empty": {
       "title": "Aún no hay contratos finalizados",
