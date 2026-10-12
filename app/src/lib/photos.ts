@@ -4,7 +4,7 @@ import * as ImagePicker from 'expo-image-picker';
 /**
  * Fotos elegidas en el teléfono, redimensionadas y comprimidas antes de subirlas:
  * una foto de teléfono pasa de 3–5 MB a unos 100–400 KB, lo que ahorra
- * almacenamiento y tráfico de Supabase. Las usan propiedades y tickets.
+ * almacenamiento y tráfico de Supabase. Las usan propiedades, tickets y el perfil.
  */
 export const PHOTO_MAX_WIDTH = 1600;
 export const PHOTO_QUALITY = 0.7;
@@ -32,4 +32,20 @@ export async function pickPhotos(limit: number): Promise<string[]> {
   return Promise.all(
     result.assets.slice(0, limit).map((asset) => resizePhoto(asset.uri, asset.width, PHOTO_MAX_WIDTH, PHOTO_QUALITY)),
   );
+}
+
+export const PROFILE_PHOTO_WIDTH = 512;
+
+/** Una foto cuadrada (recortada en la galería) para el perfil, reducida a 512 px; null si se cancela */
+export async function pickProfilePhoto(): Promise<string | null> {
+  const result = await ImagePicker.launchImageLibraryAsync({
+    mediaTypes: ['images'],
+    allowsEditing: true,
+    aspect: [1, 1],
+    quality: 1,
+  });
+  if (result.canceled) return null;
+
+  const asset = result.assets[0];
+  return resizePhoto(asset.uri, asset.width, PROFILE_PHOTO_WIDTH, PHOTO_QUALITY);
 }

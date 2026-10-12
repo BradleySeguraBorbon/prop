@@ -321,34 +321,40 @@ export type Database = {
       notifications: {
         Row: {
           body: string | null
+          code: string | null
           created_at: string
+          data: Json | null
           id: string
           is_read: boolean
           related_id: string | null
           related_type: string | null
-          title: string
+          title: string | null
           type: Database["public"]["Enums"]["notification_type"]
           user_id: string
         }
         Insert: {
           body?: string | null
+          code?: string | null
           created_at?: string
+          data?: Json | null
           id?: string
           is_read?: boolean
           related_id?: string | null
           related_type?: string | null
-          title: string
+          title?: string | null
           type: Database["public"]["Enums"]["notification_type"]
           user_id: string
         }
         Update: {
           body?: string | null
+          code?: string | null
           created_at?: string
+          data?: Json | null
           id?: string
           is_read?: boolean
           related_id?: string | null
           related_type?: string | null
-          title?: string
+          title?: string | null
           type?: Database["public"]["Enums"]["notification_type"]
           user_id?: string
         }
@@ -1014,6 +1020,10 @@ export type Database = {
         Args: { p_request_id: string }
         Returns: undefined
       }
+      contract_property_members: {
+        Args: { p_contract_id: string; p_permission: string }
+        Returns: string[]
+      }
       contract_review_counterpart: {
         Args: { p_contract_id: string }
         Returns: string
@@ -1068,6 +1078,17 @@ export type Database = {
       is_property_member: { Args: { p_property_id: string }; Returns: boolean }
       is_ticket_active: { Args: { p_ticket_id: string }; Returns: boolean }
       is_ticket_open: { Args: { p_ticket_id: string }; Returns: boolean }
+      notify: {
+        Args: {
+          p_code: string
+          p_data: Json
+          p_related_id: string
+          p_related_type: string
+          p_type: Database["public"]["Enums"]["notification_type"]
+          p_user_id: string
+        }
+        Returns: undefined
+      }
       owner_active_units: { Args: { p_owner_id: string }; Returns: number }
       report_payment: {
         Args: { p_paid_at: string; p_payment_id: string; p_reference?: string }
@@ -1114,6 +1135,7 @@ export type Database = {
           name: string
         }[]
       }
+      user_full_name: { Args: { p_user_id: string }; Returns: string }
       user_role_of: {
         Args: { p_user_id: string }
         Returns: Database["public"]["Enums"]["user_role"]

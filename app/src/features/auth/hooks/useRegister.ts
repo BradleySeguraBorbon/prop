@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { toStoredPhone } from '@/lib/phone';
 import { supabase } from '@/lib/supabase';
 
 import { PASSWORD_MIN, type RegisterForm } from '../schemas';
-
-const COUNTRY_CODE = '+506';
 
 /**
  * Crea la cuenta. Nombre, apellido, rol y teléfono viajan en los metadatos y el
@@ -29,7 +28,7 @@ export function useRegister() {
           name: form.name,
           last_name: form.lastName,
           role: form.role,
-          phone: COUNTRY_CODE + form.phone.replace(/\D/g, ''),
+          phone: toStoredPhone(form.phone),
         },
       },
     });

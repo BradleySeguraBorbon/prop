@@ -1,0 +1,58 @@
+{
+  "title": "Notifications",
+  "markAllRead": "Mark as read",
+  "today": "Today",
+  "thisWeek": "This week",
+  "retention": "Notifications are deleted after 7 days. Each contract's logbook keeps the full history.",
+  "loadError": "Couldn't load your notifications",
+  "empty": {
+    "title": "No notifications",
+    "message": "We'll let you know about tickets, payments, contracts and invitations here."
+  },
+  "someone": "Someone",
+  "accept": "Accept",
+  "reject": "Decline",
+  "ago": {
+    "now": "Now",
+    "minutes_one": "{{count}} minute ago",
+    "minutes_other": "{{count}} minutes ago",
+    "hours_one": "{{count}} hour ago",
+    "hours_other": "{{count}} hours ago",
+    "days_one": "Yesterday",
+    "days_other": "{{count}} days ago"
+  },
+  "events": {
+    "ticket": {
+      "created": { "title": "New ticket #{{number}}", "body": "{{actor}} reported “{{ticket}}” at {{property}}" },
+      "assigned": { "title": "Ticket assigned #{{number}}", "body": "“{{ticket}}”, at {{property}}" },
+      "updated": { "title": "Update on #{{number}}", "body": "{{actor}} replied on “{{ticket}}”" },
+      "statusChanged": { "title": "Update on #{{number}}", "body": "{{actor}} changed “{{ticket}}” to {{status}}" }
+    },
+    "payment": {
+      "reported": { "title": "Payment notice", "body": "{{actor}} reported the {{month}} payment at {{property}}" },
+      "paid": { "title": "Payment confirmed", "body": "The {{month}} payment was recorded" },
+      "pending": { "title": "Payment pending", "body": "The {{month}} payment is pending again" },
+      "overdue": { "title": "Payment overdue", "body": "The {{month}} payment at {{property}} is overdue" }
+    },
+    "contract": {
+      "ended": { "title": "Contract ended", "body": "The contract for {{property}} ended. Leave your review" },
+      "cancelled": { "title": "Contract cancelled", "body": "The contract for {{property}} was cancelled" },
+      "edited": { "title": "Contract updated", "body": "{{actor}} edited the terms of the contract for {{property}}" }
+    },
+    "contractRequest": {
+      "received": { "title": "New contract request", "body": "{{actor}} sent you a request for {{property}}" },
+      "reactivation": { "title": "Request to reactivate the contract", "body": "{{actor}} wants to reactivate the contract for {{property}}" },
+      "accepted": { "title": "Request accepted", "body": "{{actor}} accepted the contract for {{property}}" },
+      "rejected": { "title": "Request declined", "body": "{{actor}} declined the request for {{property}}" },
+      "cancelled": { "title": "Request cancelled", "body": "{{actor}} cancelled the request for {{property}}" }
+    },
+    "manager": {
+      "invited": { "title": "Invitation to manage", "body": "{{actor}} invites you to manage {{property}} as {{role}}" },
+      "accepted": { "title": "Invitation accepted", "body": "{{actor}} accepted to manage {{property}}" },
+      "declined": { "title": "Invitation declined", "body": "{{actor}} declined to manage {{property}}" }
+    },
+    "review": {
+      "received": { "title": "New review", "body": "{{actor}} left you a review for the contract at {{property}}" }
+    }
+  }
+}

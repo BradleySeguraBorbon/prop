@@ -139,13 +139,22 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 
 ## Cuenta (rama `feat/account`)
 
-- [ ] **Etapa 22 — Perfil** `(tabs)/profile` (reemplaza el placeholder, con "Cerrar sesión") y editar perfil `profile/edit`.
-- [ ] **Etapa 23 — Ajustes** `settings`, con el idioma elegido guardado en el dispositivo. Hoy se usa el idioma del teléfono.
-- [ ] **Etapa 24 — Notificaciones** `(tabs)/notifications`.
+- [x] **Etapa 22 — Perfil** `(tabs)/profile` y editar perfil `profile/edit`.
+  - Perfil: foto, nombre, rol, "Miembro desde", métricas por rol (propietario: propiedades y contratos activos; gestor: propiedades asignadas y tickets abiertos a su cargo; inquilino: contrato activo y anteriores), contacto y menú con "Cerrar sesión".
+  - Editar: foto cuadrada (512 px) en `profile-photos/{user_id}/`, borrando la anterior; nombre, apellido y teléfono. El correo y el rol se ven pero no se cambian.
+  - Compartido: `Header` con `right` y `showBack`, `Avatar` con `photoUrl`, `lib/phone.ts` (también lo usa el registro) y `refreshProfile()` en `AuthProvider`.
+- [x] **Etapa 23 — Ajustes** `settings`: editar perfil, "Mi plan" (propietario; navega en la etapa 25), idioma y cerrar sesión.
+  - Idioma: del teléfono, español o inglés, guardado en el dispositivo (`lib/i18n/language.ts`). Se aplica antes de ocultar el splash.
+  - Sin cambiar contraseña, eliminar cuenta, ayuda ni moneda por ahora.
+- [x] **Etapa 24 — Notificaciones** `(tabs)/notifications` (migración `notification_codes`).
+  - Las crean triggers con `code` + `data` (tickets, pagos, contrato, solicitudes, gestores y reseñas); la app las traduce. Quien hace la acción no se notifica.
+  - Duran 7 días: la política de lectura oculta las vencidas y `pg_cron` las borra a diario. El historial es la bitácora.
+  - Agrupadas en hoy y esta semana. Tocar una la marca como leída y abre su pantalla; las invitaciones a gestionar se aceptan o rechazan ahí mismo.
+  - Contador de no leídas (`UnreadNotificationsProvider`) en la pestaña, los inicios y la campana del panel. Se actualiza al cambiar de pestaña y al volver a la app; sin tiempo real por ahora (se puede sumar en el provider).
 
 ## Planes (rama `feat/plans`)
 
-- [ ] **Etapa 25 — Planes y selección de propiedades.** Planes `plans` (Básico, Pro y Max) y `plans/properties`, que marca y desmarca `is_managed` hasta el límite del plan (sin mockup). Conecta "Planes".
+- [ ] **Etapa 25 — Planes y selección de propiedades.** Planes `plans` (Básico, Pro y Max) y `plans/properties`, que marca y desmarca `is_managed` hasta el límite del plan (sin mockup). Conecta "Planes" y "Mi plan" de Ajustes.
 - [ ] **Etapa 26 — Checkout** `checkout`: el pago va por la API; la pasarela está por definir.
 
 ## Recuperar contraseña y deep links (rama `feat/password-recovery`)

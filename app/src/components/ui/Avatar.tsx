@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 
 import { radii, useTheme } from '@/theme';
@@ -13,10 +14,12 @@ type AvatarProps = {
    * onBrand: translúcido sobre la banda de marca (ej. Gestión de contrato)
    */
   tone?: 'brand' | 'tint' | 'muted' | 'onBrand';
+  /** Foto de perfil; sin ella, las iniciales */
+  photoUrl?: string | null;
 };
 
-// Círculo de marca con las iniciales (mientras no haya foto de perfil)
-export function Avatar({ name, lastName, size = 44, tone = 'brand' }: AvatarProps) {
+// Foto de perfil en círculo o, si no hay, círculo de marca con las iniciales
+export function Avatar({ name, lastName, size = 44, tone = 'brand', photoUrl }: AvatarProps) {
   const { colors } = useTheme();
   const initials = `${name.trim().charAt(0)}${lastName?.trim().charAt(0) ?? ''}`.toUpperCase();
   const palette = {
@@ -25,6 +28,18 @@ export function Avatar({ name, lastName, size = 44, tone = 'brand' }: AvatarProp
     muted: { bg: colors.surface.neutralChip, text: colors.text.muted },
     onBrand: { bg: colors.overlayOnBrand.strong, text: colors.text.onBrand },
   }[tone];
+
+  if (photoUrl) {
+    return (
+      <Image
+        source={photoUrl}
+        style={[styles.circle, { width: size, height: size, backgroundColor: palette.bg }]}
+        contentFit="cover"
+        transition={150}
+        accessibilityElementsHidden
+      />
+    );
+  }
 
   return (
     <View style={[styles.circle, { width: size, height: size, backgroundColor: palette.bg }]} accessibilityElementsHidden>

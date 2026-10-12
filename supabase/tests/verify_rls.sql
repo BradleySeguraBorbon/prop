@@ -1078,6 +1078,99 @@ begin
 end $$;
 reset role;
 
+-- =====================================================================
+-- Notificaciones: las crean los triggers, cada uno ve solo las suyas
+-- =====================================================================
+do $$
+declare v_pay uuid;
+begin
+  -- Propiedad de 'RLS pagos' (gestionada, con plan): mantenimiento se invita de nuevo
+  select property_id into v_pay from contracts where id = pg_temp.uid('pay_contract');
+  delete from property_managers where property_id = v_pay and manager_id = pg_temp.uid('maint');
+  perform set_config('test.pay_prop', v_pay::text, true);
+end $$;
+
+select pg_temp.login('owner');
+insert into property_managers (property_id, manager_id, role_id)
+values (pg_temp.uid('pay_prop'), pg_temp.uid('maint'), 'mantenimiento');
+reset role;
+
+do $$
+begin
+  perform pg_temp.ok('Notificaciones. La invitación avisa al gestor',
+    exists (select 1 from notifications where user_id = pg_temp.uid('maint') and code = 'manager.invited'
+            and data ->> 'property_title' = 'RLS pagos'));
+  perform pg_temp.ok('Notificaciones. Quien invita no se avisa a sí mismo',
+    not exists (select 1 from notifications where user_id = pg_temp.uid('owner') and code = 'manager.invited'));
+end $$;
+
+select pg_temp.login('maint');
+do $$
+declare n int;
+begin
+  perform pg_temp.ok('Notificaciones. El gestor ve la suya',
+    exists (select 1 from notifications where code = 'manager.invited'));
+
+  update notifications set is_read = true where code = 'manager.invited';
+  get diagnostics n = row_count;
+  perform pg_temp.ok('Notificaciones. Se marca como leída', n > 0);
+
+  begin
+    update notifications set code = 'otro' where code = 'manager.invited';
+    perform pg_temp.ok('Notificaciones. Solo se edita is_read', false);
+  exception when insufficient_privilege then
+    perform pg_temp.ok('Notificaciones. Solo se edita is_read', true);
+  end;
+
+  update property_managers set status = 'activo'
+  where property_id = pg_temp.uid('pay_prop') and manager_id = pg_temp.uid('maint');
+end $$;
+reset role;
+
+do $$
+begin
+  perform pg_temp.ok('Notificaciones. Aceptar la invitación avisa al dueño',
+    exists (select 1 from notifications where user_id = pg_temp.uid('owner') and code = 'manager.accepted'));
+end $$;
+
+select pg_temp.login('owner');
+do $$
+begin
+  perform pg_temp.ok('Notificaciones. Nadie ve las de otros',
+    not exists (select 1 from notifications where user_id <> pg_temp.uid('owner')));
+end $$;
+reset role;
+
+-- Un ticket nuevo avisa al dueño y a los gestores con tickets, no a quien lo crea
+select pg_temp.login('tenant');
+insert into tickets (contract_id, title, category, reporter_id)
+values (pg_temp.uid('pay_contract'), 'Notificación', 'otro', pg_temp.uid('tenant'));
+reset role;
+
+do $$
+begin
+  perform pg_temp.ok('Notificaciones. Un ticket nuevo avisa al dueño',
+    exists (select 1 from notifications where user_id = pg_temp.uid('owner') and code = 'ticket.created'
+            and data ->> 'ticket_title' = 'Notificación'));
+  perform pg_temp.ok('Notificaciones. Un ticket nuevo avisa al gestor de mantenimiento',
+    exists (select 1 from notifications where user_id = pg_temp.uid('maint') and code = 'ticket.created'));
+  perform pg_temp.ok('Notificaciones. Quien crea el ticket no se avisa',
+    not exists (select 1 from notifications where user_id = pg_temp.uid('tenant') and code = 'ticket.created'
+                and data ->> 'ticket_title' = 'Notificación'));
+end $$;
+
+-- Vencidas: con más de 7 días ya no se ven, aunque el borrado diario no haya pasado
+update notifications set created_at = now() - interval '8 days'
+where user_id = pg_temp.uid('maint') and code = 'manager.invited';
+
+select pg_temp.login('maint');
+do $$
+begin
+  perform pg_temp.ok('Notificaciones. Las de más de 7 días no se ven',
+    not exists (select 1 from notifications where code = 'manager.invited'));
+end $$;
+reset role;
+
 -- Reporte final. Sale como error a propósito: así el editor lo muestra
 -- y la transacción se descarta, sin dejar datos de prueba.
 do $$

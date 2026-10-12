@@ -1,5 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 
 import { supabase } from '@/lib/supabase';
 
@@ -11,6 +11,8 @@ type AuthState = {
   profile: Profile | null;
   /** true mientras se resuelve la sesión guardada y su perfil */
   isLoading: boolean;
+  /** Vuelve a leer el perfil, ej. tras editarlo */
+  refreshProfile: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -42,18 +44,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!userId) return;
 
     let cancelled = false;
-    supabase
-      .from('users')
-      .select('*')
-      .eq('id', userId)
-      .single()
-      .then(({ data }) => {
-        if (!cancelled) setLoadedProfile({ userId, profile: data });
-      });
+    fetchProfile(userId).then((data) => {
+      if (!cancelled) setLoadedProfile({ userId, profile: data });
+    });
 
     return () => {
       cancelled = true;
     };
+  }, [userId]);
+
+  const refreshProfile = useCallback(async () => {
+    if (!userId) return;
+    const data = await fetchProfile(userId);
+    setLoadedProfile({ userId, profile: data });
   }, [userId]);
 
   // Sin usuario no hay perfil que esperar; con usuario, el perfil debe ser el suyo
@@ -61,7 +64,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const profile = userId && loadedProfile?.userId === userId ? loadedProfile.profile : null;
   const isLoading = !sessionLoaded || !profileReady;
 
-  return <AuthContext.Provider value={{ session, profile, isLoading }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ session, profile, isLoading, refreshProfile }}>{children}</AuthContext.Provider>;
+}
+
+async function fetchProfile(userId: string) {
+  const { data } = await supabase.from('users').select('*').eq('id', userId).single();
+  return data;
 }
 
 export function useAuth(): AuthState {

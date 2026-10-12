@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { phoneSchema } from '@/lib/phone';
+
 import type { UserRole } from './types';
 
 // Los mensajes son claves de i18n del namespace common; la pantalla los traduce
@@ -21,8 +23,7 @@ export const registerSchema = z
     name: requiredText,
     lastName: requiredText,
     email,
-    // Se acepta "8888 8888" o "88888888": cuentan solo los dígitos
-    phone: z.string().refine((value) => value.replace(/\D/g, '').length === 8, 'validation.invalidPhone'),
+    phone: phoneSchema,
     password: z.string().min(PASSWORD_MIN, 'validation.passwordMin'),
     confirmPassword: z.string(),
     acceptTerms: z.boolean().refine((value) => value, 'validation.acceptTerms'),

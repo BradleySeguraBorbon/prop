@@ -1,0 +1,52 @@
+{
+  "profile": {
+    "title": "Mi perfil",
+    "memberSince": "Miembro desde {{date}}",
+    "edit": "Editar perfil",
+    "contact": "Información de contacto",
+    "email": "Correo",
+    "phone": "Teléfono",
+    "noPhone": "Sin teléfono",
+    "settings": "Ajustes",
+    "notifications": "Notificaciones",
+    "signOut": "Cerrar sesión",
+    "stats": {
+      "properties": "Propiedades",
+      "activeContracts": "Contratos activos",
+      "assignedProperties": "Propiedades asignadas",
+      "openTickets": "Tickets abiertos",
+      "activeContract": "Contrato activo",
+      "pastContracts": "Contratos anteriores"
+    }
+  },
+  "edit": {
+    "title": "Editar perfil",
+    "save": "Guardar",
+    "changePhoto": "Cambiar foto",
+    "name": "Nombre",
+    "lastName": "Apellido",
+    "phone": "Teléfono",
+    "phonePrefix": "+506",
+    "phonePlaceholder": "8888 8888",
+    "email": "Correo electrónico",
+    "emailLocked": "El correo no se puede cambiar.",
+    "accountType": "Tipo de cuenta",
+    "role": "Eres {{role}} en Prop",
+    "roleNotice": "El tipo de cuenta no se puede cambiar. Para usar Prop con otro rol, crea otra cuenta.",
+    "photoError": "No se pudo subir la foto. Inténtalo de nuevo."
+  },
+  "settings": {
+    "title": "Ajustes",
+    "account": "Cuenta",
+    "editProfile": "Editar perfil",
+    "plan": "Mi plan",
+    "preferences": "Preferencias",
+    "language": "Idioma",
+    "languages": {
+      "system": "Idioma del teléfono",
+      "es": "Español",
+      "en": "English"
+    },
+    "signOut": "Cerrar sesión"
+  }
+}

@@ -6,9 +6,10 @@ import * as SplashScreen from 'expo-splash-screen';
 
 import { AuthProvider, useAuth } from '@/features/auth/AuthProvider';
 import { ActiveContractProvider, useActiveContract } from '@/features/contracts/ActiveContractProvider';
+import { useStoredLanguage } from '@/lib/i18n/language';
 import { fontAssets, ThemeProvider } from '@/theme';
 
-// El splash nativo se mantiene hasta tener fuentes, sesión, perfil y, si es inquilino, su contrato activo
+// El splash nativo se mantiene hasta tener fuentes, idioma, sesión, perfil y, si es inquilino, su contrato activo
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -34,8 +35,9 @@ export default function RootLayout() {
 function SplashScreenController() {
   const { isLoading: authLoading } = useAuth();
   const { isLoading: contractLoading } = useActiveContract();
+  const languageReady = useStoredLanguage();
 
-  if (!authLoading && !contractLoading) {
+  if (!authLoading && !contractLoading && languageReady) {
     SplashScreen.hide();
   }
 
@@ -57,6 +59,8 @@ function RootNavigator() {
         <Stack.Screen name="properties" />
         <Stack.Screen name="contracts" />
         <Stack.Screen name="search" />
+        <Stack.Screen name="profile/edit" />
+        <Stack.Screen name="settings" />
       </Stack.Protected>
     </Stack>
   );
