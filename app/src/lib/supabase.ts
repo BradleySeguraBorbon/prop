@@ -1,6 +1,7 @@
 // Debe ir antes que cualquier uso de crypto.getRandomValues
 import 'react-native-get-random-values';
 
+import { sha256 } from '@noble/hashes/sha2.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient } from '@supabase/supabase-js';
 import * as aesjs from 'aes-js';
@@ -8,6 +9,16 @@ import * as SecureStore from 'expo-secure-store';
 import { AppState } from 'react-native';
 
 import type { Database } from '@/types/database';
+
+/**
+ * Hermes no trae WebCrypto, y sin crypto.subtle el cliente de Supabase baja el PKCE a `plain`
+ * (el desafío viaja sin cifrar). Se agrega solo digest SHA-256, en JS puro: no necesita recompilar el build.
+ */
+if (!crypto.subtle) {
+  Object.defineProperty(crypto, 'subtle', {
+    value: { digest: async (_algorithm: string, data: BufferSource) => sha256(new Uint8Array(data as ArrayBuffer)).buffer },
+  });
+}
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const supabasePublishableKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -65,6 +76,9 @@ export const supabase = createClient<Database>(supabaseUrl, supabasePublishableK
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
+    // Los enlaces del correo (recuperar contraseña) traen un código de un solo uso que solo este
+    // dispositivo puede canjear, en lugar de tokens dentro de la URL
+    flowType: 'pkce',
   },
 });
 

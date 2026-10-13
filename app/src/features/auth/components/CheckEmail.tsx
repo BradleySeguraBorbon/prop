@@ -5,8 +5,15 @@ import { StyleSheet, View } from 'react-native';
 import { Button, IconMailCheck, Text } from '@/components/ui';
 import { useTheme } from '@/theme';
 
-// Confirmación tras registrarse: la cuenta existe, pero no hay sesión hasta confirmar el correo
-export function CheckEmail({ email }: { email: string }) {
+type CheckEmailProps = {
+  email: string;
+  /** Textos propios (ej. recuperar contraseña); por defecto, los de la confirmación del registro */
+  title?: string;
+  body?: string;
+};
+
+// Aviso de "revisa tu correo": tras registrarse (no hay sesión hasta confirmar) o al pedir un enlace
+export function CheckEmail({ email, title, body }: CheckEmailProps) {
   const { t } = useTranslation('auth');
   const { colors } = useTheme();
 
@@ -16,10 +23,10 @@ export function CheckEmail({ email }: { email: string }) {
         <IconMailCheck size={40} color={colors.brand[500]} />
       </View>
       <Text variant="h1" style={styles.center}>
-        {t('register.checkEmail.title')}
+        {title ?? t('register.checkEmail.title')}
       </Text>
       <Text variant="bodyLarge" color={colors.text.secondary} style={styles.center}>
-        {t('register.checkEmail.body', { email })}
+        {body ?? t('register.checkEmail.body', { email })}
       </Text>
       <Button label={t('register.checkEmail.backToLogin')} onPress={() => router.replace('/login')} style={styles.button} />
     </View>

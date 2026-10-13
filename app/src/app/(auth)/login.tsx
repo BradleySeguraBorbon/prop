@@ -11,7 +11,7 @@ import { useFieldError } from '@/lib/forms';
 import { useTheme } from '@/theme';
 
 // Inicio de sesión (mockup 4. Login/prop_login).
-// "¿Olvidaste tu contraseña?" y Google llegan en sus propias etapas (ver docs/roadmap-app.md).
+// Google llega en su propia etapa (ver docs/roadmap-app.md).
 export default function Login() {
   const { t } = useTranslation('auth');
   const { colors } = useTheme();
@@ -78,6 +78,17 @@ export default function Login() {
         )}
       />
 
+      <Text
+        variant="bodySmall"
+        weight="medium"
+        color={colors.brand[500]}
+        accessibilityRole="link"
+        onPress={() => router.push('/forgot-password')}
+        style={styles.forgot}
+      >
+        {t('login.forgotPassword')}
+      </Text>
+
       {error ? (
         <Text variant="body" color={colors.semantic.danger.solid} accessibilityRole="alert">
           {error}
@@ -105,6 +116,7 @@ export default function Login() {
 const styles = StyleSheet.create({
   content: { gap: 16 },
   intro: { gap: 2, marginBottom: 8 },
+  forgot: { alignSelf: 'flex-end' },
   submit: { marginTop: 8 },
   footer: { textAlign: 'center', marginTop: 8 },
 });

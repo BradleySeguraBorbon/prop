@@ -166,7 +166,10 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 
 ## Recuperar contraseña y deep links (rama `feat/password-recovery`)
 
-- [ ] **Etapa 27 — Recuperar contraseña:** deep link de la app, pantalla de nueva contraseña y "¿Olvidaste tu contraseña?" visible en el login.
+- [x] **Etapa 27 — Recuperar contraseña** (sin mockup).
+  - "¿Olvidaste tu contraseña?" en el login lleva a `(auth)/forgot-password`: pide el correo y muestra "Revisa tu correo" exista o no la cuenta.
+  - El enlace abre `prop://reset-password?code=…` (`reset-password`, ruta fuera de los guards de sesión, porque canjear el código crea una sesión). Se canjea con PKCE (`flowType: pkce` en el cliente de Supabase), se guarda la contraseña y la sesión queda iniciada. "Cancelar" cierra la sesión de recuperación. Un enlace vencido o usado muestra "Enlace no válido" y permite pedir otro.
+  - **Configuración manual:** agregar `prop://reset-password` a los Redirect URLs de Supabase (Authentication > URL Configuration).
 - [ ] **Etapa 28 — Enlace de confirmación de correo:** hoy abre la "Site URL" de Supabase en el navegador (la cuenta sí queda confirmada). Con el deep link de la etapa 27, hacer que abra la app.
 
 ## Google OAuth (rama `feat/google-oauth`)

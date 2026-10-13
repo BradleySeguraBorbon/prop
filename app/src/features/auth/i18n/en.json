@@ -23,6 +23,37 @@
     },
     "emailPlaceholder": "you@email.com"
   },
+  "forgot": {
+    "title": "Reset password",
+    "heading": "Forgot your password?",
+    "subtitle": "We'll send you a link to create a new one",
+    "submit": "Send link",
+    "sent": {
+      "title": "Check your email",
+      "body": "If an account exists for {{email}}, we sent you a link to create a new password."
+    },
+    "errors": {
+      "rateLimited": "You requested too many links. Wait a few minutes and try again."
+    }
+  },
+  "reset": {
+    "title": "New password",
+    "heading": "Create your new password",
+    "subtitle": "Use it to sign in from now on",
+    "password": "New password",
+    "confirmPassword": "Confirm password",
+    "submit": "Save password",
+    "cancel": "Cancel",
+    "checking": "Verifying the link…",
+    "invalid": {
+      "title": "Invalid link",
+      "body": "The link expired or was already used. Request a new one.",
+      "action": "Request another link"
+    },
+    "errors": {
+      "samePassword": "The new password must be different from the current one"
+    }
+  },
   "register": {
     "title": "Create account",
     "roleQuestion": "What do you want to do on Prop?",
