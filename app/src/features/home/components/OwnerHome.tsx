@@ -30,7 +30,6 @@ export function OwnerHome({ ownerId }: { ownerId: string }) {
             <HeroLink icon={IconHomePlus} label={t('owner.publish')} onPress={() => router.push('/properties/new')} />
           </HeroCard>
 
-          {/* Planes (plans) se conecta cuando exista su pantalla */}
           <QuickActions
             actions={[
               { key: 'panel', icon: IconBuilding, label: t('quickActions.panel'), onPress: () => router.navigate('/properties') },
@@ -42,7 +41,7 @@ export function OwnerHome({ ownerId }: { ownerId: string }) {
                 onPress: () => router.navigate('/notifications'),
               },
               { key: 'history', icon: IconHistory, label: t('quickActions.history'), onPress: () => router.push('/contracts/history') },
-              { key: 'plans', icon: IconCrown, label: t('quickActions.plans') },
+              { key: 'plans', icon: IconCrown, label: t('quickActions.plans'), onPress: () => router.push('/plans') },
             ]}
           />
 

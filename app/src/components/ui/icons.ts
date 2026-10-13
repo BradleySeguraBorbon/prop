@@ -22,7 +22,9 @@ export { default as IconChevronRight } from '@tabler/icons-react-native/IconChev
 export { default as IconCircle } from '@tabler/icons-react-native/IconCircle';
 export { default as IconCircleCheck } from '@tabler/icons-react-native/IconCircleCheck';
 export { default as IconClock } from '@tabler/icons-react-native/IconClock';
+export { default as IconCreditCard } from '@tabler/icons-react-native/IconCreditCard';
 export { default as IconCrown } from '@tabler/icons-react-native/IconCrown';
+export { default as IconDeviceMobile } from '@tabler/icons-react-native/IconDeviceMobile';
 export { default as IconDots } from '@tabler/icons-react-native/IconDots';
 export { default as IconDotsVertical } from '@tabler/icons-react-native/IconDotsVertical';
 export { default as IconEdit } from '@tabler/icons-react-native/IconEdit';

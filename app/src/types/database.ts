@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.17"
   }
   graphql_public: {
     Tables: {
@@ -883,9 +883,12 @@ export type Database = {
         Row: {
           amount: number
           created_at: string
+          extra_units: number
           gateway_reference: string | null
           id: string
+          payment_method: Database["public"]["Enums"]["payment_method"] | null
           payment_status: Database["public"]["Enums"]["payment_status"]
+          plan_id: string | null
           property_id: string | null
           subscription_id: string | null
           type: Database["public"]["Enums"]["transaction_type"]
@@ -894,9 +897,12 @@ export type Database = {
         Insert: {
           amount: number
           created_at?: string
+          extra_units?: number
           gateway_reference?: string | null
           id?: string
+          payment_method?: Database["public"]["Enums"]["payment_method"] | null
           payment_status?: Database["public"]["Enums"]["payment_status"]
+          plan_id?: string | null
           property_id?: string | null
           subscription_id?: string | null
           type: Database["public"]["Enums"]["transaction_type"]
@@ -905,15 +911,25 @@ export type Database = {
         Update: {
           amount?: number
           created_at?: string
+          extra_units?: number
           gateway_reference?: string | null
           id?: string
+          payment_method?: Database["public"]["Enums"]["payment_method"] | null
           payment_status?: Database["public"]["Enums"]["payment_status"]
+          plan_id?: string | null
           property_id?: string | null
           subscription_id?: string | null
           type?: Database["public"]["Enums"]["transaction_type"]
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "transactions_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "transactions_property_id_fkey"
             columns: ["property_id"]
@@ -1020,6 +1036,14 @@ export type Database = {
         Args: { p_request_id: string }
         Returns: undefined
       }
+      complete_checkout: {
+        Args: {
+          p_gateway_reference?: string
+          p_paid: boolean
+          p_transaction_id: string
+        }
+        Returns: undefined
+      }
       contract_property_members: {
         Args: { p_contract_id: string; p_permission: string }
         Returns: string[]
@@ -1027,6 +1051,17 @@ export type Database = {
       contract_review_counterpart: {
         Args: { p_contract_id: string }
         Returns: string
+      }
+      create_checkout: {
+        Args: {
+          p_extra_units: number
+          p_payment_method: Database["public"]["Enums"]["payment_method"]
+          p_plan_id: string
+        }
+        Returns: {
+          amount: number
+          transaction_id: string
+        }[]
       }
       ensure_contract_payments: {
         Args: { p_contract_id: string }
@@ -1157,6 +1192,7 @@ export type Database = {
         | "reseña"
         | "sistema"
         | "gestor"
+      payment_method: "tarjeta" | "sinpe_movil"
       payment_record_status:
         | "pendiente"
         | "pagado"
@@ -1318,6 +1354,7 @@ export const Constants = {
         "sistema",
         "gestor",
       ],
+      payment_method: ["tarjeta", "sinpe_movil"],
       payment_record_status: [
         "pendiente",
         "pagado",

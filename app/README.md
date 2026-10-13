@@ -197,9 +197,9 @@ Acciones dentro del detalle de ticket (el estado solo cambia al publicar una act
 | Perfil | `(tabs)/profile` | `prop_perfil` | Todos. Métricas según el rol, contacto y menú con "Cerrar sesión" |
 | Editar perfil | `profile/edit` | `prop_editar_perfil` | Todos. Foto, nombre, apellido y teléfono; el correo y el rol no se cambian |
 | Ajustes | `settings` | `prop_ajustes` | Todos. Editar perfil, "Mi plan" (propietario), idioma y cerrar sesión |
-| Planes | `plans` | `prop_planes_propietario` | Propietario |
+| Planes | `plans` | `prop_planes_propietario` | Propietario. Básico, Pro y Max con selector mensual/anual; muestra la suscripción vigente y lleva a la selección de propiedades |
 | Selección de propiedades del plan | `plans/properties` | Sin mockup | Propietario. Marca y desmarca `is_managed`, hasta el límite del plan |
-| Checkout | `checkout` | `prop_checkout` | Propietario. El pago va por la API; la pasarela está por definir |
+| Checkout | `checkout?planId=` | `prop_checkout` | Propietario. Plan, propiedades adicionales (solo Max), método y total. "Pagar" llama a `POST /checkout` de la API; la pasarela está por definir |
 
 ## Acceso de pago
 
@@ -207,7 +207,8 @@ Contratos, pagos, tickets, bitácora y gestores **solo se escriben** en propieda
 
 ## Diferencias con los mockups
 
-- **Planes**: los mockups comparan "Básico gratuito vs Pro". Los planes reales son Básico, Pro y Max, todos de pago y por cantidad de propiedades (ver el README raíz). Publicar es gratis y no es un plan.
+- **Planes**: los mockups comparan "Básico gratuito vs Pro". Los planes reales son Básico, Pro y Max, todos de pago y por cantidad de propiedades (ver el README raíz). Publicar es gratis y no es un plan. Como todos incluyen lo mismo, las tarjetas solo difieren en precio y propiedades; la lista de lo incluido va una vez, abajo. Se omitió "ver las reseñas que otros propietarios dejaron sobre un inquilino": las reseñas no dependen del plan.
+- **Checkout**: sin los campos de tarjeta (número, vencimiento, CVV y nombre). Los captura la pasarela, nunca la app ni la API. "Se renueva automáticamente" tampoco se muestra: no hay cobro recurrente; el plan cubre un período y se renueva pagando de nuevo.
 - **Planes del inquilino** (`prop_planes_inquilino`): **descartado**. El inquilino no paga nada por ahora, así que no tiene pantallas de planes ni de checkout.
 - **Registro**: el selector de rol debe incluir **gestor**, además de inquilino y propietario. Hay dos mockups de registro; el vigente es el de `4. Login/`.
 - **Ubicación en el formulario de propiedad**: el mapa para fijar el punto exacto queda oculto hasta que exista la búsqueda con mapa. Lo demás del formulario se mantiene.

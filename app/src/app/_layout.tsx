@@ -59,6 +59,8 @@ function RootNavigator() {
         <Stack.Screen name="properties" />
         <Stack.Screen name="contracts" />
         <Stack.Screen name="search" />
+        <Stack.Screen name="plans" />
+        <Stack.Screen name="checkout" />
         <Stack.Screen name="profile/edit" />
         <Stack.Screen name="settings" />
       </Stack.Protected>

@@ -1,5 +1,6 @@
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { IconLock, Text } from '@/components/ui';
 import { useAuth } from '@/features/auth/AuthProvider';
@@ -10,6 +11,7 @@ import { radii, useStyles, useTheme, type Theme } from '@/theme';
  * todo se sigue viendo, pero nadie crea ni edita. Al propietario le pide renovar;
  * al inquilino y al gestor les explica que depende del propietario.
  * La cuenta propietaria solo ve sus propias propiedades, así que el rol basta.
+ * Al propietario, tocar el aviso lo lleva a Planes.
  */
 export function InactivePlanNotice() {
   const { t } = useTranslation();
@@ -19,7 +21,12 @@ export function InactivePlanNotice() {
   const isOwner = profile?.role === 'propietario';
 
   return (
-    <View style={styles.notice} accessibilityRole="alert">
+    <Pressable
+      style={styles.notice}
+      accessibilityRole={isOwner ? 'button' : 'alert'}
+      disabled={!isOwner}
+      onPress={() => router.push('/plans')}
+    >
       <IconLock size={18} color={colors.semantic.warning.text} />
       <View style={styles.text}>
         <Text variant="body" weight="semibold" color={colors.semantic.warning.text}>
@@ -29,7 +36,7 @@ export function InactivePlanNotice() {
           {isOwner ? t('inactivePlan.owner') : t('inactivePlan.other')}
         </Text>
       </View>
-    </View>
+    </Pressable>
   );
 }
 
