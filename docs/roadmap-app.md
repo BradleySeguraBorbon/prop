@@ -154,8 +154,15 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 
 ## Planes (rama `feat/plans`)
 
-- [ ] **Etapa 25 — Planes y selección de propiedades.** Planes `plans` (Básico, Pro y Max) y `plans/properties`, que marca y desmarca `is_managed` hasta el límite del plan (sin mockup). Conecta "Planes" y "Mi plan" de Ajustes.
-- [ ] **Etapa 26 — Checkout** `checkout`: el pago va por la API; la pasarela está por definir.
+- [x] **Etapa 25 — Planes y selección de propiedades.**
+  - `plans` (mockup `prop_planes_propietario` adaptado): Básico, Pro y Max con selector mensual/anual, el ahorro del plan anual, la suscripción vigente (o en gracia) y el acceso a la selección. Todos los planes incluyen lo mismo; solo cambia cuántas propiedades cubren.
+  - `plans/properties` (sin mockup): marca y desmarca `is_managed` con el contador del plan; sin plan o con el cupo lleno solo se puede desmarcar. La base valida el límite (`PLAN_UNIT_LIMIT`, `PLAN_REQUIRED`).
+  - Conecta "Planes" del inicio del propietario, "Mi plan" de Ajustes y el aviso `InactivePlanNotice` (solo para el propietario).
+- [ ] **Etapa 26 — Checkout** `checkout` (mockup `prop_checkout`): la estructura está lista; falta la pasarela.
+  - [x] Pantalla: plan y período, propiedades adicionales (Stepper, solo Max), método (tarjeta o SINPE Móvil) y total. Sin campos de tarjeta: los captura la pasarela.
+  - [x] Migración `plan_checkout`: `create_checkout` (calcula el monto y registra la transacción pendiente) y `complete_checkout` (solo `service_role`; crea o renueva la suscripción, idempotente).
+  - [x] API: `POST /checkout`, `POST /webhooks/payments` (secreto compartido, provisional) y la interfaz `PaymentGateway`. Hoy responde `PAYMENT_GATEWAY_UNAVAILABLE`.
+  - [ ] Elegir la pasarela: implementar `PaymentGateway`, verificar su firma en el webhook, definir el regreso a la app tras pagar y probar el flujo completo. Pendiente de decidir: prorrateo al cambiar de plan y renovación automática.
 
 ## Recuperar contraseña y deep links (rama `feat/password-recovery`)
 

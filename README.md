@@ -168,7 +168,7 @@ Las políticas aplican igual desde la app y desde la API, porque ambas usan el J
 - [x] Aviso de pago del inquilino (estado `por_confirmar` y función `report_payment`)
 - [x] Datos semilla de catálogos (`plans`, `property_manager_roles`, `admin_divisions`)
 - [ ] Cliente en Expo
-- [ ] API en Express: esqueleto listo (autenticación, errores y `/health`); los endpoints llegan con cada etapa
+- [ ] API en Express: esqueleto listo (autenticación, errores, `/health`, `/checkout` y el webhook de pagos); los demás endpoints llegan con cada etapa
 
 ## API
 
@@ -203,6 +203,13 @@ Publicar propiedades es gratis. La parte de pago (contratos, pagos, tickets, bit
 - **Sin cambios de estado al vencer.** Cuando la suscripción vence, nadie desmarca las propiedades; al renovar, vuelven activas las mismas.
 - **Reseñas.** No se bloquean, para que un propietario no pueda evitar una reseña negativa dejando vencer su plan.
 - **Separación de preguntas.** Esta verificación está separada de `has_property_permission`: una responde quién eres; la otra, si la propiedad está pagada.
+- **Compra de un plan.** El monto nunca lo manda el cliente; el flujo es:
+  1. La app llama a `POST /checkout` de la API (plan, unidades adicionales y método: `tarjeta` o `sinpe_movil`).
+  2. La API llama a `create_checkout` con el JWT del propietario: valida el plan, que las unidades adicionales las admita y que cubra lo que ya gestiona (`PLAN_BELOW_MANAGED`), y registra una `transactions` pendiente con `plan_id`, `extra_units` y el monto.
+  3. La pasarela (`PaymentGateway`) crea el cobro y devuelve dónde pagarlo. Los datos de tarjeta los captura ella, no Prop.
+  4. Al pagar, la pasarela avisa a `POST /webhooks/payments`, que llama a `complete_checkout` (solo `service_role`, idempotente): marca la transacción `completado` o `fallido` y, si se pagó, crea la suscripción.
+  - **Renovar el mismo plan** suma el período al final del actual. **Cambiar de plan** cancela el actual y empieza hoy, sin prorrateo.
+  - `create_checkout` y `complete_checkout` no pasan por las políticas de `is_property_active`: no escriben en la parte de pago, sino en el cobro.
 
 ## Datos semilla y pruebas
 
