@@ -180,6 +180,10 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 
 - [ ] **Etapa 30 — Búsqueda con IA y geocodificación (API).** La API interpreta un texto libre ("cuarto para 2 cerca de la UNA") y lo convierte en filtros de `search_properties`; la geocodificación (Nominatim, gratis y sin clave) convierte lugares en coordenadas y llena la dirección del pin del formulario. Proveedor de IA por elegir.
 
+## Pendientes antes de producción
+
+- **SMTP propio en Supabase.** El correo integrado permite muy pocos envíos por hora para todo el proyecto (confirmación de registro y recuperar contraseña comparten el cupo), y al pasarlo la app muestra "pediste demasiados enlaces". Ya hay un SMTP configurado (Authentication > Emails > SMTP Settings) con una cuenta personal/académica, solo para desarrollo y pruebas. Antes de producción, cambiarlo por una cuenta que no sea de uso personal ni académico (por ejemplo un dominio propio del proyecto) y revisar Authentication > Rate Limits.
+
 ## Decisiones tomadas
 
 - Registro con confirmación de correo.
