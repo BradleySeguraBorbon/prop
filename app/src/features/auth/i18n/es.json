@@ -54,6 +54,18 @@
       "samePassword": "La nueva contraseña debe ser distinta de la actual"
     }
   },
+  "confirm": {
+    "title": "Cuenta confirmada",
+    "checking": "Confirmando tu cuenta…",
+    "signedIn": {
+      "body": "Tu cuenta quedó lista. Ya puedes entrar a Prop.",
+      "action": "Entrar a Prop"
+    },
+    "login": {
+      "body": "Tu cuenta quedó lista. Inicia sesión con tu correo y contraseña.",
+      "action": "Iniciar sesión"
+    }
+  },
   "register": {
     "title": "Crear cuenta",
     "roleQuestion": "¿Qué quieres hacer en Prop?",

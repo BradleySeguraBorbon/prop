@@ -145,6 +145,7 @@ Permisos: `contrato`, `pagos` y `tickets` son los del subrol del gestor. El prop
 | Registro | `(auth)/register` | `4. Login/prop_registro` | Sin sesión. Rol: inquilino, propietario o gestor |
 | Recuperar contraseña | `(auth)/forgot-password` | Sin mockup | Sin sesión. Pide el correo y envía el enlace; siempre responde "revisa tu correo" |
 | Nueva contraseña | `reset-password` | Sin mockup | Se abre con el enlace del correo (`prop://reset-password?code=…`). Ruta fuera de los guards de sesión: canjear el código crea una sesión de recuperación |
+| Cuenta confirmada | `confirm-email` | Sin mockup | Se abre con el enlace del correo de registro (`prop://confirm-email?code=…`). Ruta fuera de los guards de sesión. Si el canje funciona, entra a la app; si falla (otro dispositivo, enlace vencido o usado), la cuenta igual quedó confirmada y lleva al login |
 | Inicio | `(tabs)/index` | `0. Global/Home/*` (4 variantes) | Todos. Variante por rol y por contrato activo. El inquilino sin contrato ve arriba su solicitud de contrato más reciente (y un enlace a las demás, en Notificaciones) |
 | Notificaciones | `(tabs)/notifications` | `0. Global/prop_notificaciones` | Todos. Las de los últimos 7 días, en hoy y esta semana; tocar una la marca leída y abre su pantalla. Las invitaciones a gestionar se responden ahí. La pestaña, los inicios y la campana del panel muestran las no leídas |
 

@@ -54,6 +54,18 @@
       "samePassword": "The new password must be different from the current one"
     }
   },
+  "confirm": {
+    "title": "Account confirmed",
+    "checking": "Confirming your account…",
+    "signedIn": {
+      "body": "Your account is ready. You can now enter Prop.",
+      "action": "Enter Prop"
+    },
+    "login": {
+      "body": "Your account is ready. Sign in with your email and password.",
+      "action": "Sign in"
+    }
+  },
   "register": {
     "title": "Create account",
     "roleQuestion": "What do you want to do on Prop?",

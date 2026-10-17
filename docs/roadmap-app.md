@@ -170,7 +170,10 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
   - "¿Olvidaste tu contraseña?" en el login lleva a `(auth)/forgot-password`: pide el correo y muestra "Revisa tu correo" exista o no la cuenta.
   - El enlace abre `prop://reset-password?code=…` (`reset-password`, ruta fuera de los guards de sesión, porque canjear el código crea una sesión). Se canjea con PKCE (`flowType: pkce` en el cliente de Supabase), se guarda la contraseña y la sesión queda iniciada. "Cancelar" cierra la sesión de recuperación. Un enlace vencido o usado muestra "Enlace no válido" y permite pedir otro.
   - **Configuración manual:** agregar `prop://reset-password` a los Redirect URLs de Supabase (Authentication > URL Configuration).
-- [ ] **Etapa 28 — Enlace de confirmación de correo:** hoy abre la "Site URL" de Supabase en el navegador (la cuenta sí queda confirmada). Con el deep link de la etapa 27, hacer que abra la app.
+- [x] **Etapa 28 — Enlace de confirmación de correo** (sin mockup).
+  - El registro envía `emailRedirectTo` y el enlace abre `prop://confirm-email?code=…` (`confirm-email`, ruta fuera de los guards de sesión). El código se canjea con PKCE, que reutiliza `exchangeOnce` de la etapa 27: muestra "Cuenta confirmada" y entra a la app.
+  - Si el canje falla (enlace abierto en otro dispositivo, vencido o usado), la cuenta igual quedó confirmada: muestra "Cuenta confirmada" y lleva al login.
+  - **Configuración manual:** agregar `prop://confirm-email` a los Redirect URLs de Supabase (Authentication > URL Configuration), o `prop://**` para cubrir ambos enlaces.
 
 ## Google OAuth (rama `feat/google-oauth`)
 
@@ -183,6 +186,7 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 ## Pendientes antes de producción
 
 - **SMTP propio en Supabase.** El correo integrado permite muy pocos envíos por hora para todo el proyecto (confirmación de registro y recuperar contraseña comparten el cupo), y al pasarlo la app muestra "pediste demasiados enlaces". Ya hay un SMTP configurado (Authentication > Emails > SMTP Settings) con una cuenta personal/académica, solo para desarrollo y pruebas. Antes de producción, cambiarlo por una cuenta que no sea de uso personal ni académico (por ejemplo un dominio propio del proyecto) y revisar Authentication > Rate Limits.
+- **`KeyboardAvoidingView` y safe area.** Revisar todas las pantallas y modales con campos de texto: que el teclado no tape los campos ni los botones (`KeyboardAvoidingView`) y que el contenido respete la safe area (notch, barra de estado y barra de navegación del sistema) en Android e iOS.
 
 ## Decisiones tomadas
 

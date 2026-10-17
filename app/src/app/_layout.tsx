@@ -64,9 +64,11 @@ function RootNavigator() {
         <Stack.Screen name="profile/edit" />
         <Stack.Screen name="settings" />
       </Stack.Protected>
-      {/* Va al final: la ruta inicial es la primera de la lista. El enlace de recuperar contraseña
-          abre la app con una sesión nueva, así que esta ruta no depende de la sesión */}
+      {/* Van al final: la ruta inicial es la primera de la lista. Los enlaces del correo (recuperar
+          contraseña y confirmar cuenta) abren la app con una sesión nueva, así que estas rutas
+          no dependen de la sesión */}
       <Stack.Screen name="reset-password" />
+      <Stack.Screen name="confirm-email" />
     </Stack>
   );
 }
