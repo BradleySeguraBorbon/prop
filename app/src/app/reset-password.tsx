@@ -37,6 +37,12 @@ export default function ResetPassword() {
     router.replace('/login');
   }
 
+  // La sesión de recuperación bloquea las rutas de (auth): se cierra antes de pedir otro enlace
+  async function requestAnother() {
+    await cancel();
+    router.replace('/forgot-password');
+  }
+
   if (state === 'checking') {
     return (
       <Screen surface="card">
@@ -54,7 +60,7 @@ export default function ResetPassword() {
           icon={IconAlertCircle}
           title={t('reset.invalid.title')}
           message={t('reset.invalid.body')}
-          action={{ label: t('reset.invalid.action'), onPress: () => router.replace('/forgot-password') }}
+          action={{ label: t('reset.invalid.action'), onPress: requestAnother }}
         />
       </Screen>
     );

@@ -36,6 +36,7 @@
         }
       ],
       "expo-secure-store",
+      "./plugins/withNewIntentFix",
       "expo-localization",
       "@maplibre/maplibre-react-native",
       [
