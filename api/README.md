@@ -22,6 +22,12 @@ La API escucha en `0.0.0.0`, así que el teléfono (o el emulador) la alcanza po
 2. En `app/.env`, poner `EXPO_PUBLIC_API_URL=http://<esa-ip>:3000` y reiniciar `npx expo start`. En el emulador de Android también sirve `http://10.0.2.2:3000`.
 3. El teléfono debe estar en la misma red. Si no conecta, revisar que el firewall de Windows permita Node en redes privadas.
 
+## Pagos (etapa 26)
+
+- `POST /checkout` (con usuario): crea la transacción pendiente con `create_checkout` y pide el cobro a la pasarela.
+- `POST /webhooks/payments` (sin usuario): la pasarela avisa el resultado; usa `SUPABASE_SECRET_KEY` y verifica el encabezado `x-webhook-secret` contra `PAYMENT_WEBHOOK_SECRET`. Es una verificación provisional: al elegir la pasarela se cambia por su firma.
+- Mientras no haya pasarela, ambas responden `PAYMENT_GATEWAY_UNAVAILABLE` (503). Para conectar una: implementar `PaymentGateway` en `lib/payments/` y devolverla desde `getGateway()`.
+
 ## Estructura
 
 ```
@@ -29,11 +35,12 @@ src/
   index.ts             arranque
   app.ts               middlewares y rutas
   env.ts               variables de entorno validadas con zod; sin ellas no arranca
-  lib/supabase.ts      supabaseAuth (verifica tokens) y supabaseForRequest(jwt)
+  lib/supabase.ts      supabaseAuth (verifica tokens), supabaseForRequest(jwt) y supabaseAdmin() (solo el webhook)
+  lib/payments/        PaymentGateway: la interfaz que implementará la pasarela elegida
   middleware/
     auth.ts            requireAuth: deja userId y supabase en res.locals
     validate.ts        validate('body' | 'query' | 'params', schema)
-    errors.ts          ApiError(code, status, detail) y el manejador de errores
+    errors.ts          ApiError(code, status, detail), fromDbError y el manejador de errores
   routes/              un router por dominio
 ```
 

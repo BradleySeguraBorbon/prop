@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Session } from '@supabase/supabase-js';
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 
@@ -17,22 +18,45 @@ type AuthState = {
 
 const AuthContext = createContext<AuthState | null>(null);
 
+// Marca guardada mientras una recuperación de contraseña está sin terminar
+const RECOVERY_KEY = 'prop.password-recovery';
+
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(null);
+  const [storedSession, setSession] = useState<Session | null>(null);
   const [sessionLoaded, setSessionLoaded] = useState(false);
+  // Canjear el enlace de recuperar contraseña crea una sesión que no es un inicio de sesión: la app
+  // no la ve hasta que se guarda la contraseña nueva
+  const [recovering, setRecovering] = useState(false);
+  const session = recovering ? null : storedSession;
   // El perfil se guarda junto al usuario al que pertenece, para saber si está al día
   const [loadedProfile, setLoadedProfile] = useState<{ userId: string; profile: Profile | null } | null>(null);
 
   // Sesión: la guardada al abrir la app y cualquier cambio posterior (login, logout, refresh)
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
+    // Una recuperación pendiente al abrir la app es una que se abandonó: se cierra su sesión
+    async function loadStoredSession() {
+      const { data } = await supabase.auth.getSession();
+      if (data.session && (await AsyncStorage.getItem(RECOVERY_KEY))) {
+        await supabase.auth.signOut();
+        setSession(null);
+      } else {
+        setSession(data.session);
+      }
       setSessionLoaded(true);
-    });
+    }
+    loadStoredSession();
 
     // Sin llamadas a Supabase dentro del callback: la guía de supabase-js advierte bloqueos
-    const { data } = supabase.auth.onAuthStateChange((_event, newSession) => {
+    const { data } = supabase.auth.onAuthStateChange((event, newSession) => {
       setSession(newSession);
+      if (event === 'PASSWORD_RECOVERY') {
+        setRecovering(true);
+        AsyncStorage.setItem(RECOVERY_KEY, '1');
+      } else if (event === 'USER_UPDATED' || event === 'SIGNED_OUT') {
+        // La contraseña quedó guardada, o se canceló: la sesión pasa a ser una normal o desaparece
+        setRecovering(false);
+        AsyncStorage.removeItem(RECOVERY_KEY);
+      }
     });
 
     return () => data.subscription.unsubscribe();

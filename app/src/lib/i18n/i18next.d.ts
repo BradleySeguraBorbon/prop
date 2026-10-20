@@ -10,6 +10,7 @@ import type payments from '@/features/payments/i18n/es.json';
 import type profile from '@/features/profile/i18n/es.json';
 import type properties from '@/features/properties/i18n/es.json';
 import type reviews from '@/features/reviews/i18n/es.json';
+import type subscriptions from '@/features/subscriptions/i18n/es.json';
 import type tickets from '@/features/tickets/i18n/es.json';
 
 import type common from './common.es.json';
@@ -30,6 +31,7 @@ declare module 'i18next' {
       profile: typeof profile;
       properties: typeof properties;
       reviews: typeof reviews;
+      subscriptions: typeof subscriptions;
       tickets: typeof tickets;
     };
   }

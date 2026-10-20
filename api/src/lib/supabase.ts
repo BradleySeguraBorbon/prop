@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
 import { env } from '../env.js';
+import { ApiError } from '../middleware/errors.js';
 
 const serverAuth = { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false };
 
@@ -19,6 +20,17 @@ export function supabaseForRequest(jwt: string) {
     auth: serverAuth,
     global: { headers: { Authorization: `Bearer ${jwt}` } },
   });
+}
+
+/**
+ * Cliente con la secret key (service_role), que ignora RLS. Solo para el webhook de la
+ * pasarela, donde no hay usuario; nunca en rutas con usuario.
+ */
+export function supabaseAdmin() {
+  if (!env.SUPABASE_SECRET_KEY) {
+    throw new ApiError('PAYMENT_GATEWAY_UNAVAILABLE', 503);
+  }
+  return createClient(env.SUPABASE_URL, env.SUPABASE_SECRET_KEY, { auth: serverAuth });
 }
 
 export type RequestSupabase = ReturnType<typeof supabaseForRequest>;

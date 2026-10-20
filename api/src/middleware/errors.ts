@@ -14,6 +14,25 @@ export class ApiError extends Error {
   }
 }
 
+type DbError = { message: string; details?: string | null };
+
+/**
+ * Convierte el error de una función de la base (código en MAYÚSCULAS en `message`, datos
+ * en `details`) en un ApiError con el mismo código. Cualquier otro error sigue siendo un 500.
+ */
+export function fromDbError(error: DbError, status = 400): Error {
+  if (!/^[A-Z_]+$/.test(error.message)) {
+    return new Error(error.message);
+  }
+  let detail: Record<string, unknown> | undefined;
+  try {
+    detail = error.details ? JSON.parse(error.details) : undefined;
+  } catch {
+    // details sin JSON: se responde solo con el código
+  }
+  return new ApiError(error.message, status, detail);
+}
+
 export const notFound: RequestHandler = () => {
   throw new ApiError('NOT_FOUND', 404);
 };

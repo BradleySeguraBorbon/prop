@@ -36,8 +36,7 @@ export function SettingsScreen() {
     <Screen scroll header={<Header title={t('settings.title')} fallbackHref="/profile" />} style={styles.content}>
       <MenuGroup title={t('settings.account')}>
         <MenuRow icon={IconUserEdit} label={t('settings.editProfile')} onPress={() => router.push('/profile/edit')} />
-        {/* Planes se conecta en la etapa 25 */}
-        {profile?.role === 'propietario' ? <MenuRow icon={IconCrown} label={t('settings.plan')} /> : null}
+        {profile?.role === 'propietario' ? <MenuRow icon={IconCrown} label={t('settings.plan')} onPress={() => router.push('/plans')} /> : null}
       </MenuGroup>
 
       <MenuGroup title={t('settings.preferences')}>

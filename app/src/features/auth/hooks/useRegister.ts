@@ -1,3 +1,4 @@
+import * as Linking from 'expo-linking';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -24,6 +25,8 @@ export function useRegister() {
       email: form.email,
       password: form.password,
       options: {
+        // El enlace del correo abre la app en confirm-email
+        emailRedirectTo: Linking.createURL('confirm-email'),
         data: {
           name: form.name,
           last_name: form.lastName,

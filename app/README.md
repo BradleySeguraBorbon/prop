@@ -143,6 +143,9 @@ Permisos: `contrato`, `pagos` y `tickets` son los del subrol del gestor. El prop
 | Bienvenida (splash) | `(auth)/welcome` | `4. Login/prop_splash` | Sin sesión |
 | Inicio de sesión | `(auth)/login` | `4. Login/prop_login` | Sin sesión. Correo o Google |
 | Registro | `(auth)/register` | `4. Login/prop_registro` | Sin sesión. Rol: inquilino, propietario o gestor |
+| Recuperar contraseña | `(auth)/forgot-password` | Sin mockup | Sin sesión. Pide el correo y envía el enlace; siempre responde "revisa tu correo" |
+| Nueva contraseña | `reset-password` | Sin mockup | Se abre con el enlace del correo (`prop://reset-password?code=…`). Ruta fuera de los guards de sesión: canjear el código crea una sesión de recuperación |
+| Cuenta confirmada | `confirm-email` | Sin mockup | Se abre con el enlace del correo de registro (`prop://confirm-email?code=…`). Ruta fuera de los guards de sesión. Si el canje funciona, entra a la app; si falla (otro dispositivo, enlace vencido o usado), la cuenta igual quedó confirmada y lleva al login |
 | Inicio | `(tabs)/index` | `0. Global/Home/*` (4 variantes) | Todos. Variante por rol y por contrato activo. El inquilino sin contrato ve arriba su solicitud de contrato más reciente (y un enlace a las demás, en Notificaciones) |
 | Notificaciones | `(tabs)/notifications` | `0. Global/prop_notificaciones` | Todos. Las de los últimos 7 días, en hoy y esta semana; tocar una la marca leída y abre su pantalla. Las invitaciones a gestionar se responden ahí. La pestaña, los inicios y la campana del panel muestran las no leídas |
 
@@ -197,9 +200,9 @@ Acciones dentro del detalle de ticket (el estado solo cambia al publicar una act
 | Perfil | `(tabs)/profile` | `prop_perfil` | Todos. Métricas según el rol, contacto y menú con "Cerrar sesión" |
 | Editar perfil | `profile/edit` | `prop_editar_perfil` | Todos. Foto, nombre, apellido y teléfono; el correo y el rol no se cambian |
 | Ajustes | `settings` | `prop_ajustes` | Todos. Editar perfil, "Mi plan" (propietario), idioma y cerrar sesión |
-| Planes | `plans` | `prop_planes_propietario` | Propietario |
+| Planes | `plans` | `prop_planes_propietario` | Propietario. Básico, Pro y Max con selector mensual/anual; muestra la suscripción vigente y lleva a la selección de propiedades |
 | Selección de propiedades del plan | `plans/properties` | Sin mockup | Propietario. Marca y desmarca `is_managed`, hasta el límite del plan |
-| Checkout | `checkout` | `prop_checkout` | Propietario. El pago va por la API; la pasarela está por definir |
+| Checkout | `checkout?planId=` | `prop_checkout` | Propietario. Plan, propiedades adicionales (solo Max), método y total. "Pagar" llama a `POST /checkout` de la API; la pasarela está por definir |
 
 ## Acceso de pago
 
@@ -207,7 +210,8 @@ Contratos, pagos, tickets, bitácora y gestores **solo se escriben** en propieda
 
 ## Diferencias con los mockups
 
-- **Planes**: los mockups comparan "Básico gratuito vs Pro". Los planes reales son Básico, Pro y Max, todos de pago y por cantidad de propiedades (ver el README raíz). Publicar es gratis y no es un plan.
+- **Planes**: los mockups comparan "Básico gratuito vs Pro". Los planes reales son Básico, Pro y Max, todos de pago y por cantidad de propiedades (ver el README raíz). Publicar es gratis y no es un plan. Como todos incluyen lo mismo, las tarjetas solo difieren en precio y propiedades; la lista de lo incluido va una vez, abajo. Se omitió "ver las reseñas que otros propietarios dejaron sobre un inquilino": las reseñas no dependen del plan.
+- **Checkout**: sin los campos de tarjeta (número, vencimiento, CVV y nombre). Los captura la pasarela, nunca la app ni la API. "Se renueva automáticamente" tampoco se muestra: no hay cobro recurrente; el plan cubre un período y se renueva pagando de nuevo.
 - **Planes del inquilino** (`prop_planes_inquilino`): **descartado**. El inquilino no paga nada por ahora, así que no tiene pantallas de planes ni de checkout.
 - **Registro**: el selector de rol debe incluir **gestor**, además de inquilino y propietario. Hay dos mockups de registro; el vigente es el de `4. Login/`.
 - **Ubicación en el formulario de propiedad**: el mapa para fijar el punto exacto queda oculto hasta que exista la búsqueda con mapa. Lo demás del formulario se mantiene.

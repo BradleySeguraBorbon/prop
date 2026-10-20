@@ -23,6 +23,49 @@
     },
     "emailPlaceholder": "tu@correo.com"
   },
+  "forgot": {
+    "title": "Recuperar contraseña",
+    "heading": "¿Olvidaste tu contraseña?",
+    "subtitle": "Te enviaremos un enlace para crear una nueva",
+    "submit": "Enviar enlace",
+    "sent": {
+      "title": "Revisa tu correo",
+      "body": "Si existe una cuenta con {{email}}, te enviamos un enlace para crear una nueva contraseña."
+    },
+    "errors": {
+      "rateLimited": "Pediste demasiados enlaces. Espera unos minutos e inténtalo de nuevo."
+    }
+  },
+  "reset": {
+    "title": "Nueva contraseña",
+    "heading": "Crea tu nueva contraseña",
+    "subtitle": "Úsala para iniciar sesión desde ahora",
+    "password": "Nueva contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "submit": "Guardar contraseña",
+    "cancel": "Cancelar",
+    "checking": "Verificando el enlace…",
+    "invalid": {
+      "title": "Enlace no válido",
+      "body": "El enlace venció o ya se usó. Solicita uno nuevo.",
+      "action": "Solicitar otro enlace"
+    },
+    "errors": {
+      "samePassword": "La nueva contraseña debe ser distinta de la actual"
+    }
+  },
+  "confirm": {
+    "title": "Cuenta confirmada",
+    "checking": "Confirmando tu cuenta…",
+    "signedIn": {
+      "body": "Tu cuenta quedó lista. Ya puedes entrar a Prop.",
+      "action": "Entrar a Prop"
+    },
+    "login": {
+      "body": "Tu cuenta quedó lista. Inicia sesión con tu correo y contraseña.",
+      "action": "Iniciar sesión"
+    }
+  },
   "register": {
     "title": "Crear cuenta",
     "roleQuestion": "¿Qué quieres hacer en Prop?",

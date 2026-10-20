@@ -1,0 +1,86 @@
+{
+  "plans": {
+    "title": "Planes",
+    "heading": "Elige tu plan",
+    "current": "Estás en el plan {{plan}}",
+    "currentUntil": "Estás en el plan {{plan}} · vence el {{date}}",
+    "currentGrace": "Tu plan {{plan}} venció el {{date}}. Renuévalo para seguir gestionando.",
+    "none": "Aún no tienes un plan. Publicar es gratis; el plan activa contratos, pagos y tickets.",
+    "loadError": "No pudimos cargar los planes",
+    "period": {
+      "monthly": "Mensual",
+      "yearly": "Anual"
+    },
+    "perMonth": "/mes",
+    "perYear": "/año",
+    "units_one": "{{count}} propiedad gestionada",
+    "units_other": "Hasta {{count}} propiedades gestionadas",
+    "extraUnit": "Más propiedades por {{price}} {{period}} cada una",
+    "savings": "Ahorras {{amount}} al año",
+    "recommended": "Recomendado",
+    "currentBadge": "Plan actual",
+    "choose": "Elegir {{plan}}",
+    "renew": "Renovar",
+    "names": {
+      "basic": "Básico",
+      "pro": "Pro",
+      "max": "Max"
+    },
+    "includes": {
+      "title": "Todos los planes incluyen",
+      "contracts": "Gestionar contratos dentro de la app",
+      "payments": "Seguimiento y bitácora de pagos, con historial completo",
+      "tickets": "Tickets de mantenimiento: el inquilino los usa gratis y tú los cubres",
+      "managers": "Invitar gestores a tus propiedades"
+    },
+    "free": "Publicar propiedades y recibir contactos es gratis y no depende del plan.",
+    "managed": {
+      "title": "Propiedades gestionadas",
+      "count": "{{used}} de {{limit}}",
+      "action": "Elegir propiedades"
+    }
+  },
+  "managed": {
+    "title": "Propiedades del plan",
+    "intro": "Elige las propiedades que gestionas con tu plan: solo en ellas puedes crear contratos, pagos y tickets.",
+    "count": "{{used}} de {{limit}} gestionadas",
+    "limitReached": "Llegaste al límite de tu plan. Desmarca una propiedad o cambia a un plan con más espacio.",
+    "noPlan": "Necesitas un plan vigente para gestionar propiedades.",
+    "seePlans": "Ver planes",
+    "empty": {
+      "title": "Aún no tienes propiedades",
+      "message": "Publica una propiedad para poder incluirla en tu plan."
+    },
+    "loadError": "No pudimos cargar tus propiedades"
+  },
+  "checkout": {
+    "title": "Confirmar pago",
+    "plan": "Plan {{plan}}",
+    "change": "Cambiar",
+    "period": {
+      "monthly": "Pago mensual · cubre {{days}} días",
+      "yearly": "Pago anual · cubre {{days}} días"
+    },
+    "extras": {
+      "label": "Propiedades adicionales",
+      "value_one": "{{count}} adicional",
+      "value_other": "{{count}} adicionales",
+      "hint": "{{price}} cada una, además del plan"
+    },
+    "method": {
+      "title": "Método de pago",
+      "tarjeta": "Tarjeta de crédito o débito",
+      "sinpe_movil": "SINPE Móvil"
+    },
+    "gatewayNote": "Ingresarás los datos de pago en la ventana segura de la pasarela. Prop no los guarda.",
+    "summary": {
+      "plan": "Plan {{plan}}",
+      "extras": "{{count}} × {{price}}",
+      "total": "Total a pagar hoy"
+    },
+    "pay": "Pagar {{amount}}",
+    "secure": "Pago procesado de forma segura",
+    "notFound": "No encontramos ese plan",
+    "loadError": "No pudimos cargar el pago"
+  }
+}

@@ -154,13 +154,26 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 
 ## Planes (rama `feat/plans`)
 
-- [ ] **Etapa 25 — Planes y selección de propiedades.** Planes `plans` (Básico, Pro y Max) y `plans/properties`, que marca y desmarca `is_managed` hasta el límite del plan (sin mockup). Conecta "Planes" y "Mi plan" de Ajustes.
-- [ ] **Etapa 26 — Checkout** `checkout`: el pago va por la API; la pasarela está por definir.
+- [x] **Etapa 25 — Planes y selección de propiedades.**
+  - `plans` (mockup `prop_planes_propietario` adaptado): Básico, Pro y Max con selector mensual/anual, el ahorro del plan anual, la suscripción vigente (o en gracia) y el acceso a la selección. Todos los planes incluyen lo mismo; solo cambia cuántas propiedades cubren.
+  - `plans/properties` (sin mockup): marca y desmarca `is_managed` con el contador del plan; sin plan o con el cupo lleno solo se puede desmarcar. La base valida el límite (`PLAN_UNIT_LIMIT`, `PLAN_REQUIRED`).
+  - Conecta "Planes" del inicio del propietario, "Mi plan" de Ajustes y el aviso `InactivePlanNotice` (solo para el propietario).
+- [ ] **Etapa 26 — Checkout** `checkout` (mockup `prop_checkout`): la estructura está lista; falta la pasarela.
+  - [x] Pantalla: plan y período, propiedades adicionales (Stepper, solo Max), método (tarjeta o SINPE Móvil) y total. Sin campos de tarjeta: los captura la pasarela.
+  - [x] Migración `plan_checkout`: `create_checkout` (calcula el monto y registra la transacción pendiente) y `complete_checkout` (solo `service_role`; crea o renueva la suscripción, idempotente).
+  - [x] API: `POST /checkout`, `POST /webhooks/payments` (secreto compartido, provisional) y la interfaz `PaymentGateway`. Hoy responde `PAYMENT_GATEWAY_UNAVAILABLE`.
+  - [ ] Elegir la pasarela: implementar `PaymentGateway`, verificar su firma en el webhook, definir el regreso a la app tras pagar y probar el flujo completo. Pendiente de decidir: prorrateo al cambiar de plan y renovación automática.
 
 ## Recuperar contraseña y deep links (rama `feat/password-recovery`)
 
-- [ ] **Etapa 27 — Recuperar contraseña:** deep link de la app, pantalla de nueva contraseña y "¿Olvidaste tu contraseña?" visible en el login.
-- [ ] **Etapa 28 — Enlace de confirmación de correo:** hoy abre la "Site URL" de Supabase en el navegador (la cuenta sí queda confirmada). Con el deep link de la etapa 27, hacer que abra la app.
+- [x] **Etapa 27 — Recuperar contraseña** (sin mockup).
+  - "¿Olvidaste tu contraseña?" en el login lleva a `(auth)/forgot-password`: pide el correo y muestra "Revisa tu correo" exista o no la cuenta.
+  - El enlace abre `prop://reset-password?code=…` (`reset-password`, ruta fuera de los guards de sesión, porque canjear el código crea una sesión). Se canjea con PKCE (`flowType: pkce` en el cliente de Supabase), se guarda la contraseña y la sesión queda iniciada. "Cancelar" cierra la sesión de recuperación. Un enlace vencido o usado muestra "Enlace no válido" y permite pedir otro.
+  - **Configuración manual:** agregar `prop://reset-password` a los Redirect URLs de Supabase (Authentication > URL Configuration).
+- [x] **Etapa 28 — Enlace de confirmación de correo** (sin mockup).
+  - El registro envía `emailRedirectTo` y el enlace abre `prop://confirm-email?code=…` (`confirm-email`, ruta fuera de los guards de sesión). El código se canjea con PKCE, que reutiliza `exchangeOnce` de la etapa 27: muestra "Cuenta confirmada" y entra a la app.
+  - Si el canje falla (enlace abierto en otro dispositivo, vencido o usado), la cuenta igual quedó confirmada: muestra "Cuenta confirmada" y lleva al login.
+  - **Configuración manual:** agregar `prop://confirm-email` a los Redirect URLs de Supabase (Authentication > URL Configuration), o `prop://**` para cubrir ambos enlaces.
 
 ## Google OAuth (rama `feat/google-oauth`)
 
@@ -169,6 +182,11 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 ## Búsqueda con IA (rama `feat/ai-search`)
 
 - [ ] **Etapa 30 — Búsqueda con IA y geocodificación (API).** La API interpreta un texto libre ("cuarto para 2 cerca de la UNA") y lo convierte en filtros de `search_properties`; la geocodificación (Nominatim, gratis y sin clave) convierte lugares en coordenadas y llena la dirección del pin del formulario. Proveedor de IA por elegir.
+
+## Pendientes antes de producción
+
+- **SMTP propio en Supabase.** El correo integrado permite muy pocos envíos por hora para todo el proyecto (confirmación de registro y recuperar contraseña comparten el cupo), y al pasarlo la app muestra "pediste demasiados enlaces". Ya hay un SMTP configurado (Authentication > Emails > SMTP Settings) con una cuenta personal/académica, solo para desarrollo y pruebas. Antes de producción, cambiarlo por una cuenta que no sea de uso personal ni académico (por ejemplo un dominio propio del proyecto) y revisar Authentication > Rate Limits.
+- **`KeyboardAvoidingView` y safe area.** Revisar todas las pantallas y modales con campos de texto: que el teclado no tape los campos ni los botones (`KeyboardAvoidingView`) y que el contenido respete la safe area (notch, barra de estado y barra de navegación del sistema) en Android e iOS.
 
 ## Decisiones tomadas
 
