@@ -46,15 +46,20 @@ function SplashScreenController() {
 
 // Sin sesión solo existe (auth); con sesión, solo (tabs). Al cambiar la sesión,
 // Expo Router redirige solo y borra el historial del grupo que quedó protegido.
+// Una cuenta nueva de Google ve solo complete-profile hasta elegir su rol.
 function RootNavigator() {
-  const { session } = useAuth();
+  const { session, profile } = useAuth();
+  const needsProfile = !!session && profile?.role_selected === false;
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={!session}>
         <Stack.Screen name="(auth)" />
       </Stack.Protected>
-      <Stack.Protected guard={!!session}>
+      <Stack.Protected guard={needsProfile}>
+        <Stack.Screen name="complete-profile" />
+      </Stack.Protected>
+      <Stack.Protected guard={!!session && !needsProfile}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="properties" />
         <Stack.Screen name="contracts" />

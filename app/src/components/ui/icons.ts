@@ -7,6 +7,7 @@ export { default as IconAlertCircle } from '@tabler/icons-react-native/IconAlert
 export { default as IconArrowLeft } from '@tabler/icons-react-native/IconArrowLeft';
 export { default as IconArrowRight } from '@tabler/icons-react-native/IconArrowRight';
 export { default as IconBell } from '@tabler/icons-react-native/IconBell';
+export { default as IconBrandGoogle } from '@tabler/icons-react-native/IconBrandGoogle';
 export { default as IconBrandWhatsapp } from '@tabler/icons-react-native/IconBrandWhatsapp';
 export { default as IconBriefcase } from '@tabler/icons-react-native/IconBriefcase';
 export { default as IconBuilding } from '@tabler/icons-react-native/IconBuilding';

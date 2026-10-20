@@ -177,7 +177,13 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 
 ## Google OAuth (rama `feat/google-oauth`)
 
-- [ ] **Etapa 29 — Inicio con Google:** sobre el development build de la etapa 11, botón de Google visible, elección de rol en el primer inicio y la función `set_initial_role`.
+- [x] **Etapa 29 — Inicio con Google** (migración `google_initial_role`).
+  - Selector de cuentas nativo con `@react-native-google-signin/google-signin`; el `idToken` se canjea con `signInWithIdToken`. Requiere recompilar el development build. Cerrar sesión también olvida la cuenta de Google.
+  - Botón y divisor en login y registro (`GoogleButton`). Una cuenta nueva de Google queda con `users.role_selected = false` y los guards la llevan a `complete-profile`: rol, nombre, apellido (precargados de Google) y teléfono, guardados una sola vez con `set_initial_role` (`ROLE_ALREADY_SET` si ya estaba completo). Comparte `ProfileFields` y `profileSchema` con el registro.
+  - **Configuración manual** (sin facturación):
+    - Google Cloud: pantalla de consentimiento "External" (en Testing, con usuarios de prueba), cliente OAuth **Web** y cliente **Android** con `com.prop.app` y el SHA-1 del keystore (`cd android && ./gradlew signingReport`; el de release necesitará el suyo).
+    - Supabase > Authentication > Providers > Google: client ID y secreto del cliente Web, con "Skip nonce check" activado.
+    - `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` en `app/.env`.
 
 ## Búsqueda con IA (rama `feat/ai-search`)
 
@@ -192,6 +198,7 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 
 - Registro con confirmación de correo.
 - Google queda fuera de Foundation.
+- Google usa el selector de cuentas nativo (no el navegador): mejor experiencia en móvil, a cambio de recompilar y registrar el SHA-1.
 - Textos en `es`, con tuteo, y en `en`.
 - Los accesos rápidos del inicio son genéricos y reemplazables: los de los mockups son solo una referencia inicial.
 - Agenda (inicio del gestor) se descarta; en su lugar va un acceso a Tickets.

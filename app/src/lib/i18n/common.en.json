@@ -107,7 +107,8 @@
     "REVIEW_WINDOW_CLOSED": "The time to review this contract is over.",
     "UNAUTHORIZED": "Your session expired. Please sign in again.",
     "VALIDATION_FAILED": "Check the information and try again.",
-    "NOT_FOUND": "We couldn't find what you're looking for."
+    "NOT_FOUND": "We couldn't find what you're looking for.",
+    "ROLE_ALREADY_SET": "Your profile is already complete."
   },
   "rating": {
     "label": "{{value}} of {{max}} stars",
