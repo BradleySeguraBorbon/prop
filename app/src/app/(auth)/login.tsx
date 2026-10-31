@@ -5,13 +5,13 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { Button, Header, Screen, Text, TextField } from '@/components/ui';
+import { GoogleButton } from '@/features/auth/components/GoogleButton';
 import { useLogin } from '@/features/auth/hooks/useLogin';
 import { loginSchema, type LoginForm } from '@/features/auth/schemas';
 import { useFieldError } from '@/lib/forms';
 import { useTheme } from '@/theme';
 
 // Inicio de sesión (mockup 4. Login/prop_login).
-// Google llega en su propia etapa (ver docs/roadmap-app.md).
 export default function Login() {
   const { t } = useTranslation('auth');
   const { colors } = useTheme();
@@ -96,6 +96,8 @@ export default function Login() {
       ) : null}
 
       <Button label={t('login.submit')} loading={isSubmitting} onPress={handleSubmit(login)} style={styles.submit} />
+
+      <GoogleButton dividerLabel={t('login.orContinueWith')} label={t('login.google')} />
 
       <Text variant="body" color={colors.text.secondary} style={styles.footer}>
         {t('login.noAccount')}{' '}

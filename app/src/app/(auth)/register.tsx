@@ -1,32 +1,20 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { router } from 'expo-router';
-import { Controller, useForm, useWatch } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import {
-  Button,
-  Checkbox,
-  Header,
-  IconBuilding,
-  IconSearch,
-  IconTool,
-  Screen,
-  SegmentedControl,
-  Text,
-  TextField,
-} from '@/components/ui';
+import { Button, Checkbox, Header, Screen, Text, TextField } from '@/components/ui';
 import { CheckEmail } from '@/features/auth/components/CheckEmail';
+import { GoogleButton } from '@/features/auth/components/GoogleButton';
 import { LegalText } from '@/features/auth/components/LegalText';
+import { PhoneField, ProfileFields } from '@/features/auth/components/ProfileFields';
 import { useRegister } from '@/features/auth/hooks/useRegister';
-import { PASSWORD_MIN, REGISTER_ROLES, registerSchema, type RegisterForm } from '@/features/auth/schemas';
+import { PASSWORD_MIN, registerSchema, type RegisterForm } from '@/features/auth/schemas';
 import { useFieldError } from '@/lib/forms';
 import { useTheme } from '@/theme';
 
-const ROLE_ICONS = { inquilino: IconSearch, propietario: IconBuilding, gestor: IconTool };
-
 // Registro (mockup 4. Login/prop_registro), con gestor como tercer rol.
-// Google llega en su propia etapa (ver docs/roadmap-app.md).
 export default function Register() {
   const { t } = useTranslation('auth');
   const { colors } = useTheme();
@@ -51,7 +39,6 @@ export default function Register() {
     },
   });
 
-  const role = useWatch({ control, name: 'role' });
   const header = <Header title={t('register.title')} fallbackHref="/welcome" />;
 
   if (sentTo) {
@@ -64,66 +51,7 @@ export default function Register() {
 
   return (
     <Screen surface="card" scroll header={header} style={styles.content}>
-      <View style={styles.group}>
-        <Text variant="bodySmall" weight="medium" color={colors.text.secondary}>
-          {t('register.roleQuestion')}
-        </Text>
-        <Controller
-          control={control}
-          name="role"
-          render={({ field: { onChange, value } }) => (
-            <SegmentedControl
-              options={REGISTER_ROLES.map((option) => ({
-                value: option,
-                label: t(`roles.${option}`, { ns: 'common' }),
-                icon: ROLE_ICONS[option],
-              }))}
-              value={value}
-              onChange={onChange}
-            />
-          )}
-        />
-        <Text variant="bodySmall" color={colors.text.secondary}>
-          {t(`register.roleHelp.${role}`)}
-        </Text>
-      </View>
-
-      <View style={styles.row}>
-        <View style={styles.half}>
-          <Controller
-            control={control}
-            name="name"
-            render={({ field: { onChange, onBlur, value } }) => (
-              <TextField
-                label={t('register.name')}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                autoComplete="given-name"
-                textContentType="givenName"
-                error={fieldError(errors.name?.message)}
-              />
-            )}
-          />
-        </View>
-        <View style={styles.half}>
-          <Controller
-            control={control}
-            name="lastName"
-            render={({ field: { onChange, onBlur, value } }) => (
-              <TextField
-                label={t('register.lastName')}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                autoComplete="family-name"
-                textContentType="familyName"
-                error={fieldError(errors.lastName?.message)}
-              />
-            )}
-          />
-        </View>
-      </View>
+      <ProfileFields control={control} />
 
       <Controller
         control={control}
@@ -144,25 +72,7 @@ export default function Register() {
         )}
       />
 
-      <Controller
-        control={control}
-        name="phone"
-        render={({ field: { onChange, onBlur, value } }) => (
-          <TextField
-            label={t('register.phone')}
-            prefix={t('register.phonePrefix')}
-            placeholder={t('register.phonePlaceholder')}
-            value={value}
-            onChangeText={onChange}
-            onBlur={onBlur}
-            keyboardType="phone-pad"
-            autoComplete="tel"
-            textContentType="telephoneNumber"
-            maxLength={9}
-            error={fieldError(errors.phone?.message)}
-          />
-        )}
-      />
+      <PhoneField control={control} />
 
       <Controller
         control={control}
@@ -228,6 +138,8 @@ export default function Register() {
 
       <Button label={t('register.submit')} loading={isSubmitting} onPress={handleSubmit(register)} />
 
+      <GoogleButton dividerLabel={t('register.orRegisterWith')} label={t('register.google')} />
+
       <Text variant="body" color={colors.text.secondary} style={styles.footer}>
         {t('register.haveAccount')}{' '}
         <Text
@@ -246,8 +158,5 @@ export default function Register() {
 
 const styles = StyleSheet.create({
   content: { gap: 16 },
-  group: { gap: 8 },
-  row: { flexDirection: 'row', gap: 12 },
-  half: { flex: 1 },
   footer: { textAlign: 'center', marginTop: 4 },
 });

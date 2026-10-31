@@ -94,7 +94,7 @@ Convenciones de componentes:
   - Hoy los implementa MapLibre con los mapas de OpenFreeMap, sin clave ni costo. El estilo se puede cambiar con `EXPO_PUBLIC_MAP_STYLE_URL`.
   - ESLint impide importar la librería fuera de `components/ui/map/`. Para pasar a Google Maps se reescribe solo esa carpeta con la misma interfaz.
   - Los movimientos del mapa llegan por `onViewportChange` (centro, zoom y bordes visibles), y la cámara se mueve por ref (`moveTo` y `fitBounds`).
-- **Sesión:** `useAuth()` de `features/auth/AuthProvider` devuelve `session` y `profile`, con el rol. Los guards de `src/app/_layout.tsx` redirigen solos al entrar o salir; ninguna pantalla navega manualmente tras el login.
+- **Sesión:** `useAuth()` de `features/auth/AuthProvider` devuelve `session` y `profile`, con el rol. Los guards de `src/app/_layout.tsx` redirigen solos al entrar o salir; ninguna pantalla navega manualmente tras el login. Una cuenta nueva de Google (`profile.role_selected = false`) solo ve `complete-profile` hasta completar su perfil.
 
 ## Idiomas (i18n)
 
@@ -140,12 +140,13 @@ Permisos: `contrato`, `pagos` y `tickets` son los del subrol del gestor. El prop
 
 | Pantalla | Ruta | Mockup | Quién |
 |---|---|---|---|
-| Bienvenida (splash) | `(auth)/welcome` | `4. Login/prop_splash` | Sin sesión |
+| Bienvenida (splash) | `(auth)/welcome` | `4. Login/prop_splash` | Sin sesión. Iniciar sesión, crear cuenta o Google (este último no está en el mockup) |
 | Inicio de sesión | `(auth)/login` | `4. Login/prop_login` | Sin sesión. Correo o Google |
 | Registro | `(auth)/register` | `4. Login/prop_registro` | Sin sesión. Rol: inquilino, propietario o gestor |
 | Recuperar contraseña | `(auth)/forgot-password` | Sin mockup | Sin sesión. Pide el correo y envía el enlace; siempre responde "revisa tu correo" |
 | Nueva contraseña | `reset-password` | Sin mockup | Se abre con el enlace del correo (`prop://reset-password?code=…`). Ruta fuera de los guards de sesión: canjear el código crea una sesión de recuperación |
 | Cuenta confirmada | `confirm-email` | Sin mockup | Se abre con el enlace del correo de registro (`prop://confirm-email?code=…`). Ruta fuera de los guards de sesión. Si el canje funciona, entra a la app; si falla (otro dispositivo, enlace vencido o usado), la cuenta igual quedó confirmada y lleva al login |
+| Completar perfil | `complete-profile` | Sin mockup: el de `4. Login/prop_registro` sin correo ni contraseña | Cuenta de Google sin rol elegido (`role_selected = false`). Rol, nombre, apellido (precargados de Google) y teléfono, con `set_initial_role`. Comparte `ProfileFields` con el registro |
 | Inicio | `(tabs)/index` | `0. Global/Home/*` (4 variantes) | Todos. Variante por rol y por contrato activo. El inquilino sin contrato ve arriba su solicitud de contrato más reciente (y un enlace a las demás, en Notificaciones) |
 | Notificaciones | `(tabs)/notifications` | `0. Global/prop_notificaciones` | Todos. Las de los últimos 7 días, en hoy y esta semana; tocar una la marca leída y abre su pantalla. Las invitaciones a gestionar se responden ahí. La pestaña, los inicios y la campana del panel muestran las no leídas |
 

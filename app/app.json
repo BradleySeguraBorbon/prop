@@ -45,7 +45,8 @@
           "style": "dark",
           "enforceContrast": false
         }
-      ]
+      ],
+      "@react-native-google-signin/google-signin"
     ],
     "experiments": {
       "typedRoutes": true,

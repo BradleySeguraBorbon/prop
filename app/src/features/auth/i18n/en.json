@@ -14,7 +14,7 @@
     "forgotPassword": "Forgot your password?",
     "submit": "Sign in",
     "orContinueWith": "or continue with",
-    "google": "Continue with Google",
+    "google": "Google",
     "noAccount": "Don't have an account?",
     "createAccount": "Create account",
     "errors": {
@@ -84,7 +84,7 @@
     "acceptTerms": "I accept the <terms>Terms and Conditions</terms> and the <privacy>Privacy Policy</privacy>",
     "submit": "Create account",
     "orRegisterWith": "or sign up with",
-    "google": "Continue with Google",
+    "google": "Google",
     "haveAccount": "Already have an account?",
     "signIn": "Sign in",
     "checkEmail": {
@@ -99,5 +99,10 @@
     "phonePlaceholder": "8888 8888",
     "passwordPlaceholder": "At least 8 characters",
     "confirmPasswordPlaceholder": "Repeat your password"
+  },
+  "completeProfile": {
+    "title": "Complete your profile",
+    "subtitle": "One more step to start using Prop.",
+    "submit": "Continue"
   }
 }

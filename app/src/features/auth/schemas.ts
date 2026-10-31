@@ -17,13 +17,17 @@ export const loginSchema = z.object({
   password: z.string().min(1, 'validation.required'),
 });
 
-export const registerSchema = z
-  .object({
-    role: z.enum(REGISTER_ROLES),
-    name: requiredText,
-    lastName: requiredText,
+// Datos del perfil: los pide el registro y, tras entrar con Google, completar el perfil
+export const profileSchema = z.object({
+  role: z.enum(REGISTER_ROLES),
+  name: requiredText,
+  lastName: requiredText,
+  phone: phoneSchema,
+});
+
+export const registerSchema = profileSchema
+  .extend({
     email,
-    phone: phoneSchema,
     password: z.string().min(PASSWORD_MIN, 'validation.passwordMin'),
     confirmPassword: z.string(),
     acceptTerms: z.boolean().refine((value) => value, 'validation.acceptTerms'),
@@ -46,6 +50,7 @@ export const resetPasswordSchema = z
   });
 
 export type LoginForm = z.infer<typeof loginSchema>;
-export type RegisterForm = z.infer<typeof registerSchema>;
+export type ProfileForm = z.infer<typeof profileSchema>;
+export type RegisterForm =z.infer<typeof registerSchema>;
 export type ForgotPasswordForm = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordForm = z.infer<typeof resetPasswordSchema>;

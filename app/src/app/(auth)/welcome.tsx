@@ -5,10 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { Button, IconHome, Screen, Text } from '@/components/ui';
+import { GoogleButton } from '@/features/auth/components/GoogleButton';
 import { LegalText } from '@/features/auth/components/LegalText';
 import { fontSizes, fonts, useStyles, useTheme, type Theme } from '@/theme';
 
-// Bienvenida (mockup 4. Login/prop_splash): marca y accesos a iniciar sesión o crear cuenta
+// Bienvenida (mockup 4. Login/prop_splash): marca y accesos a iniciar sesión, crear cuenta o Google
 export default function Welcome() {
   const { t } = useTranslation('auth');
   const { colors, statusBar } = useTheme();
@@ -40,6 +41,7 @@ export default function Welcome() {
       <View style={styles.actions}>
         <Button label={t('welcome.signIn')} variant="onBrand" onPress={() => router.push('/login')} />
         <Button label={t('welcome.createAccount')} variant="onBrandSubtle" onPress={() => router.push('/register')} />
+        <GoogleButton dividerLabel={t('login.orContinueWith')} label={t('login.google')} tone="onBrand" />
         <LegalText
           i18nKey="welcome.legal"
           color={colors.brand[100]}

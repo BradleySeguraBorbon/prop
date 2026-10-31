@@ -998,6 +998,7 @@ export type Database = {
           phone: string | null
           profile_photo: string | null
           role: Database["public"]["Enums"]["user_role"]
+          role_selected: boolean
         }
         Insert: {
           created_at?: string
@@ -1007,6 +1008,7 @@ export type Database = {
           phone?: string | null
           profile_photo?: string | null
           role: Database["public"]["Enums"]["user_role"]
+          role_selected?: boolean
         }
         Update: {
           created_at?: string
@@ -1016,6 +1018,7 @@ export type Database = {
           phone?: string | null
           profile_photo?: string | null
           role?: Database["public"]["Enums"]["user_role"]
+          role_selected?: boolean
         }
         Relationships: []
       }
@@ -1161,6 +1164,15 @@ export type Database = {
           total_count: number
           type: Database["public"]["Enums"]["property_type"]
         }[]
+      }
+      set_initial_role: {
+        Args: {
+          p_last_name: string
+          p_name: string
+          p_phone: string
+          p_role: Database["public"]["Enums"]["user_role"]
+        }
+        Returns: undefined
       }
       ticket_assignees: {
         Args: { p_contract_id: string }

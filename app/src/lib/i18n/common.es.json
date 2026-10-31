@@ -107,7 +107,8 @@
     "REVIEW_WINDOW_CLOSED": "El plazo para reseñar este contrato ya terminó.",
     "UNAUTHORIZED": "Tu sesión expiró. Inicia sesión de nuevo.",
     "VALIDATION_FAILED": "Revisa los datos e inténtalo de nuevo.",
-    "NOT_FOUND": "No encontramos lo que buscas."
+    "NOT_FOUND": "No encontramos lo que buscas.",
+    "ROLE_ALREADY_SET": "Tu perfil ya está completo."
   },
   "rating": {
     "label": "{{value}} de {{max}} estrellas",
