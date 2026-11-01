@@ -33,7 +33,7 @@ La API escucha en `0.0.0.0`, así que el teléfono (o el emulador) la alcanza po
 Todas con usuario. La API solo interpreta y geocodifica; la búsqueda de propiedades la sigue haciendo la app contra Supabase con `search_properties`.
 
 - `POST /search/ai` `{ text }`: Gemini convierte el texto libre en tipo, precio, capacidad y lugar. Si el lugar es una provincia, cantón o distrito del catálogo, responde `filters.zone` (provincia → distrito); si no, lo geocodifica y responde `filters.bounds`, un cuadro de 2 km alrededor. `placeFound: false` si el lugar no apareció. Límite de 10 por minuto por usuario.
-- `GET /geocode/search?q=` (lugar → coordenadas) y `GET /geocode/reverse?lat=&lng=` (coordenadas → dirección, que el formulario de publicar usa como sugerencia). Nominatim, limitado a Costa Rica, con 1 consulta por segundo, caché en memoria y `User-Agent` propio, como pide su política de uso.
+- `GET /geocode/search?q=` (lugar → coordenadas) y `GET /geocode/reverse?lat=&lng=` (coordenadas → dirección, que el formulario de publicar usa como sugerencia al marcar el pin). Nominatim, limitado a Costa Rica, con 1 consulta por segundo, caché en memoria y `User-Agent` propio, como pide su política de uso.
 - Errores nuevos: `AI_UNAVAILABLE`, `AI_QUOTA_EXCEEDED`, `AI_INVALID_RESPONSE`, `GEOCODING_UNAVAILABLE` y `RATE_LIMITED`.
 - El proveedor está detrás de `AiProvider` (`lib/ai/`). Gemini reintenta cuando responde 503 (saturado) y el último intento usa `AI_FALLBACK_MODEL`. Variables en `.env.example`.
 - Si la API responde `AI_UNAVAILABLE`, la causa queda en la consola de la API (modelo inexistente, clave inválida, red).

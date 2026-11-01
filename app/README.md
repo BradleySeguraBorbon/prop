@@ -166,7 +166,7 @@ Contacto con el propietario: la app no tiene chat. El modal lista los canales di
 |---|---|---|---|
 | Panel de propiedades | `(tabs)/properties` | `prop_panel_propiedades`, `prop_panel_propiedades_gestor` | Propietario: las suyas. Gestor: las asignadas, y arriba sus invitaciones pendientes para aceptar o rechazar |
 | Detalle (gestión) | `properties/[id]` | `prop_detalle_propiedad_propietario` | Dueño y gestores. Misma ruta que el detalle público, con otra variante |
-| Publicar propiedad | `properties/new` | `prop_publicar_propiedad_formulario` | Propietario. Gratis, sin plan. Provincia, cantón y distrito salen del catálogo `admin_divisions`. Al marcar el pin, si la dirección está vacía se sugiere la del mapa (`/geocode/reverse`); nunca pisa lo escrito |
+| Publicar propiedad | `properties/new` | `prop_publicar_propiedad_formulario` | Propietario. Gratis, sin plan. Provincia, cantón y distrito salen del catálogo `admin_divisions`. El mapa va primero en Ubicación (distinto del mockup): al marcar el pin, si la dirección está vacía se sugiere la del mapa (`/geocode/reverse`); nunca pisa lo escrito |
 | Editar propiedad | `properties/[id]/edit` | `prop_editar_propiedad` | Solo el dueño |
 | Administrar gestores | `properties/[id]/managers` | `prop_gestores_propiedad` + modal `prop_modal_asignar_gestor_propiedad` | Solo el dueño. Invitación por correo con `find_user_by_email` |
 

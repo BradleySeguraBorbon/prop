@@ -121,7 +121,7 @@
       "change": "Cambiar ubicación en mapa",
       "set": "Punto marcado en el mapa",
       "remove": "Quitar",
-      "hint": "Fija el punto exacto en el mapa. Si dejaste la dirección vacía, la sugerimos a partir del punto; revísala. No cambia la provincia, cantón ni distrito.",
+      "hint": "Marca el punto exacto. Si la dirección de abajo está vacía, la sugerimos a partir del punto; revísala. Provincia, cantón y distrito se eligen a mano.",
       "title": "Ubicación en el mapa",
       "instructions": "Mueve el mapa hasta que el pin quede sobre la propiedad.",
       "confirm": "Usar esta ubicación"

@@ -41,14 +41,15 @@ export function PropertyForm({ defaultValues, submitLabel, publication, error, o
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(propertySchema), defaultValues });
 
-  // Al marcar el punto, si la dirección está vacía se sugiere la del mapa. Si ya hay texto, o la
-  // consulta falla, no se toca nada: la dirección es opcional y el propietario la puede escribir.
+  // El mapa va primero en la ubicación: al marcar el punto, si la dirección está vacía se sugiere
+  // la del mapa. Si ya hay texto, o la consulta falla, no se toca nada: la dirección es opcional
+  // y el propietario la puede escribir o corregir.
   async function suggestAddress({ latitude, longitude }: LatLng) {
     if (getValues('addressLine').trim()) return;
     try {
       const address = await fetchSuggestedAddress(latitude, longitude);
       // Mientras esperaba, pudo escribir la suya
-      if (address && !getValues('addressLine').trim()) setValue('addressLine', address.slice(0, 300));
+      if (address && !getValues('addressLine').trim()) setValue('addressLine', address.slice(0, 300), { shouldDirty: true });
     } catch {
       // Sin sugerencia: el campo queda como estaba
     }
@@ -152,6 +153,19 @@ export function PropertyForm({ defaultValues, submitLabel, publication, error, o
         </Text>
         <Controller
           control={control}
+          name="coordinate"
+          render={({ field: { value, onChange } }) => (
+            <LocationPickerField
+              value={value}
+              onChange={(coordinate) => {
+                onChange(coordinate);
+                if (coordinate) suggestAddress(coordinate);
+              }}
+            />
+          )}
+        />
+        <Controller
+          control={control}
           name="divisions"
           render={({ field: { value, onChange } }) => (
             <LocationFields
@@ -176,19 +190,6 @@ export function PropertyForm({ defaultValues, submitLabel, publication, error, o
               numberOfLines={2}
               maxLength={300}
               style={styles.multiline}
-            />
-          )}
-        />
-        <Controller
-          control={control}
-          name="coordinate"
-          render={({ field: { value, onChange } }) => (
-            <LocationPickerField
-              value={value}
-              onChange={(coordinate) => {
-                onChange(coordinate);
-                if (coordinate) suggestAddress(coordinate);
-              }}
             />
           )}
         />

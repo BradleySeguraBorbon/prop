@@ -28,8 +28,8 @@ const PIN_SIZE = 40;
 
 /**
  * "Seleccionar ubicación en mapa" (mockup prop_publicar_propiedad_formulario).
- * Solo fija el punto exacto: no cambia la provincia, el cantón ni el distrito. Si la dirección
- * escrita está vacía, el formulario la sugiere a partir del punto (ver PropertyForm).
+ * Solo fija el punto exacto: no cambia la provincia, el cantón ni el distrito. Va primero en la
+ * ubicación porque PropertyForm sugiere la dirección a partir del punto si está vacía.
  */
 export function LocationPickerField({ value, onChange }: LocationPickerFieldProps) {
   const { t } = useTranslation('properties');
