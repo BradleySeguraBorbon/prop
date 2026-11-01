@@ -1,7 +1,8 @@
 import type { MapBounds } from '@/components/ui';
+import { apiFetch } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 
-import { zoneDivision, type SearchFilters } from './search';
+import { zoneDivision, type AiSearchResponse, type SearchFilters } from './search';
 
 /**
  * Detalle público: una propiedad publicada con sus fotos, ubicación y dueño.
@@ -46,16 +47,18 @@ type SearchParams = {
 
 /** Propiedades publicadas que cumplen los filtros (función search_properties) */
 export async function searchProperties({ filters, bounds, limit }: SearchParams) {
+  // En el mapa mandan los bordes visibles; en la lista, la zona alrededor del lugar buscado con IA
+  const box = bounds ?? filters.area?.bounds;
   const { data, error } = await supabase.rpc('search_properties', {
     p_division_id: zoneDivision(filters.zone)?.id,
     p_min_price: filters.minPrice ?? undefined,
     p_max_price: filters.maxPrice ?? undefined,
     p_types: filters.type ? [filters.type] : undefined,
     p_min_capacity: filters.minCapacity ?? undefined,
-    p_north: bounds?.north,
-    p_south: bounds?.south,
-    p_east: bounds?.east,
-    p_west: bounds?.west,
+    p_north: box?.north,
+    p_south: box?.south,
+    p_east: box?.east,
+    p_west: box?.west,
     p_limit: limit,
   });
 
@@ -64,6 +67,11 @@ export async function searchProperties({ filters, bounds, limit }: SearchParams)
 }
 
 export type SearchResult = Awaited<ReturnType<typeof searchProperties>>['results'][number];
+
+/** La API interpreta un texto libre y devuelve los filtros; la búsqueda en sí sigue yendo a Supabase */
+export function interpretSearch(text: string) {
+  return apiFetch<AiSearchResponse>('/search/ai', { method: 'POST', body: { text } });
+}
 
 // ---------------------------------------------------------------------
 // Guardados

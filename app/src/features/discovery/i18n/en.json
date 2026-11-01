@@ -30,7 +30,18 @@
       "withFilters": "No property matches these filters. Try different ones."
     }
   },
+  "ai": {
+    "toggle": "Search with AI",
+    "label": "Describe what you're looking for",
+    "placeholder": "E.g. room for 2 near UNA",
+    "submit": "Search",
+    "placeNotFound": "We couldn't find the place you mentioned, so we searched without it."
+  },
   "filters": {
+    "area": {
+      "label": "Near {{name}}",
+      "remove": "Remove the near {{name}} filter"
+    },
     "apply": "Apply",
     "clear": "Clear",
     "clearAll": "Clear filters",

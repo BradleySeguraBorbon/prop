@@ -3,12 +3,13 @@ import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, ChipSelect, Stepper, SwitchRow, Text, TextField } from '@/components/ui';
+import { Button, ChipSelect, Stepper, SwitchRow, Text, TextField, type LatLng } from '@/components/ui';
 import { useFieldError } from '@/lib/forms';
 import { useTheme } from '@/theme';
 
 import { DEFAULT_COUNTRY } from '../divisions';
 import { CAPACITY_MAX, CAPACITY_MIN, PROPERTY_TYPES, propertySchema, type PropertyForm as FormValues } from '../schemas';
+import { fetchSuggestedAddress } from '../geocoding';
 import { LocationFields } from './LocationFields';
 import { LocationPickerField } from './LocationPickerField';
 import { PhotoPicker } from './PhotoPicker';
@@ -35,8 +36,23 @@ export function PropertyForm({ defaultValues, submitLabel, publication, error, o
   const {
     control,
     handleSubmit,
+    getValues,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(propertySchema), defaultValues });
+
+  // Al marcar el punto, si la dirección está vacía se sugiere la del mapa. Si ya hay texto, o la
+  // consulta falla, no se toca nada: la dirección es opcional y el propietario la puede escribir.
+  async function suggestAddress({ latitude, longitude }: LatLng) {
+    if (getValues('addressLine').trim()) return;
+    try {
+      const address = await fetchSuggestedAddress(latitude, longitude);
+      // Mientras esperaba, pudo escribir la suya
+      if (address && !getValues('addressLine').trim()) setValue('addressLine', address.slice(0, 300));
+    } catch {
+      // Sin sugerencia: el campo queda como estaba
+    }
+  }
 
   return (
     <View style={styles.form}>
@@ -166,7 +182,15 @@ export function PropertyForm({ defaultValues, submitLabel, publication, error, o
         <Controller
           control={control}
           name="coordinate"
-          render={({ field: { value, onChange } }) => <LocationPickerField value={value} onChange={onChange} />}
+          render={({ field: { value, onChange } }) => (
+            <LocationPickerField
+              value={value}
+              onChange={(coordinate) => {
+                onChange(coordinate);
+                if (coordinate) suggestAddress(coordinate);
+              }}
+            />
+          )}
         />
       </View>
 

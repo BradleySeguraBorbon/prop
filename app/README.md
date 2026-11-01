@@ -154,7 +154,7 @@ Permisos: `contrato`, `pagos` y `tickets` son los del subrol del gestor. El prop
 
 | Pantalla | Ruta | Mockup | Quién |
 |---|---|---|---|
-| Búsqueda (lista y mapa) | `search` | `prop_busqueda`, `prop_busqueda_mapa` | Inquilino. Una pantalla con un selector entre lista y mapa; `?view=map` abre en el mapa. Filtros y mapa usan `search_properties`. La búsqueda con IA queda pendiente |
+| Búsqueda (lista y mapa) | `search` | `prop_busqueda`, `prop_busqueda_mapa` | Inquilino. Una pantalla con un selector entre lista y mapa; `?view=map` abre en el mapa. Filtros y mapa usan `search_properties`. Un botón con destellos junto a los chips despliega la búsqueda con IA (sin mockup): la API interpreta el texto y los filtros reemplazan a los actuales; "cerca de un lugar" agrega un chip removible con radio de 2 km. Requiere sesión |
 | Detalle de propiedad | `properties/[id]` | `prop_detalle_propiedad` | Cualquiera, para propiedades publicadas. "Contactar propietario" abre un modal con los canales de contacto (ver abajo) |
 | Guardados | `(tabs)/saved` | `prop_lista_favoritos` | Inquilino |
 
@@ -166,7 +166,7 @@ Contacto con el propietario: la app no tiene chat. El modal lista los canales di
 |---|---|---|---|
 | Panel de propiedades | `(tabs)/properties` | `prop_panel_propiedades`, `prop_panel_propiedades_gestor` | Propietario: las suyas. Gestor: las asignadas, y arriba sus invitaciones pendientes para aceptar o rechazar |
 | Detalle (gestión) | `properties/[id]` | `prop_detalle_propiedad_propietario` | Dueño y gestores. Misma ruta que el detalle público, con otra variante |
-| Publicar propiedad | `properties/new` | `prop_publicar_propiedad_formulario` | Propietario. Gratis, sin plan. Provincia, cantón y distrito salen del catálogo `admin_divisions` |
+| Publicar propiedad | `properties/new` | `prop_publicar_propiedad_formulario` | Propietario. Gratis, sin plan. Provincia, cantón y distrito salen del catálogo `admin_divisions`. Al marcar el pin, si la dirección está vacía se sugiere la del mapa (`/geocode/reverse`); nunca pisa lo escrito |
 | Editar propiedad | `properties/[id]/edit` | `prop_editar_propiedad` | Solo el dueño |
 | Administrar gestores | `properties/[id]/managers` | `prop_gestores_propiedad` + modal `prop_modal_asignar_gestor_propiedad` | Solo el dueño. Invitación por correo con `find_user_by_email` |
 

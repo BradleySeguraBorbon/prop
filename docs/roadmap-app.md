@@ -187,7 +187,12 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 
 ## Búsqueda con IA (rama `feat/ai-search`)
 
-- [ ] **Etapa 30 — Búsqueda con IA y geocodificación (API).** La API interpreta un texto libre ("cuarto para 2 cerca de la UNA") y lo convierte en filtros de `search_properties`; la geocodificación (Nominatim, gratis y sin clave) convierte lugares en coordenadas y llena la dirección del pin del formulario. Proveedor de IA por elegir.
+- [x] **Etapa 30 — Búsqueda con IA y geocodificación (API)** (sin mockup).
+  - `search`: un botón con destellos junto a los chips despliega una barra de texto. La API (`POST /search/ai`) interpreta el texto ("cuarto para 2 cerca de la UNA, máximo 150 mil") y los filtros resultantes **reemplazan** a los actuales; la consulta sigue yendo directo a Supabase.
+  - Un lugar que es provincia, cantón o distrito llena el chip de zona. Cualquier otro sitio se geocodifica y filtra por 2 km a su alrededor: aparece el chip removible "Cerca de …" y el mapa se centra ahí. Si el lugar no se encuentra, un aviso y se busca sin él. El filtro de tipo admite uno solo: si el texto pide varios, no se filtra por tipo.
+  - Proveedor: **Gemini** (Google AI Studio, plan gratuito) detrás de la interfaz `AiProvider`. Reintenta si responde 503 y usa un modelo de respaldo. Variables y notas en `api/.env.example` y `api/README.md`.
+  - `properties/new` y editar: al confirmar el pin del mapa, si la dirección escrita está vacía se sugiere la del punto (`GET /geocode/reverse`, Nominatim). No toca provincia, cantón ni distrito y nunca pisa lo que el propietario escribió.
+  - Requiere sesión: sin ella el botón de la búsqueda con IA responde con el error genérico (pendiente decidir si se oculta o se abre con límite por IP).
 
 ## Pendientes antes de producción
 
@@ -211,4 +216,6 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
   - El proveedor queda aislado en `components/ui/map/`, para poder cambiar a Google Maps si después hay facturación.
   - MapLibre no funciona en Expo Go, así que se adelanta el development build.
 - Google OAuth (etapa 29) no necesita cuenta de facturación: la pantalla de consentimiento y los client IDs de OAuth son gratis.
-- La búsqueda con IA y la geocodificación van juntas, en la API, en la etapa 30 (rama `feat/ai-search`). Descubrimiento no usa la API: filtros y mapa van directo a Supabase con `search_properties`.
+- La búsqueda con IA y la geocodificación van juntas, en la API, en la etapa 30 (rama `feat/ai-search`). Descubrimiento no usa la API: filtros y mapa van directo a Supabase con `search_properties`; la API solo interpreta el texto.
+- La IA es Gemini en su plan gratuito, porque es gratis, entiende bien el español y devuelve JSON con esquema. En el plan gratuito Google puede usar los prompts para mejorar sus productos: aquí son búsquedas de alquiler sin datos personales. Los límites y los modelos cambian seguido, por eso el proveedor va detrás de `AiProvider` y el modelo, el respaldo y el razonamiento son variables de entorno.
+- "Cerca de un lugar" usa un radio fijo de 2 km. La dirección del pin es solo una sugerencia editable: Nominatim devuelve el objeto más cercano, que no siempre es la calle exacta, y sus nombres no coinciden de forma fiable con el catálogo `admin_divisions`.

@@ -59,6 +59,12 @@ export function SearchMap({ filters, results, onBoundsChange }: SearchMapProps) 
     };
   }, [zoneId]);
 
+  // Un lugar de la búsqueda con IA centra el mapa en su zona, haya o no resultados en ella
+  const area = filters.area;
+  useEffect(() => {
+    if (area) mapRef.current?.fitBounds(area.bounds);
+  }, [area]);
+
   function selectFromMarker(id: string) {
     setSelectedId(id);
     const index = located.findIndex((result) => result.id === id);
