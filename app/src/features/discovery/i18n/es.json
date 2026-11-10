@@ -30,7 +30,18 @@
       "withFilters": "Ninguna propiedad cumple estos filtros. Prueba con otros."
     }
   },
+  "ai": {
+    "toggle": "Buscar con IA",
+    "label": "Describe lo que buscas",
+    "placeholder": "Ej. cuarto para 2 cerca de la UNA",
+    "submit": "Buscar",
+    "placeNotFound": "No encontramos el lugar que mencionaste, así que buscamos sin él."
+  },
   "filters": {
+    "area": {
+      "label": "Cerca de {{name}}",
+      "remove": "Quitar el filtro cerca de {{name}}"
+    },
     "apply": "Aplicar",
     "clear": "Limpiar",
     "clearAll": "Limpiar filtros",

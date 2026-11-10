@@ -121,7 +121,7 @@
       "change": "Change location on map",
       "set": "Point set on the map",
       "remove": "Remove",
-      "hint": "This only sets the exact point on the map. It doesn't change the province, canton, district or address written above.",
+      "hint": "Mark the exact point. If the address below is empty, we suggest one from the point; please check it. Province, canton and district are chosen manually.",
       "title": "Location on the map",
       "instructions": "Move the map until the pin sits on the property.",
       "confirm": "Use this location"

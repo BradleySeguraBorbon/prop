@@ -28,6 +28,16 @@ La API escucha en `0.0.0.0`, así que el teléfono (o el emulador) la alcanza po
 - `POST /webhooks/payments` (sin usuario): la pasarela avisa el resultado; usa `SUPABASE_SECRET_KEY` y verifica el encabezado `x-webhook-secret` contra `PAYMENT_WEBHOOK_SECRET`. Es una verificación provisional: al elegir la pasarela se cambia por su firma.
 - Mientras no haya pasarela, ambas responden `PAYMENT_GATEWAY_UNAVAILABLE` (503). Para conectar una: implementar `PaymentGateway` en `lib/payments/` y devolverla desde `getGateway()`.
 
+## Búsqueda con IA y geocodificación (etapa 30)
+
+Todas con usuario. La API solo interpreta y geocodifica; la búsqueda de propiedades la sigue haciendo la app contra Supabase con `search_properties`.
+
+- `POST /search/ai` `{ text }`: Gemini convierte el texto libre en tipo, precio, capacidad y lugar. Si el lugar es una provincia, cantón o distrito del catálogo, responde `filters.zone` (provincia → distrito); si no, lo geocodifica y responde `filters.bounds`, un cuadro de 2 km alrededor. `placeFound: false` si el lugar no apareció. Límite de 10 por minuto por usuario.
+- `GET /geocode/search?q=` (lugar → coordenadas) y `GET /geocode/reverse?lat=&lng=` (coordenadas → dirección, que el formulario de publicar usa como sugerencia al marcar el pin). Nominatim, limitado a Costa Rica, con 1 consulta por segundo, caché en memoria y `User-Agent` propio, como pide su política de uso.
+- Errores nuevos: `AI_UNAVAILABLE`, `AI_QUOTA_EXCEEDED`, `AI_INVALID_RESPONSE`, `GEOCODING_UNAVAILABLE` y `RATE_LIMITED`.
+- El proveedor está detrás de `AiProvider` (`lib/ai/`). Gemini reintenta cuando responde 503 (saturado) y el último intento usa `AI_FALLBACK_MODEL`. Variables en `.env.example`.
+- Si la API responde `AI_UNAVAILABLE`, la causa queda en la consola de la API (modelo inexistente, clave inválida, red).
+
 ## Estructura
 
 ```
@@ -37,7 +47,10 @@ src/
   env.ts               variables de entorno validadas con zod; sin ellas no arranca
   lib/supabase.ts      supabaseAuth (verifica tokens), supabaseForRequest(jwt) y supabaseAdmin() (solo el webhook)
   lib/payments/        PaymentGateway: la interfaz que implementará la pasarela elegida
+  lib/ai/              AiProvider (interfaz), su implementación con Gemini y el esquema de lo que se extrae del texto
+  lib/geocoding.ts     Nominatim: lugar → coordenadas, coordenadas → dirección y el cuadro alrededor de un punto
   middleware/
+    rate-limit.ts      límite por usuario en memoria (cuida la cuota gratuita de la IA)
     auth.ts            requireAuth: deja userId y supabase en res.locals
     validate.ts        validate('body' | 'query' | 'params', schema)
     errors.ts          ApiError(code, status, detail), fromDbError y el manejador de errores

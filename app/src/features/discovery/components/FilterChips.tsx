@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
 
-import { IconChevronDown, Text } from '@/components/ui';
+import { IconChevronDown, IconX, Text } from '@/components/ui';
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
 import { isFilterActive, type FilterKey, type SearchFilters } from '../search';
@@ -11,10 +11,12 @@ const KEYS: FilterKey[] = ['zone', 'price', 'type', 'capacity'];
 type FilterChipsProps = {
   filters: SearchFilters;
   onOpen: (key: FilterKey) => void;
+  /** Quita la zona alrededor de un lugar (búsqueda con IA) */
+  onClearArea: () => void;
 };
 
 // Chips de filtro (mockup prop_busqueda): el que tiene un valor elegido va en color de marca
-export function FilterChips({ filters, onOpen }: FilterChipsProps) {
+export function FilterChips({ filters, onOpen, onClearArea }: FilterChipsProps) {
   const { t } = useTranslation('discovery');
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
@@ -39,6 +41,19 @@ export function FilterChips({ filters, onOpen }: FilterChipsProps) {
           </Pressable>
         );
       })}
+      {filters.area ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('filters.area.remove', { name: filters.area.name })}
+          onPress={onClearArea}
+          style={({ pressed }) => [styles.chip, styles.active, pressed && styles.pressed]}
+        >
+          <Text variant="bodySmall" weight="medium" color={colors.text.onBrand}>
+            {t('filters.area.label', { name: filters.area.name })}
+          </Text>
+          <IconX size={14} color={colors.text.onBrand} />
+        </Pressable>
+      ) : null}
     </ScrollView>
   );
 }

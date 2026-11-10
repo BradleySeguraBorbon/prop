@@ -18,6 +18,8 @@ export type SearchFilters = {
   maxPrice: number | null;
   type: PropertyType | null;
   minCapacity: number | null;
+  /** Zona alrededor de un lugar ("cerca de la UNA"); solo la pone la búsqueda con IA */
+  area: { name: string; bounds: MapBounds } | null;
 };
 
 export const EMPTY_FILTERS: SearchFilters = {
@@ -26,7 +28,39 @@ export const EMPTY_FILTERS: SearchFilters = {
   maxPrice: null,
   type: null,
   minCapacity: null,
+  area: null,
 };
+
+/** Respuesta de POST /search/ai de la API */
+export type AiSearchResponse = {
+  filters: {
+    zone: Division[];
+    types?: PropertyType[];
+    minPrice?: number;
+    maxPrice?: number;
+    minCapacity?: number;
+    bounds?: MapBounds;
+  };
+  place?: { name: string };
+  /** false: el texto mencionaba un lugar que no se encontró */
+  placeFound: boolean;
+};
+
+/**
+ * Filtros de la app a partir de la respuesta de la IA. Reemplazan a los anteriores.
+ * El filtro de tipo admite uno solo: si el texto pidió varios, no se filtra por tipo.
+ */
+export function filtersFromAi({ filters, place }: AiSearchResponse): SearchFilters {
+  return {
+    zone: EMPTY_FILTERS.zone.map((_, level) => filters.zone[level] ?? null),
+    minPrice: filters.minPrice ?? null,
+    maxPrice: filters.maxPrice ?? null,
+    type: filters.types?.length === 1 ? filters.types[0] : null,
+    minCapacity: filters.minCapacity ?? null,
+    // El nombre completo de Nominatim es una dirección entera: el chip usa solo el primer tramo
+    area: filters.bounds && place ? { name: place.name.split(',')[0].trim(), bounds: filters.bounds } : null,
+  };
+}
 
 /** División más específica elegida, o null si no hay zona */
 export function zoneDivision(zone: SearchFilters['zone']): Division | null {
@@ -68,5 +102,5 @@ export function boundsAround(points: { latitude: number; longitude: number }[]):
 
 /** ¿Hay algún filtro elegido? */
 export function hasActiveFilters(filters: SearchFilters): boolean {
-  return (['zone', 'price', 'type', 'capacity'] as const).some((key) => isFilterActive(filters, key));
+  return filters.area !== null || (['zone', 'price', 'type', 'capacity'] as const).some((key) => isFilterActive(filters, key));
 }
