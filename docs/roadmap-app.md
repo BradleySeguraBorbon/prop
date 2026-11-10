@@ -199,6 +199,7 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 Entrega final: 13/11/2026. Las etapas van en orden. **(Claude)** es código o documentación; **(Manual)** se hace en dashboards, cuentas o la terminal.
 
 - [ ] **Etapa 31 — Identidad visual (Claude).** Logo reemplazable: una sola fuente y todo lo demás se genera de ella.
+  - **Nombre:** "Prop" es el nombre en clave del proyecto (repo, código, servicios como Render y Supabase, `slug`, esquema `prop://`). El nombre comercial se decide junto con el logo y solo cambia lo que ve el usuario: `name` en `app.json` y una clave `appName` de i18n que interpolan los textos que hoy dicen "Prop". El paquete `com.prop.app` solo se cambia antes de publicar en Google Play (después ya no se puede).
   - Fuente única en `app/assets/brand/`: `logo.svg` (a color) y `logo-mono.svg` (silueta de un color, para el ícono monocromo de Android y el splash).
   - `npm run icons` (script `app/scripts/generate-icons.mjs`, con `sharp` como dependencia de desarrollo) genera desde esos SVG `icon`, el ícono adaptable de Android (fondo, frente y monocromo), el splash y el favicon en `assets/images/`. Los colores de fondo salen de la marca del tema.
   - Componente `Logo` en `components/ui` (con `react-native-svg`), que usa la bienvenida en lugar de `IconHome`.
@@ -210,7 +211,7 @@ Entrega final: 13/11/2026. Las etapas van en orden. **(Claude)** es código o do
   - [x] (Manual) Probar en local: agregar a `api/.env` `SUPABASE_SECRET_KEY` (Supabase > Project Settings > API Keys > Secret key) y `PAYMENT_GATEWAY=demo`, correr `npm run dev` y comprar un plan desde Checkout con `propietario@prop.test`. Debe volver a Planes con el plan activo.
 - [ ] **Etapa 33 — Despliegue.**
   - [ ] **API en Render.**
-    - [ ] (Claude) `npm start` funciona sin `.env` (`--env-file-if-exists`).
+    - [x] (Claude) `npm start` funciona sin `.env` (`--env-file-if-exists`).
     - (Manual) En [render.com](https://render.com): New > Web Service > conectar el repo de GitHub.
       - Root Directory `api`, Runtime Node, Build `npm ci && npm run build`, Start `npm start`, Instance Free.
       - Variables: las de `api/.env.example` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `AI_API_KEY`, `AI_MODEL`, `AI_FALLBACK_MODEL`, `AI_THINKING_LEVEL`), más `PAYMENT_GATEWAY=demo` y `NODE_VERSION=24`. `PORT` lo pone Render.
