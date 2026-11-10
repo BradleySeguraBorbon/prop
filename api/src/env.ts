@@ -7,6 +7,8 @@ const schema = z.object({
   // Solo para el webhook de pagos, donde no hay usuario. Opcionales hasta elegir la pasarela
   SUPABASE_SECRET_KEY: z.string().min(1).optional(),
   PAYMENT_WEBHOOK_SECRET: z.string().min(1).optional(),
+  // "demo" aprueba los pagos sin cobrar (requiere SUPABASE_SECRET_KEY). Sin valor, el checkout no está disponible
+  PAYMENT_GATEWAY: z.enum(['demo']).optional(),
   // Clave de Google AI Studio (plan gratuito) para la búsqueda con IA. Sin ella responde AI_UNAVAILABLE
   AI_API_KEY: z.string().min(1).optional(),
   // Alias que apunta al Flash vigente; se puede fijar un modelo concreto

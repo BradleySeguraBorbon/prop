@@ -158,11 +158,11 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
   - `plans` (mockup `prop_planes_propietario` adaptado): Básico, Pro y Max con selector mensual/anual, el ahorro del plan anual, la suscripción vigente (o en gracia) y el acceso a la selección. Todos los planes incluyen lo mismo; solo cambia cuántas propiedades cubren.
   - `plans/properties` (sin mockup): marca y desmarca `is_managed` con el contador del plan; sin plan o con el cupo lleno solo se puede desmarcar. La base valida el límite (`PLAN_UNIT_LIMIT`, `PLAN_REQUIRED`).
   - Conecta "Planes" del inicio del propietario, "Mi plan" de Ajustes y el aviso `InactivePlanNotice` (solo para el propietario).
-- [ ] **Etapa 26 — Checkout** `checkout` (mockup `prop_checkout`): la estructura está lista; falta la pasarela.
+- [x] **Etapa 26 — Checkout** `checkout` (mockup `prop_checkout`): completo con la pasarela demo (etapa 32); la pasarela real queda como trabajo futuro.
   - [x] Pantalla: plan y período, propiedades adicionales (Stepper, solo Max), método (tarjeta o SINPE Móvil) y total. Sin campos de tarjeta: los captura la pasarela.
   - [x] Migración `plan_checkout`: `create_checkout` (calcula el monto y registra la transacción pendiente) y `complete_checkout` (solo `service_role`; crea o renueva la suscripción, idempotente).
   - [x] API: `POST /checkout`, `POST /webhooks/payments` (secreto compartido, provisional) y la interfaz `PaymentGateway`. Hoy responde `PAYMENT_GATEWAY_UNAVAILABLE`.
-  - [ ] Elegir la pasarela: implementar `PaymentGateway`, verificar su firma en el webhook, definir el regreso a la app tras pagar y probar el flujo completo. Pendiente de decidir: prorrateo al cambiar de plan y renovación automática.
+  - [ ] Trabajo futuro — elegir la pasarela real: implementar `PaymentGateway`, verificar su firma en el webhook, definir el regreso a la app tras pagar y probar el flujo completo. Pendiente de decidir: prorrateo al cambiar de plan y renovación automática.
 
 ## Recuperar contraseña y deep links (rama `feat/password-recovery`)
 
@@ -205,9 +205,9 @@ Entrega final: 13/11/2026. Las etapas van en orden. **(Claude)** es código o do
   - El ícono de iOS pasa a `icon.png` (se borra `assets/expo.icon`, que es de Expo).
   - **Cambiar el logo después:** reemplazar los dos SVG, `npm run icons` y recompilar (los íconos y el splash son nativos).
   - [ ] (Manual) Elegir el logo. Propuestas en `docs/brand/proposals/` (`preview.png` las compara sobre fondo de marca, blanco y claro).
-- [ ] **Etapa 32 — Pasarela demo.**
-  - [ ] (Claude) `demoGateway` en `api/src/lib/payments/demo.ts`, activa con `PAYMENT_GATEWAY=demo`: aprueba el pago con `complete_checkout` (secret key) y devuelve `prop://plans`. La app, al recibir un enlace propio, vuelve a Planes con `router.dismissTo` en lugar de abrir un navegador. Cierra la etapa 26; la pasarela real queda como trabajo futuro (otra implementación de `PaymentGateway`).
-  - [ ] (Manual) Probar en local: agregar a `api/.env` `SUPABASE_SECRET_KEY` (Supabase > Project Settings > API Keys > Secret key) y `PAYMENT_GATEWAY=demo`, correr `npm run dev` y comprar un plan desde Checkout con `propietario@prop.test`. Debe volver a Planes con el plan activo.
+- [x] **Etapa 32 — Pasarela demo.**
+  - [x] (Claude) `demoGateway` en `api/src/lib/payments/demo.ts`, activa con `PAYMENT_GATEWAY=demo`: aprueba el pago con `complete_checkout` (secret key) y devuelve `prop://plans`. La app, al recibir un enlace propio, vuelve a Planes con `router.dismissTo` en lugar de abrir un navegador. Cierra la etapa 26; la pasarela real queda como trabajo futuro (otra implementación de `PaymentGateway`).
+  - [x] (Manual) Probar en local: agregar a `api/.env` `SUPABASE_SECRET_KEY` (Supabase > Project Settings > API Keys > Secret key) y `PAYMENT_GATEWAY=demo`, correr `npm run dev` y comprar un plan desde Checkout con `propietario@prop.test`. Debe volver a Planes con el plan activo.
 - [ ] **Etapa 33 — Despliegue.**
   - [ ] **API en Render.**
     - [ ] (Claude) `npm start` funciona sin `.env` (`--env-file-if-exists`).
