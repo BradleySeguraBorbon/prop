@@ -210,10 +210,10 @@ Entrega final: 13/11/2026. Las etapas van en orden. **(Claude)** es código o do
   - [x] (Claude) `demoGateway` en `api/src/lib/payments/demo.ts`, activa con `PAYMENT_GATEWAY=demo`: aprueba el pago con `complete_checkout` (secret key) y devuelve `prop://plans`. La app, al recibir un enlace propio, vuelve a Planes con `router.dismissTo` en lugar de abrir un navegador. Cierra la etapa 26; la pasarela real queda como trabajo futuro (otra implementación de `PaymentGateway`).
   - [x] (Manual) Probar en local: agregar a `api/.env` `SUPABASE_SECRET_KEY` (Supabase > Project Settings > API Keys > Secret key) y `PAYMENT_GATEWAY=demo`, correr `npm run dev` y comprar un plan desde Checkout con `propietario@prop.test`. Debe volver a Planes con el plan activo.
 - [ ] **Etapa 33 — Despliegue.**
-  - [ ] **API en Render.**
+  - [x] **API en Render.**
     - [x] (Claude) `npm start` funciona sin `.env` (`--env-file-if-exists`).
-    - (Manual) En [render.com](https://render.com): New > Web Service > conectar el repo de GitHub.
-      - Root Directory `api`, Runtime Node, Build `npm ci && npm run build`, Start `npm start`, Instance Free.
+    - [x] (Manual) En [render.com](https://render.com): New > Web Service > conectar el repo de GitHub.
+      - Root Directory `api`, Runtime Node, Build `npm ci && npm run build`, Start `npm start`, Instance Free, Health Check Path `/health`. Si el repo no aparece: GitHub > Settings > Applications > Render > Configure y darle acceso a `prop`.
       - Variables: las de `api/.env.example` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `AI_API_KEY`, `AI_MODEL`, `AI_FALLBACK_MODEL`, `AI_THINKING_LEVEL`), más `PAYMENT_GATEWAY=demo` y `NODE_VERSION=24`. `PORT` lo pone Render.
       - Rama: `feat/release-1.0` mientras se prueba; `main` al final.
       - Probar `https://<servicio>.onrender.com/health`. En el plan gratuito se duerme tras 15 min sin uso: el primer request tarda cerca de un minuto.
