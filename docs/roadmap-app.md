@@ -194,6 +194,42 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
   - `properties/new` y editar: "Seleccionar ubicación en mapa" va **primero** en la sección Ubicación (el mockup lo tenía al final, cuando la dirección ya suele estar escrita). Al confirmar el pin, si la dirección está vacía se sugiere la del punto (`GET /geocode/reverse`, Nominatim); nunca pisa lo escrito y provincia, cantón y distrito se eligen a mano.
   - Requiere sesión: sin ella el botón de la búsqueda con IA responde con el error genérico (pendiente decidir si se oculta o se abre con límite por IP).
 
+## Versión 1.0 (rama `feat/release-1.0`)
+
+Entrega final: 13/11/2026. Las etapas van en orden. **(Claude)** es código o documentación; **(Manual)** se hace en dashboards, cuentas o la terminal.
+
+- [ ] **Etapa 31 — Identidad visual (Claude).** Logo reemplazable: una sola fuente y todo lo demás se genera de ella.
+  - Fuente única en `app/assets/brand/`: `logo.svg` (a color) y `logo-mono.svg` (silueta de un color, para el ícono monocromo de Android y el splash).
+  - `npm run icons` (script `app/scripts/generate-icons.mjs`, con `sharp` como dependencia de desarrollo) genera desde esos SVG `icon`, el ícono adaptable de Android (fondo, frente y monocromo), el splash y el favicon en `assets/images/`. Los colores de fondo salen de la marca del tema.
+  - Componente `Logo` en `components/ui` (con `react-native-svg`), que usa la bienvenida en lugar de `IconHome`.
+  - El ícono de iOS pasa a `icon.png` (se borra `assets/expo.icon`, que es de Expo).
+  - **Cambiar el logo después:** reemplazar los dos SVG, `npm run icons` y recompilar (los íconos y el splash son nativos).
+  - [ ] (Manual) Elegir el logo. Propuestas en `docs/brand/proposals/` (`preview.png` las compara sobre fondo de marca, blanco y claro).
+- [ ] **Etapa 32 — Pasarela demo.**
+  - [ ] (Claude) `demoGateway` en `api/src/lib/payments/demo.ts`, activa con `PAYMENT_GATEWAY=demo`: aprueba el pago con `complete_checkout` (secret key) y devuelve `prop://plans`. La app, al recibir un enlace propio, vuelve a Planes con `router.dismissTo` en lugar de abrir un navegador. Cierra la etapa 26; la pasarela real queda como trabajo futuro (otra implementación de `PaymentGateway`).
+  - [ ] (Manual) Probar en local: agregar a `api/.env` `SUPABASE_SECRET_KEY` (Supabase > Project Settings > API Keys > Secret key) y `PAYMENT_GATEWAY=demo`, correr `npm run dev` y comprar un plan desde Checkout con `propietario@prop.test`. Debe volver a Planes con el plan activo.
+- [ ] **Etapa 33 — Despliegue.**
+  - [ ] **API en Render.**
+    - [ ] (Claude) `npm start` funciona sin `.env` (`--env-file-if-exists`).
+    - (Manual) En [render.com](https://render.com): New > Web Service > conectar el repo de GitHub.
+      - Root Directory `api`, Runtime Node, Build `npm ci && npm run build`, Start `npm start`, Instance Free.
+      - Variables: las de `api/.env.example` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `AI_API_KEY`, `AI_MODEL`, `AI_FALLBACK_MODEL`, `AI_THINKING_LEVEL`), más `PAYMENT_GATEWAY=demo` y `NODE_VERSION=24`. `PORT` lo pone Render.
+      - Rama: `feat/release-1.0` mientras se prueba; `main` al final.
+      - Probar `https://<servicio>.onrender.com/health`. En el plan gratuito se duerme tras 15 min sin uso: el primer request tarda cerca de un minuto.
+  - [ ] **App con EAS.**
+    - (Claude) `app/eas.json` con los perfiles `development`, `preview` (APK) y `production` (AAB), y las `EXPO_PUBLIC_*` con la URL de Render.
+    - (Manual) Dentro de `app/`: `npx eas-cli@latest login` (cuenta de Expo), `npx eas-cli build:configure` (agrega el `projectId` a `app.json`) y `npx eas-cli build -p android --profile preview`. El APK se descarga del enlace o el QR que da al terminar.
+    - (Manual) Google Sign-In en el APK: `npx eas-cli credentials -p android` muestra el SHA-1 del keystore de EAS. En Google Cloud > Credentials, crear otro cliente OAuth **Android** con `com.prop.app` y ese SHA-1.
+- [ ] **Etapa 34 — Pruebas y documentación.**
+  - [ ] (Manual; Claude corrige lo que falle) Prueba en el APK: ícono, splash y bienvenida; login con correo y con Google; búsqueda con IA y sugerencia de dirección; checkout demo hasta ver el plan activo; tickets con fotos; teclado y safe area en cada pantalla con campos (pendiente de abajo).
+  - [ ] (Claude) README raíz, de la app y de la API, y este roadmap, al estado de la v1.0.
+- [ ] **Etapa 35 — Entrega final (Manual).**
+  - [ ] **Modelo de datos:** actualizar el diagrama de Draw.io del segundo avance, hecho con 38 migraciones (hoy 43). Faltan, entre otros, `users.role_selected`, `contracts.ended_at` y `review_deadline`, `tickets.number`, `notifications.code` y `data`, y `transactions.plan_id` y `extra_units`. La fuente de verdad es `supabase/migrations/` (o `app/src/types/database.ts`).
+  - [ ] **Documento del proyecto:** propuesta desarrollada (segundo avance más lo terminado), el modelo de datos y las situaciones del desarrollo (mapas, teclado en Android, proveedor de IA, pasarela).
+  - [ ] **Manual técnico:** a partir de los README (arquitectura, RLS, instalación, despliegue).
+  - [ ] **Manual de usuario:** por rol (propietario, gestor, inquilino), con capturas del APK.
+  - [ ] **Defensa:** APK instalado, datos de prueba (`seed_test_data.sql` y `seed_home_scenario.sql`) y la API despierta antes de empezar. Mostrar los criterios de la propuesta: registro, proceso, salidas (indicadores de pagos, WhatsApp, Google, mapas), análisis e IA.
+
 ## Pendientes antes de producción
 
 - **SMTP propio en Supabase.** El correo integrado permite muy pocos envíos por hora para todo el proyecto (confirmación de registro y recuperar contraseña comparten el cupo), y al pasarlo la app muestra "pediste demasiados enlaces". Ya hay un SMTP configurado (Authentication > Emails > SMTP Settings) con una cuenta personal/académica, solo para desarrollo y pruebas. Antes de producción, cambiarlo por una cuenta que no sea de uso personal ni académico (por ejemplo un dominio propio del proyecto) y revisar Authentication > Rate Limits.
