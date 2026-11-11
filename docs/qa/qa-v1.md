@@ -60,7 +60,6 @@ Funciona, pero mal: datos, navegación, teclado, safe area.
 Textos, espaciados, detalles visuales.
 
 - [ ] **QA-20 — Splash › Contraste del logo** (todos): en el splash nativo, el logo va en blanco sobre el fondo de marca y el techo inferior (50 % de opacidad) casi no se distingue. *Decidido:* el logo no cambia; el splash usa la misma solución de la bienvenida: el logo de color de marca sobre un círculo blanco. Se genera en `npm run icons` (`splash-icon.png`) y requiere `npx expo prebuild` y recompilar.
-- [ ] **QA-36 — Bienvenida › Frase de la app** (sin sesión): no mencionaba la gestión. *Decidido: opción A*, separando a quién va cada parte para que no parezca que un mismo usuario hace ambas: "Encuentra tu próximo alquiler o, si eres propietario, gestiona contratos, pagos y mantenimiento en un solo lugar". *(por verificar)*
 
 **Resueltos**
 
@@ -83,6 +82,7 @@ Textos, espaciados, detalles visuales.
 - [x] **QA-34 — Inicio › Botones de la tarjeta del alquiler** (inquilino con contrato): "Ver contrato" se partía en dos líneas; los botones pasan a "Contrato" y "Pagos".
 - [x] **QA-35 — Pagos › "Fecha en que pagaste" cortado** (inquilino): la etiqueta pasa a "Fecha de pago".
 - [x] **QA-18 — Búsqueda › Búsqueda por texto y limpiar filtros** (buscador): la búsqueda por texto (IA) queda siempre a la vista sobre los filtros, sin botón para abrirla, y el chip "Limpiar filtros" (visible con algún filtro activo) vuelve al estado inicial: sin filtros, texto vacío y, en el mapa, todo el país.
+- [x] **QA-36 — Bienvenida › Frase de la app** (sin sesión): no mencionaba la gestión. Ahora: "Gestiona y da seguimiento a tu alquiler, todo en un solo lugar" (sirve a inquilinos y propietarios).
 
 ## Descartado
 
