@@ -21,7 +21,7 @@ type IconComponent = ComponentType<{ size?: number; color?: string }>;
 
 /**
  * Detalle de un ticket (mockups prop_detalle_ticket_propietario / _inquilino):
- * resumen, responsable y fecha, evidencia y las actualizaciones. Abajo, "Editar datos"
+ * resumen con responsable y fecha (una sola tarjeta, QA-29), evidencia y las actualizaciones. Abajo, "Editar datos"
  * y "Registrar avance" (o "Responder" para el inquilino).
  */
 export function TicketDetailScreen({ contractId, ticketId }: { contractId: string; ticketId: string }) {
@@ -120,26 +120,27 @@ function TicketDetailContent({ data, contractId, onChanged }: ContentProps) {
               {reporter ? `${reporter} · ${reportedAt}` : reportedAt}
             </Text>
           </View>
-        </View>
 
-        <View style={[styles.card, styles.grid]}>
-          <View style={styles.cell}>
-            <Text variant="caption" color={colors.text.secondary}>
-              {t('detail.assignee')}
-            </Text>
-            <AssigneeInline assignee={ticket.assignee} assigneeId={ticket.assignee_id} isTenant={isTenant} size="regular" />
-          </View>
-          <View style={styles.cell}>
-            <Text variant="caption" color={colors.text.secondary}>
-              {ticket.status === 'resuelto' ? t('detail.resolvedAt') : t('detail.scheduledFor')}
-            </Text>
-            <Text variant="body" weight="medium" color={ticket.scheduled_for || ticket.resolved_at ? undefined : colors.text.muted}>
-              {ticket.status === 'resuelto' && ticket.resolved_at
-                ? format.mediumDate(new Date(ticket.resolved_at))
-                : ticket.scheduled_for
-                  ? format.mediumDate(ticket.scheduled_for)
-                  : t('detail.noDate')}
-            </Text>
+          {/* Responsable y fecha en la misma tarjeta, tras un separador ligero, como en la lista */}
+          <View style={[styles.grid, styles.divided]}>
+            <View style={[styles.cell, styles.assigneeCell]}>
+              <Text variant="caption" color={colors.text.secondary}>
+                {t('detail.assignee')}
+              </Text>
+              <AssigneeInline assignee={ticket.assignee} assigneeId={ticket.assignee_id} isTenant={isTenant} size="regular" />
+            </View>
+            <View style={styles.cell}>
+              <Text variant="caption" color={colors.text.secondary}>
+                {ticket.status === 'resuelto' ? t('detail.resolvedAt') : t('detail.scheduledFor')}
+              </Text>
+              <Text variant="body" weight="medium" color={ticket.scheduled_for || ticket.resolved_at ? undefined : colors.text.muted}>
+                {ticket.status === 'resuelto' && ticket.resolved_at
+                  ? format.mediumDate(new Date(ticket.resolved_at))
+                  : ticket.scheduled_for
+                    ? format.mediumDate(ticket.scheduled_for)
+                    : t('detail.noDate')}
+              </Text>
+            </View>
           </View>
         </View>
 
@@ -347,7 +348,16 @@ const createStyles = ({ colors }: Theme) =>
     },
     row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
     shrink: { flexShrink: 1 },
-    grid: { flexDirection: 'row', gap: 12 },
+    grid: { flexDirection: 'row', gap: 16 },
+    // El nombre del responsable necesita más ancho que la fecha
+    assigneeCell: { flex: 1.5 },
+    // Separador ligero entre el reporte y su atención (el mismo del pie de la tarjeta de la lista)
+    divided: {
+      marginTop: 4,
+      paddingTop: 12,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border.default,
+    },
     cell: { flex: 1, gap: 6 },
     section: { gap: 10 },
     photos: { gap: 8 },

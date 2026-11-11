@@ -1,5 +1,6 @@
 {
   "greeting": "Hi, {{name}}",
+  "openProfile": "Open my profile",
   "loadError": "Couldn't load your home screen",
   "owner": {
     "title": "Your properties",

@@ -1,5 +1,6 @@
 {
   "greeting": "Hola, {{name}}",
+  "openProfile": "Abrir mi perfil",
   "loadError": "No se pudo cargar el inicio",
   "owner": {
     "title": "Tus propiedades",

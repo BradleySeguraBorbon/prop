@@ -1,11 +1,12 @@
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Avatar, Text } from '@/components/ui';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useTheme } from '@/theme';
 
-// Saludo con el nombre, título de la variante y avatar (la foto de perfil, o las iniciales si no hay)
+// Saludo con el nombre, título de la variante y avatar (la foto de perfil, o las iniciales si no hay), que abre Perfil
 export function HomeHeader({ title }: { title: string }) {
   const { t } = useTranslation('home');
   const { colors } = useTheme();
@@ -23,7 +24,17 @@ export function HomeHeader({ title }: { title: string }) {
           {title}
         </Text>
       </View>
-      {profile ? <Avatar name={profile.name} lastName={profile.last_name} photoUrl={profile.profile_photo} /> : null}
+      {profile ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('openProfile')}
+          hitSlop={8}
+          onPress={() => router.navigate('/profile')}
+          style={({ pressed }) => pressed && styles.pressed}
+        >
+          <Avatar name={profile.name} lastName={profile.last_name} photoUrl={profile.profile_photo} />
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -31,4 +42,5 @@ export function HomeHeader({ title }: { title: string }) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   text: { flex: 1, gap: 2 },
+  pressed: { opacity: 0.7 },
 });
