@@ -209,7 +209,7 @@ Entrega final: 13/11/2026. Las etapas van en orden. **(Claude)** es código o do
 - [x] **Etapa 32 — Pasarela demo.**
   - [x] (Claude) `demoGateway` en `api/src/lib/payments/demo.ts`, activa con `PAYMENT_GATEWAY=demo`: aprueba el pago con `complete_checkout` (secret key) y devuelve `prop://plans`. La app, al recibir un enlace propio, vuelve a Planes con `router.dismissTo` en lugar de abrir un navegador. Cierra la etapa 26; la pasarela real queda como trabajo futuro (otra implementación de `PaymentGateway`).
   - [x] (Manual) Probar en local: agregar a `api/.env` `SUPABASE_SECRET_KEY` (Supabase > Project Settings > API Keys > Secret key) y `PAYMENT_GATEWAY=demo`, correr `npm run dev` y comprar un plan desde Checkout con `propietario@prop.test`. Debe volver a Planes con el plan activo.
-- [ ] **Etapa 33 — Despliegue.**
+- [x] **Etapa 33 — Despliegue.**
   - [x] **API en Render.**
     - [x] (Claude) `npm start` funciona sin `.env` (`--env-file-if-exists`).
     - [x] (Manual) En [render.com](https://render.com): New > Web Service > conectar el repo de GitHub.
@@ -217,13 +217,13 @@ Entrega final: 13/11/2026. Las etapas van en orden. **(Claude)** es código o do
       - Variables: las de `api/.env.example` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `AI_API_KEY`, `AI_MODEL`, `AI_FALLBACK_MODEL`, `AI_THINKING_LEVEL`), más `PAYMENT_GATEWAY=demo` y `NODE_VERSION=24`. `PORT` lo pone Render.
       - Rama: `feat/release-1.0` mientras se prueba; `main` al final.
       - Probar `https://<servicio>.onrender.com/health`. En el plan gratuito se duerme tras 15 min sin uso: el primer request tarda cerca de un minuto.
-  - [ ] **App con EAS.**
+  - [x] **App con EAS.**
     - [x] (Claude) `app/eas.json` con los perfiles `development`, `preview` (APK) y `production` (AAB), y las `EXPO_PUBLIC_*`. `EXPO_PUBLIC_API_URL` apunta a `https://prop-api-mmu3.onrender.com`.
-    - [ ] (Manual) Dentro de `app/`: `npx eas-cli@latest login` (cuenta de Expo) y `npx eas-cli build:configure` (plataforma Android). Crea el proyecto en Expo y agrega a `app.json` `extra.eas.projectId` y `owner`; ese cambio se sube al repo.
-    - [ ] (Manual) `npx eas-cli build -p android --profile preview`. La primera vez pregunta si genera un keystore: aceptar. El APK se descarga del enlace o el QR que da al terminar.
-    - [ ] (Manual) Google Sign-In con el paquete nuevo `com.propik.app`. En Google Cloud > APIs & Services > Credentials (mismo proyecto del cliente Web), crear dos clientes OAuth **Android** con `com.propik.app`:
+    - [x] (Manual) Dentro de `app/`: `npx eas-cli@latest login` (cuenta de Expo) y `npx eas-cli build:configure` (plataforma Android). Crea el proyecto en Expo y agrega a `app.json` `extra.eas.projectId` y `owner`; ese cambio se sube al repo.
+    - [x] (Manual) `npx eas-cli build -p android --profile preview`. La primera vez pregunta si genera un keystore: aceptar. El APK se descarga del enlace o el QR que da al terminar.
+    - [x] (Manual) Google Sign-In con el paquete nuevo `com.propik.app`. En Google Cloud > APIs & Services > Credentials (mismo proyecto del cliente Web), crear dos clientes OAuth **Android** con `com.propik.app`:
       - **EAS (APK):** SHA-1 de `npx eas-cli credentials -p android` > perfil `preview` > Keystore.
-      - **Desarrollo local:** `npx expo prebuild --clean` (regenera `android/` con el paquete, el nombre y los íconos nuevos), luego `cd android && ./gradlew signingReport` y usar el SHA-1 de `debug`. Recompilar con `npx expo run:android`; la app vieja `com.prop.app` queda instalada aparte y se puede desinstalar.
+      - **Desarrollo local** (al volver a compilar en local): `npx expo prebuild --clean` (regenera `android/` con el paquete, el nombre y los íconos nuevos), luego `cd android && ./gradlew signingReport` y usar el SHA-1 de `debug`. Recompilar con `npx expo run:android`; la app vieja `com.prop.app` queda instalada aparte y se puede desinstalar.
       - El cliente Web y `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` no cambian. Los clientes de `com.prop.app` se pueden borrar. Los cambios en Google tardan unos minutos.
 - [ ] **Etapa 34 — Pruebas y documentación.**
   - [ ] (Manual; Claude corrige lo que falle) Prueba en el APK: ícono, splash y bienvenida; login con correo y con Google; búsqueda con IA y sugerencia de dirección; checkout demo hasta ver el plan activo; tickets con fotos; teclado y safe area en cada pantalla con campos (pendiente de abajo).
