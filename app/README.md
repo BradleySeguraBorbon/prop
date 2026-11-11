@@ -1,4 +1,4 @@
-# Prop — Cliente móvil
+# Prop: cliente móvil
 
 La app se llama **Propik**. "Prop" es el nombre en clave del proyecto (repo, carpetas, `slug`, esquema `prop://`); el nombre comercial está en lo que ve el usuario: `name` en `app.json`, el paquete `com.propik.app` y la clave `appName` de i18n (`common`), que los textos traducidos insertan con `$t(common:appName)`.
 
@@ -28,10 +28,10 @@ npx tsc --noEmit            # typecheck antes de dar algo por terminado
 El logo vive en [assets/brand/](assets/brand): `logo.svg` (símbolo en blanco) y `logo-mono.svg` (silueta para el ícono monocromo de Android). Todo lo demás se genera:
 
 ```bash
-npm run icons   # icon, ícono adaptable de Android (fondo, frente y monocromo), splash y favicon en assets/images/
+npm run icons   # icon, ícono adaptable de Android (fondo, frente y monocromo), splash (logo sobre un círculo blanco) y favicon en assets/images/
 ```
 
-Los colores del fondo salen de la marca del tema (`src/theme/tokens.ts`). Para **cambiar el logo**: reemplazar los dos SVG, actualizar los trazos del componente `Logo` (`components/ui/Logo.tsx`, que usa la bienvenida), correr `npm run icons` y recompilar: los íconos y el splash son nativos.
+Los colores del fondo salen de la marca del tema (`src/theme/tokens.ts`). Para **cambiar el logo**: reemplazar los dos SVG, actualizar los trazos del componente `Logo` (`components/ui/Logo.tsx`, que usan la bienvenida y los inicios), correr `npm run icons` y recompilar: los íconos y el splash son nativos.
 
 ### Compilar con EAS
 
@@ -45,7 +45,7 @@ npx eas-cli build -p android --profile preview    # genera el APK; el enlace o e
 
 - `EXPO_PUBLIC_API_URL` en `eas.json` apunta a la API en Render (`https://prop-api-mmu3.onrender.com`). Si el servicio cambia de URL, actualizarla en los tres perfiles.
 - **Google Sign-In en el APK:** el keystore de EAS tiene su propio SHA-1 (`npx eas-cli credentials -p android`). Hay que crear en Google Cloud otro cliente OAuth **Android** con `com.propik.app` y ese SHA-1.
-- La carpeta `android/` local se queda con el nombre y los íconos anteriores: para ver los nuevos en un build local, `npx expo prebuild --clean` y recompilar. EAS genera la suya en cada build.
+- Tras cambiar el nombre, el paquete, los íconos o el splash, la carpeta `android/` local se queda con lo anterior: `npx expo prebuild --clean` y recompilar. EAS genera la suya en cada build.
 
 Tipos del esquema, que se regeneran tras cada migración. Se ejecuta desde la raíz del repo:
 
@@ -156,7 +156,7 @@ Las pestañas cambian según `users.role` y, en el caso del inquilino, según si
 | Inquilino con contrato activo | Inicio · Contrato · Notificaciones · Perfil |
 | Inquilino sin contrato | Inicio · Guardados · Notificaciones · Perfil |
 
-La búsqueda se abre desde el inicio del inquilino; no es una pestaña.
+La búsqueda se abre desde los dos inicios del inquilino (con y sin contrato); no es una pestaña.
 
 ## Pantallas
 
@@ -166,21 +166,21 @@ Permisos: `contrato`, `pagos` y `tickets` son los del subrol del gestor. El prop
 
 | Pantalla | Ruta | Mockup | Quién |
 |---|---|---|---|
-| Bienvenida (splash) | `(auth)/welcome` | `4. Login/prop_splash` | Sin sesión. Iniciar sesión, crear cuenta o Google (este último no está en el mockup) |
+| Bienvenida (splash) | `(auth)/welcome` | `4. Login/prop_splash` | Sin sesión. Iniciar sesión, crear cuenta o Google, y un selector de idioma arriba (estos dos no están en el mockup) |
 | Inicio de sesión | `(auth)/login` | `4. Login/prop_login` | Sin sesión. Correo o Google |
 | Registro | `(auth)/register` | `4. Login/prop_registro` | Sin sesión. Rol: inquilino, propietario o gestor |
 | Recuperar contraseña | `(auth)/forgot-password` | Sin mockup | Sin sesión. Pide el correo y envía el enlace; siempre responde "revisa tu correo" |
 | Nueva contraseña | `reset-password` | Sin mockup | Se abre con el enlace del correo (`prop://reset-password?code=…`). Ruta fuera de los guards de sesión: canjear el código crea una sesión de recuperación |
 | Cuenta confirmada | `confirm-email` | Sin mockup | Se abre con el enlace del correo de registro (`prop://confirm-email?code=…`). Ruta fuera de los guards de sesión. Si el canje funciona, entra a la app; si falla (otro dispositivo, enlace vencido o usado), la cuenta igual quedó confirmada y lleva al login |
 | Completar perfil | `complete-profile` | Sin mockup: el de `4. Login/prop_registro` sin correo ni contraseña | Cuenta de Google sin rol elegido (`role_selected = false`). Rol, nombre, apellido (precargados de Google) y teléfono, con `set_initial_role`. Comparte `ProfileFields` con el registro |
-| Inicio | `(tabs)/index` | `0. Global/Home/*` (4 variantes) | Todos. Variante por rol y por contrato activo. El inquilino sin contrato ve arriba su solicitud de contrato más reciente (y un enlace a las demás, en Notificaciones) |
+| Inicio | `(tabs)/index` | `0. Global/Home/*` (4 variantes) | Todos. Variante por rol y por contrato activo. Arriba, la marca (logo y nombre) y el avatar, que abre Perfil. El inquilino sin contrato ve arriba su solicitud de contrato más reciente (y un enlace a las demás, en Notificaciones) |
 | Notificaciones | `(tabs)/notifications` | `0. Global/prop_notificaciones` | Todos. Las de los últimos 7 días, en hoy y esta semana; tocar una la marca leída y abre su pantalla. Las invitaciones a gestionar se responden ahí. La pestaña, los inicios y la campana del panel muestran las no leídas |
 
 ### Descubrimiento
 
 | Pantalla | Ruta | Mockup | Quién |
 |---|---|---|---|
-| Búsqueda (lista y mapa) | `search` | `prop_busqueda`, `prop_busqueda_mapa` | Inquilino. Una pantalla con un selector entre lista y mapa; `?view=map` abre en el mapa. Filtros y mapa usan `search_properties`. Un botón con destellos junto a los chips despliega la búsqueda con IA (sin mockup): la API interpreta el texto y los filtros reemplazan a los actuales; "cerca de un lugar" agrega un chip removible con radio de 2 km. Requiere sesión |
+| Búsqueda (lista y mapa) | `search` | `prop_busqueda`, `prop_busqueda_mapa` | Inquilino. Una pantalla con un selector entre lista y mapa; `?view=map` abre en el mapa. Filtros y mapa usan `search_properties`. Arriba, siempre visible, la búsqueda por texto con IA (sin mockup): la API interpreta el texto y los filtros reemplazan a los actuales; "cerca de un lugar" agrega un chip removible con radio de 2 km. Con algún filtro activo aparece "Limpiar filtros", que vuelve al estado inicial (sin filtros ni texto y, en el mapa, todo el país). Requiere sesión |
 | Detalle de propiedad | `properties/[id]` | `prop_detalle_propiedad` | Cualquiera, para propiedades publicadas. "Contactar propietario" abre un modal con los canales de contacto (ver abajo) |
 | Guardados | `(tabs)/saved` | `prop_lista_favoritos` | Inquilino |
 
@@ -224,12 +224,12 @@ Acciones dentro del detalle de ticket (el estado solo cambia al publicar una act
 
 | Pantalla | Ruta | Mockup | Quién |
 |---|---|---|---|
-| Perfil | `(tabs)/profile` | `prop_perfil` | Todos. Métricas según el rol, contacto y menú con "Cerrar sesión" |
+| Perfil | `(tabs)/profile` | `prop_perfil` | Todos. Métricas según el rol, contacto, "Editar perfil" bajo el nombre y menú con Ajustes y "Cerrar sesión" |
 | Editar perfil | `profile/edit` | `prop_editar_perfil` | Todos. Foto, nombre, apellido y teléfono; el correo y el rol no se cambian |
-| Ajustes | `settings` | `prop_ajustes` | Todos. Editar perfil, "Mi plan" (propietario), idioma y cerrar sesión |
+| Ajustes | `settings` | `prop_ajustes` | Todos. "Mi plan" (propietario), idioma y cerrar sesión. Queda como lugar para preferencias futuras (por ejemplo, modo oscuro) |
 | Planes | `plans` | `prop_planes_propietario` | Propietario. Básico, Pro y Max con selector mensual/anual; muestra la suscripción vigente y lleva a la selección de propiedades |
 | Selección de propiedades del plan | `plans/properties` | Sin mockup | Propietario. Marca y desmarca `is_managed`, hasta el límite del plan |
-| Checkout | `checkout?planId=` | `prop_checkout` | Propietario. Plan, propiedades adicionales (solo Max), método y total. "Pagar" llama a `POST /checkout` de la API; la pasarela está por definir |
+| Checkout | `checkout?planId=` | `prop_checkout` | Propietario. Plan, propiedades adicionales (solo Max), método y total. "Pagar" llama a `POST /checkout` de la API. Con la pasarela demo, el pago se aprueba al instante y la app vuelve a Planes con el plan activo |
 
 ## Acceso de pago
 
@@ -241,11 +241,14 @@ Contratos, pagos, tickets, bitácora y gestores **solo se escriben** en propieda
 - **Checkout**: sin los campos de tarjeta (número, vencimiento, CVV y nombre). Los captura la pasarela, nunca la app ni la API. "Se renueva automáticamente" tampoco se muestra: no hay cobro recurrente; el plan cubre un período y se renueva pagando de nuevo.
 - **Planes del inquilino** (`prop_planes_inquilino`): **descartado**. El inquilino no paga nada por ahora, así que no tiene pantallas de planes ni de checkout.
 - **Registro**: el selector de rol debe incluir **gestor**, además de inquilino y propietario. Hay dos mockups de registro; el vigente es el de `4. Login/`.
-- **Ubicación en el formulario de propiedad**: el mapa para fijar el punto exacto queda oculto hasta que exista la búsqueda con mapa. Lo demás del formulario se mantiene.
+- **Ubicación en el formulario de propiedad**: el mapa va primero y, al marcar el pin, sugiere la dirección si está vacía. Lo demás del formulario se mantiene.
 - **Panel y detalle de gestión**: sin datos en el esquema para "vistas", "Ver estadísticas" ni la calificación de la propiedad, así que no se muestran. "Destacar publicación" es de pago y lo activa el backend: queda fuera hasta el bloque de planes.
 - **Gestores**: quitar el acceso borra la asignación (siempre se permite, con o sin plan); para volver a tenerlo se invita de nuevo.
 - **Selección de propiedades del plan**: no tiene mockup. Se diseña siguiendo el estilo del panel de propiedades.
 - **Tickets del gestor**: el enlace "Tickets asignados" y el acceso "Tickets" de su inicio no tienen pantalla propia, porque los tickets son por contrato. Llevan a Propiedades con el filtro "Con tickets" (`?filter=withTickets`), y desde cada propiedad, "Tickets" abre la lista en "Asignados a mí".
 - **Accesos rápidos del inicio**: los de los mockups son una referencia inicial, no una regla. Son genéricos y se pueden cambiar libremente editando el arreglo que cada variante de inicio pasa a `QuickActions`. El acceso "Agenda" del gestor se descartó (no tenía pantalla) y lo reemplaza "Tickets".
-- **Perfil y ajustes**: el rol no se cambia (el mockup sugiere activarlo desde soporte; aquí se usa otra cuenta). Quedan fuera por ahora cambiar contraseña, eliminar la cuenta, "Ayuda y soporte" y moneda (solo hay CRC). Las métricas del perfil cambian según el rol en lugar de "Estado de cuenta".
+- **Perfil y ajustes**: el rol no se cambia (el mockup sugiere activarlo desde soporte; aquí se usa otra cuenta). Quedan fuera por ahora cambiar contraseña, eliminar la cuenta, "Ayuda y soporte" y moneda (solo hay CRC). Las métricas del perfil cambian según el rol en lugar de "Estado de cuenta". El menú de perfil no repite "Editar perfil" ni "Notificaciones" (ya están el botón bajo el nombre y la pestaña), y Ajustes no repite "Editar perfil".
+- **Inicios**: llevan arriba una fila de marca (logo y "Propik") con el avatar, que no está en los mockups.
+- **Detalle de ticket**: el reporte, el responsable y la fecha van en una sola tarjeta, con un separador, en lugar de las dos del mockup.
+- **Avatares**: los de 40 px o más muestran la foto de perfil si la hay; los muy pequeños (bitácora, responsable de ticket) usan las iniciales.
 - **Notificaciones**: solo dentro de la app y por 7 días; sin push ni grupo "Anteriores". El contador se actualiza al cambiar de pestaña y al volver a la app, no en tiempo real.

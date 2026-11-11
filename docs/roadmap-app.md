@@ -192,7 +192,8 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
   - Un lugar que es provincia, cantón o distrito llena el chip de zona. Cualquier otro sitio se geocodifica y filtra por 2 km a su alrededor: aparece el chip removible "Cerca de …" y el mapa se centra ahí. Si el lugar no se encuentra, un aviso y se busca sin él. El filtro de tipo admite uno solo: si el texto pide varios, no se filtra por tipo.
   - Proveedor: **Gemini** (Google AI Studio, plan gratuito) detrás de la interfaz `AiProvider`. Reintenta si responde 503 y usa un modelo de respaldo. Variables y notas en `api/.env.example` y `api/README.md`.
   - `properties/new` y editar: "Seleccionar ubicación en mapa" va **primero** en la sección Ubicación (el mockup lo tenía al final, cuando la dirección ya suele estar escrita). Al confirmar el pin, si la dirección está vacía se sugiere la del punto (`GET /geocode/reverse`, Nominatim); nunca pisa lo escrito y provincia, cantón y distrito se eligen a mano.
-  - Requiere sesión: sin ella el botón de la búsqueda con IA responde con el error genérico (pendiente decidir si se oculta o se abre con límite por IP).
+  - Requiere sesión: la búsqueda solo se abre desde los inicios del inquilino, ya con sesión, así que no aplica el caso sin ella.
+  - Después, en el QA de la v1 (QA-18), la barra de texto quedó siempre visible sobre los filtros, sin el botón que la abría.
 
 ## Versión 1.0 (rama `feat/release-1.0`)
 
@@ -225,20 +226,22 @@ Entrega final: 13/11/2026. Las etapas van en orden. **(Claude)** es código o do
       - **EAS (APK):** SHA-1 de `npx eas-cli credentials -p android` > perfil `preview` > Keystore.
       - **Desarrollo local** (al volver a compilar en local): `npx expo prebuild --clean` (regenera `android/` con el paquete, el nombre y los íconos nuevos), luego `cd android && ./gradlew signingReport` y usar el SHA-1 de `debug`. Recompilar con `npx expo run:android`; la app vieja `com.prop.app` queda instalada aparte y se puede desinstalar.
       - El cliente Web y `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` no cambian. Los clientes de `com.prop.app` se pueden borrar. Los cambios en Google tardan unos minutos.
-- [ ] **Etapa 34 — Pruebas y documentación.**
-  - [ ] (Manual; Claude corrige lo que falle) Prueba en el APK: ícono, splash y bienvenida; login con correo y con Google; búsqueda con IA y sugerencia de dirección; checkout demo hasta ver el plan activo; tickets con fotos; teclado y safe area en cada pantalla con campos (pendiente de abajo). Los bugs y correcciones se registran en [qa/qa-v1.md](qa/qa-v1.md).
-  - [ ] (Claude) README raíz, de la app y de la API, y este roadmap, al estado de la v1.0.
+- [x] **Etapa 34 — Pruebas y documentación.**
+  - [x] (Manual; Claude corrige lo que falle) Prueba en el APK y en el development build, por rol, siguiendo el flujo de la defensa. Los reportes y su corrección están en [qa/qa-v1.md](qa/qa-v1.md) (QA-01 a QA-38), junto con la revisión de seguridad (QA-17).
+  - [x] (Claude) README raíz, de la app y de la API, y este roadmap, al estado de la v1.0.
 - [ ] **Etapa 35 — Entrega final (Manual).**
   - [ ] **Modelo de datos:** actualizar el diagrama de Draw.io del segundo avance, hecho con 38 migraciones (hoy 43). Faltan, entre otros, `users.role_selected`, `contracts.ended_at` y `review_deadline`, `tickets.number`, `notifications.code` y `data`, y `transactions.plan_id` y `extra_units`. La fuente de verdad es `supabase/migrations/` (o `app/src/types/database.ts`).
   - [ ] **Documento del proyecto:** propuesta desarrollada (segundo avance más lo terminado), el modelo de datos y las situaciones del desarrollo (mapas, teclado en Android, proveedor de IA, pasarela).
   - [ ] **Manual técnico:** a partir de los README (arquitectura, RLS, instalación, despliegue).
-  - [ ] **Manual de usuario:** por rol (propietario, gestor, inquilino), con capturas del APK.
+  - [x] **Manual de usuario:** por rol (propietario, gestor, inquilino), con capturas del APK. Hecho por el equipo, junto con la prueba del flujo de la defensa.
   - [ ] **Defensa:** APK instalado, datos de prueba (`seed_test_data.sql` y `seed_home_scenario.sql`) y la API despierta antes de empezar. Mostrar los criterios de la propuesta: registro, proceso, salidas (indicadores de pagos, WhatsApp, Google, mapas), análisis e IA.
 
 ## Pendientes antes de producción
 
 - **SMTP propio en Supabase.** El correo integrado permite muy pocos envíos por hora para todo el proyecto (confirmación de registro y recuperar contraseña comparten el cupo), y al pasarlo la app muestra "pediste demasiados enlaces". Ya hay un SMTP configurado (Authentication > Emails > SMTP Settings) con una cuenta personal/académica, solo para desarrollo y pruebas. Antes de producción, cambiarlo por una cuenta que no sea de uso personal ni académico (por ejemplo un dominio propio del proyecto) y revisar Authentication > Rate Limits.
-- **`KeyboardAvoidingView` y safe area.** Revisar todas las pantallas y modales con campos de texto: que el teclado no tape los campos ni los botones (`KeyboardAvoidingView`) y que el contenido respete la safe area (notch, barra de estado y barra de navegación del sistema) en Android e iOS.
+- **Teclado y safe area en iOS.** En Android quedó revisado en el QA de la v1: `useKeyboardHeight` suma la barra de navegación del sistema, que React Native deja fuera del alto del teclado (QA-04), y lo usan todas las hojas y pantallas con campos. Falta probarlo en iOS, que no se compiló para la v1.
+- **Pasarela de pago real.** La v1 usa la pasarela demo, que activa planes sin cobrar: en producción, `PAYMENT_GATEWAY` va vacío hasta integrar la real (etapa 26, trabajo futuro).
+- **Límite de uso compartido.** El límite de la IA y la geocodificación vive en memoria; con más de una instancia de la API, pasarlo a un almacén compartido.
 
 ## Decisiones tomadas
 
