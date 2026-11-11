@@ -72,7 +72,7 @@
       "tarjeta": "Tarjeta de crédito o débito",
       "sinpe_movil": "SINPE Móvil"
     },
-    "gatewayNote": "Ingresarás los datos de pago en la ventana segura de la pasarela. Prop no los guarda.",
+    "gatewayNote": "Ingresarás los datos de pago en la ventana segura de la pasarela. $t(common:appName) no los guarda.",
     "summary": {
       "plan": "Plan {{plan}}",
       "extras": "{{count}} × {{price}}",

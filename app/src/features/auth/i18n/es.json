@@ -58,8 +58,8 @@
     "title": "Cuenta confirmada",
     "checking": "Confirmando tu cuenta…",
     "signedIn": {
-      "body": "Tu cuenta quedó lista. Ya puedes entrar a Prop.",
-      "action": "Entrar a Prop"
+      "body": "Tu cuenta quedó lista. Ya puedes entrar a $t(common:appName).",
+      "action": "Entrar a $t(common:appName)"
     },
     "login": {
       "body": "Tu cuenta quedó lista. Inicia sesión con tu correo y contraseña.",
@@ -68,7 +68,7 @@
   },
   "register": {
     "title": "Crear cuenta",
-    "roleQuestion": "¿Qué quieres hacer en Prop?",
+    "roleQuestion": "¿Qué quieres hacer en $t(common:appName)?",
     "roleHelp": {
       "inquilino": "Como inquilino puedes buscar y alquilar propiedades.",
       "propietario": "Como propietario puedes publicar y administrar tus propiedades.",
@@ -102,7 +102,7 @@
   },
   "completeProfile": {
     "title": "Completa tu perfil",
-    "subtitle": "Solo falta un paso para empezar a usar Prop.",
+    "subtitle": "Solo falta un paso para empezar a usar $t(common:appName).",
     "submit": "Continuar"
   }
 }

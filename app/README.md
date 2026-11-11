@@ -1,5 +1,7 @@
 # Prop — Cliente móvil
 
+La app se llama **Propik**. "Prop" es el nombre en clave del proyecto (repo, carpetas, `slug`, esquema `prop://`, paquete `com.prop.app`); el nombre comercial solo está en lo que ve el usuario: `name` en `app.json` y la clave `appName` de i18n (`common`), que los textos traducidos insertan con `$t(common:appName)`.
+
 Cliente en React Native + Expo (Expo Router). El modelo de datos, los roles, RLS y los planes están en el [README raíz](../README.md). Este documento define **qué pantallas existen, dónde van y quién puede hacer qué en cada una**.
 
 ## Desarrollo
@@ -19,7 +21,31 @@ npx tsc --noEmit            # typecheck antes de dar algo por terminado
 
 - **Cuándo recompilar:** solo hace falta volver a correr `npx expo run:android` al agregar una librería con código nativo o al cambiar `app.json`. Los cambios de JS y TS se ven al instante con `npx expo start`.
 - **La carpeta `android/` se genera** (`npx expo prebuild`) y está en `.gitignore`: nunca se edita a mano. Lo nativo se configura en `app.json` y los plugins.
-- **Paquete:** `com.prop.app`.
+- **Paquete:** `com.prop.app`. Se puede cambiar mientras la app no esté publicada en una tienda; después ya no. Si se cambia, hay que registrar el nuevo paquete (con su SHA-1) en el cliente Android de Google Sign-In.
+
+### Logo e íconos
+
+El logo vive en [assets/brand/](assets/brand): `logo.svg` (símbolo en blanco) y `logo-mono.svg` (silueta para el ícono monocromo de Android). Todo lo demás se genera:
+
+```bash
+npm run icons   # icon, ícono adaptable de Android (fondo, frente y monocromo), splash y favicon en assets/images/
+```
+
+Los colores del fondo salen de la marca del tema (`src/theme/tokens.ts`). Para **cambiar el logo**: reemplazar los dos SVG, actualizar los trazos del componente `Logo` (`components/ui/Logo.tsx`, que usa la bienvenida), correr `npm run icons` y recompilar: los íconos y el splash son nativos.
+
+### Compilar con EAS
+
+[eas.json](eas.json) define tres perfiles: `development` (development build, APK), `preview` (APK para instalar y probar) y `production` (AAB para Google Play). Las variables `EXPO_PUBLIC_*` van en `eas.json`, porque `.env` no se sube a EAS (está en `.gitignore`). Son valores públicos (la publishable key de Supabase, el client ID web de Google y la URL de la API); la secret key nunca va aquí.
+
+```bash
+npx eas-cli@latest login                          # cuenta de Expo
+npx eas-cli build:configure                       # solo la primera vez: agrega el projectId a app.json
+npx eas-cli build -p android --profile preview    # genera el APK; el enlace o el QR salen al terminar
+```
+
+- `EXPO_PUBLIC_API_URL` en `eas.json` apunta a la API en Render (`https://prop-api-mmu3.onrender.com`). Si el servicio cambia de URL, actualizarla en los tres perfiles.
+- **Google Sign-In en el APK:** el keystore de EAS tiene su propio SHA-1 (`npx eas-cli credentials -p android`). Hay que crear en Google Cloud otro cliente OAuth **Android** con `com.prop.app` y ese SHA-1.
+- La carpeta `android/` local se queda con el nombre y los íconos anteriores: para ver los nuevos en un build local, `npx expo prebuild --clean` y recompilar. EAS genera la suya en cada build.
 
 Tipos del esquema, que se regeneran tras cada migración. Se ejecuta desde la raíz del repo:
 

@@ -12,6 +12,7 @@ export { FilterTabs } from './FilterTabs';
 export { Header } from './Header';
 export * from './icons';
 export { InfoIndicator } from './InfoIndicator';
+export { Logo } from './Logo';
 export * from './map';
 export { MonthCalendar } from './MonthCalendar';
 export { Screen } from './Screen';

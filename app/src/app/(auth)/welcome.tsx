@@ -4,14 +4,14 @@ import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, IconHome, Screen, Text } from '@/components/ui';
+import { Button, Logo, Screen, Text } from '@/components/ui';
 import { GoogleButton } from '@/features/auth/components/GoogleButton';
 import { LegalText } from '@/features/auth/components/LegalText';
 import { fontSizes, fonts, useStyles, useTheme, type Theme } from '@/theme';
 
 // Bienvenida (mockup 4. Login/prop_splash): marca y accesos a iniciar sesión, crear cuenta o Google
 export default function Welcome() {
-  const { t } = useTranslation('auth');
+  const { t } = useTranslation(['auth', 'common']);
   const { colors, statusBar } = useTheme();
   const styles = useStyles(createStyles);
 
@@ -28,10 +28,10 @@ export default function Welcome() {
     <Screen surface="brand">
       <View style={styles.brand}>
         <View style={styles.logo}>
-          <IconHome size={36} color={colors.brand[500]} />
+          <Logo size={60} color={colors.brand[500]} />
         </View>
         <Text style={styles.name} accessibilityRole="header">
-          Prop
+          {t('common:appName')}
         </Text>
         <Text variant="bodyLarge" color={colors.brand[100]} style={styles.tagline}>
           {t('welcome.tagline')}
@@ -66,7 +66,6 @@ const createStyles = ({ colors }: Theme) =>
       justifyContent: 'center',
       marginBottom: 8,
     },
-    // El nombre de la marca no se traduce
     name: { fontFamily: fonts.heading.bold, fontSize: fontSizes.h1 * 2, color: colors.text.onBrand, letterSpacing: -0.5 },
     tagline: { textAlign: 'center', maxWidth: 290, lineHeight: 24 },
     actions: { gap: 10 },

@@ -58,8 +58,8 @@
     "title": "Account confirmed",
     "checking": "Confirming your account…",
     "signedIn": {
-      "body": "Your account is ready. You can now enter Prop.",
-      "action": "Enter Prop"
+      "body": "Your account is ready. You can now enter $t(common:appName).",
+      "action": "Enter $t(common:appName)"
     },
     "login": {
       "body": "Your account is ready. Sign in with your email and password.",
@@ -68,7 +68,7 @@
   },
   "register": {
     "title": "Create account",
-    "roleQuestion": "What do you want to do on Prop?",
+    "roleQuestion": "What do you want to do on $t(common:appName)?",
     "roleHelp": {
       "inquilino": "As a tenant you can search for and rent properties.",
       "propietario": "As an owner you can list and manage your properties.",
@@ -102,7 +102,7 @@
   },
   "completeProfile": {
     "title": "Complete your profile",
-    "subtitle": "One more step to start using Prop.",
+    "subtitle": "One more step to start using $t(common:appName).",
     "submit": "Continue"
   }
 }
