@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { IconChevronRight, Text } from '@/components/ui';
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
@@ -32,10 +32,12 @@ type MenuRowProps = {
   onPress?: () => void;
   /** Acción destructiva o de salida, ej. Cerrar sesión: sin chevron y en otro color */
   danger?: boolean;
+  /** Acción en curso (ej. cerrando sesión): muestra un indicador y no se puede volver a tocar */
+  loading?: boolean;
 };
 
 /** Fila de menú con ícono, texto, valor opcional y chevron (mockups prop_perfil y prop_ajustes) */
-export function MenuRow({ icon: Icon, label, value, onPress, danger = false }: MenuRowProps) {
+export function MenuRow({ icon: Icon, label, value, onPress, danger = false, loading = false }: MenuRowProps) {
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
   const color = danger ? colors.priority.high.text : colors.text.primary;
@@ -43,7 +45,8 @@ export function MenuRow({ icon: Icon, label, value, onPress, danger = false }: M
   return (
     <Pressable
       accessibilityRole={onPress ? 'button' : undefined}
-      disabled={!onPress}
+      disabled={!onPress || loading}
+      accessibilityState={{ busy: loading }}
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
@@ -56,7 +59,7 @@ export function MenuRow({ icon: Icon, label, value, onPress, danger = false }: M
           {value}
         </Text>
       ) : null}
-      {danger ? null : <IconChevronRight size={15} color={colors.text.mutedIcon} />}
+      {loading ? <ActivityIndicator size="small" color={color} /> : danger ? null : <IconChevronRight size={15} color={colors.text.mutedIcon} />}
     </Pressable>
   );
 }

@@ -8,7 +8,6 @@
     "phone": "Phone",
     "noPhone": "No phone",
     "settings": "Settings",
-    "notifications": "Notifications",
     "signOut": "Sign out",
     "stats": {
       "properties": "Properties",
@@ -38,7 +37,6 @@
   "settings": {
     "title": "Settings",
     "account": "Account",
-    "editProfile": "Edit profile",
     "plan": "My plan",
     "preferences": "Preferences",
     "language": "Language",

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 
-import { Button, Header, IconCrown, IconLanguage, IconUserEdit, Screen } from '@/components/ui';
+import { Button, Header, IconCrown, IconLanguage, Screen } from '@/components/ui';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useSignOut } from '@/features/auth/hooks/useSignOut';
 import { readLanguagePreference, setLanguagePreference, type LanguagePreference } from '@/lib/i18n/language';
@@ -12,8 +12,9 @@ import { LanguageSheet } from './LanguageSheet';
 import { MenuGroup, MenuRow } from './MenuRow';
 
 /**
- * Ajustes (mockup prop_ajustes): cuenta, idioma y cerrar sesión. Cambiar contraseña,
- * moneda y eliminar la cuenta quedan fuera por ahora (ver app/README.md).
+ * Ajustes (mockup prop_ajustes): plan (propietario), idioma y cerrar sesión. Editar perfil
+ * se abre desde Perfil. Cambiar contraseña, moneda y eliminar la cuenta quedan fuera por
+ * ahora (ver app/README.md).
  */
 export function SettingsScreen() {
   const { t } = useTranslation('profile');
@@ -34,10 +35,11 @@ export function SettingsScreen() {
 
   return (
     <Screen scroll header={<Header title={t('settings.title')} fallbackHref="/profile" />} style={styles.content}>
-      <MenuGroup title={t('settings.account')}>
-        <MenuRow icon={IconUserEdit} label={t('settings.editProfile')} onPress={() => router.push('/profile/edit')} />
-        {profile?.role === 'propietario' ? <MenuRow icon={IconCrown} label={t('settings.plan')} onPress={() => router.push('/plans')} /> : null}
-      </MenuGroup>
+      {profile?.role === 'propietario' ? (
+        <MenuGroup title={t('settings.account')}>
+          <MenuRow icon={IconCrown} label={t('settings.plan')} onPress={() => router.push('/plans')} />
+        </MenuGroup>
+      ) : null}
 
       <MenuGroup title={t('settings.preferences')}>
         <MenuRow

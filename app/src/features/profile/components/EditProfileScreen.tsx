@@ -8,7 +8,7 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { Avatar, Header, IconCamera, IconInfoCircle, IconLock, Screen, Text, TextField } from '@/components/ui';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useFieldError } from '@/lib/forms';
-import { toLocalPhone } from '@/lib/phone';
+import { formatPhoneInput, toLocalPhone } from '@/lib/phone';
 import { pickProfilePhoto } from '@/lib/photos';
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
@@ -126,7 +126,7 @@ export function EditProfileScreen() {
             prefix={t('edit.phonePrefix')}
             placeholder={t('edit.phonePlaceholder')}
             value={value}
-            onChangeText={onChange}
+            onChangeText={(text) => onChange(formatPhoneInput(text))}
             onBlur={onBlur}
             keyboardType="phone-pad"
             textContentType="telephoneNumber"

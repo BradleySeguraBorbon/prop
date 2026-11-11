@@ -6,12 +6,10 @@ import {
   Avatar,
   Badge,
   Header,
-  IconBell,
   IconLogout,
   IconMail,
   IconPhone,
   IconSettings,
-  IconUserEdit,
   Screen,
   Text,
 } from '@/components/ui';
@@ -26,7 +24,8 @@ import { MenuGroup, MenuRow } from './MenuRow';
 
 /**
  * Pestaña Perfil (mockup prop_perfil): foto, nombre y rol, métricas según el rol,
- * contacto y menú de cuenta. Es una pestaña: sin volver, con Ajustes a la derecha.
+ * contacto y menú de cuenta (sin las filas repetidas del mockup: Editar perfil ya está bajo
+ * el nombre y Notificaciones es una pestaña). Es una pestaña: sin volver, con Ajustes a la derecha.
  */
 export function ProfileScreen() {
   const { t } = useTranslation('profile');
@@ -102,10 +101,8 @@ export function ProfileScreen() {
       </MenuGroup>
 
       <MenuGroup>
-        <MenuRow icon={IconUserEdit} label={t('profile.edit')} onPress={() => router.push('/profile/edit')} />
         <MenuRow icon={IconSettings} label={t('profile.settings')} onPress={() => router.push('/settings')} />
-        <MenuRow icon={IconBell} label={t('profile.notifications')} onPress={() => router.navigate('/notifications')} />
-        <MenuRow icon={IconLogout} label={t('profile.signOut')} danger onPress={isSigningOut ? undefined : signOut} />
+        <MenuRow icon={IconLogout} label={t('profile.signOut')} danger loading={isSigningOut} onPress={signOut} />
       </MenuGroup>
     </Screen>
   );
