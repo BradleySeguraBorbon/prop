@@ -41,7 +41,8 @@ export function Header({ title, fallbackHref, showBack = true, right }: HeaderPr
           </Pressable>
         ) : null}
       </View>
-      <Text variant="h2" style={styles.title} numberOfLines={1}>
+      {/* Si no cabe, se achica un poco antes de cortarse */}
+      <Text variant="h2" style={styles.title} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
         {title}
       </Text>
       <View style={[styles.side, styles.sideRight]}>{right}</View>
@@ -59,9 +60,10 @@ const createStyles = ({ colors }: Theme) =>
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border.default,
     },
-    title: { flex: 1, textAlign: 'center' },
-    // Ambos lados con el mismo ancho mínimo, para que el título quede centrado;
-    // una acción más larga (ej. "Marcar leídas") ensancha su lado en vez de partirse
-    side: { minWidth: 84, flexShrink: 0, alignItems: 'flex-start' },
+    title: { flex: 1, textAlign: 'center', marginHorizontal: 8 },
+    // Ambos lados con el mismo ancho mínimo (el del botón de volver), para que el título quede
+    // centrado; una acción más larga (ej. "Marcar leídas") ensancha su lado en vez de partirse.
+    // Antes era 84: le quitaba espacio al título aunque no hubiera acción y lo cortaba (QA-19)
+    side: { minWidth: 36, flexShrink: 0, alignItems: 'flex-start' },
     sideRight: { alignItems: 'flex-end' },
   });

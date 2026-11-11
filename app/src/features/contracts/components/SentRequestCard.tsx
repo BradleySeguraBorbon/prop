@@ -9,7 +9,7 @@ import { radii, useStyles, useTheme, type Theme } from '@/theme';
 type SentRequest = {
   id: string;
   created_at: string;
-  tenant: { name: string; last_name: string } | null;
+  tenant: { name: string; last_name: string; profile_photo: string | null } | null;
 };
 
 // Solicitud pendiente en el detalle de gestión: a quién y cuándo. Términos y acciones, en su detalle.
@@ -22,7 +22,7 @@ export function SentRequestCard({ request }: { request: SentRequest }) {
   return (
     <View style={styles.card}>
       <View style={styles.row}>
-        {request.tenant ? <Avatar name={request.tenant.name} lastName={request.tenant.last_name} tone="muted" size={42} /> : null}
+        {request.tenant ? <Avatar name={request.tenant.name} lastName={request.tenant.last_name} photoUrl={request.tenant.profile_photo} tone="muted" size={42} /> : null}
         <View style={styles.flex}>
           <Text variant="bodyLarge" weight="medium">
             {request.tenant ? `${request.tenant.name} ${request.tenant.last_name}` : ''}

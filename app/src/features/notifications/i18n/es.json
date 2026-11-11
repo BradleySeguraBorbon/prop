@@ -25,8 +25,8 @@
     "ticket": {
       "created": { "title": "Nuevo ticket #{{number}}", "body": "{{actor}} reportó «{{ticket}}» en {{property}}" },
       "assigned": { "title": "Ticket asignado #{{number}}", "body": "«{{ticket}}», en {{property}}" },
-      "updated": { "title": "Novedad en #{{number}}", "body": "{{actor}} respondió en «{{ticket}}»" },
-      "statusChanged": { "title": "Novedad en #{{number}}", "body": "{{actor}} cambió «{{ticket}}» a {{status}}" }
+      "updated": { "title": "Novedad en «{{ticket}}»", "body": "{{actor}} respondió en el ticket #{{number}}" },
+      "statusChanged": { "title": "Novedad en «{{ticket}}»", "body": "{{actor}} cambió el ticket #{{number}} a {{status}}" }
     },
     "payment": {
       "reported": { "title": "Aviso de pago", "body": "{{actor}} avisó el pago de {{month}} en {{property}}" },

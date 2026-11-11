@@ -6,6 +6,7 @@ export { DateField } from './DateField';
 export { ChipSelect } from './ChipSelect';
 export { ComingSoon } from './ComingSoon';
 export { EmptyState } from './EmptyState';
+export { ExpandableText } from './ExpandableText';
 export { Fab } from './Fab';
 export { FilterPills } from './FilterPills';
 export { FilterTabs } from './FilterTabs';

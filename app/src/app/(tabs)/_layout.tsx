@@ -1,6 +1,6 @@
 import { Tabs } from 'expo-router';
 import type { ComponentType } from 'react';
-import type { ColorValue } from 'react-native';
+import { Text as RNText, type ColorValue } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { IconBell, IconBuilding, IconFileText, IconHeart, IconHome, IconUser } from '@/components/ui';
@@ -55,7 +55,17 @@ function RoleTabs() {
         tabBarActiveTintColor: colors.brand[500],
         tabBarInactiveTintColor: colors.text.muted,
         tabBarStyle: { backgroundColor: colors.surface.card, borderTopColor: colors.border.default },
-        tabBarLabelStyle: { fontFamily: fonts.body.medium, fontSize: fontSizes.caption },
+        // Etiqueta propia para que una larga ("Notificaciones") se achique en vez de cortarse (QA-26)
+        tabBarLabel: ({ color, children }) => (
+          <RNText
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.75}
+            style={{ color, fontFamily: fonts.body.medium, fontSize: fontSizes.caption, paddingHorizontal: 2 }}
+          >
+            {children}
+          </RNText>
+        ),
       }}
     >
       <Tabs.Screen name="index" options={{ title: t('tabs.home'), tabBarIcon: tabIcon(IconHome) }} />

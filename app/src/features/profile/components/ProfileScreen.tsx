@@ -19,6 +19,7 @@ import { useFormatters } from '@/lib/format';
 import { formatPhone } from '@/lib/phone';
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
+import type { ProfileStat } from '../api';
 import { useProfileStats } from '../hooks/useProfileStats';
 import { MenuGroup, MenuRow } from './MenuRow';
 
@@ -36,6 +37,8 @@ export function ProfileScreen() {
   const { session, profile } = useAuth();
   const { signOut, isSigningOut } = useSignOut();
   const stats = useProfileStats(profile);
+  const statItems: { key: ProfileStat['key']; value: number | null }[] =
+    stats.data ?? (profile ? STAT_KEYS[profile.role].map((key) => ({ key, value: null })) : []);
 
   const header = (
     <Header
@@ -76,12 +79,14 @@ export function ProfileScreen() {
         </Pressable>
       </View>
 
-      {stats.data && stats.data.length > 0 ? (
+      {/* Mientras cargan, las mismas casillas con un guion: así el menú no se mueve al llegar los
+          números y nadie toca otra opción por error (QA-30) */}
+      {statItems.length > 0 ? (
         <View style={styles.stats}>
-          {stats.data.map((stat) => (
+          {statItems.map((stat) => (
             <View key={stat.key} style={styles.stat}>
-              <Text variant="h2" color={colors.text.onTint}>
-                {stat.value}
+              <Text variant="h2" color={stat.value === null ? colors.text.muted : colors.text.onTint}>
+                {stat.value ?? '–'}
               </Text>
               <Text variant="caption" color={colors.text.secondary} style={styles.statLabel}>
                 {t(`profile.stats.${stat.key}`)}
@@ -107,6 +112,13 @@ export function ProfileScreen() {
     </Screen>
   );
 }
+
+/** Métricas de cada rol, en el orden de fetchProfileStats: se muestran vacías mientras cargan */
+const STAT_KEYS = {
+  propietario: ['properties', 'activeContracts'],
+  gestor: ['assignedProperties', 'openTickets'],
+  inquilino: ['activeContract', 'pastContracts'],
+} as const;
 
 function ContactRow({ icon: Icon, label, value }: { icon: typeof IconMail; label: string; value: string }) {
   const { colors } = useTheme();

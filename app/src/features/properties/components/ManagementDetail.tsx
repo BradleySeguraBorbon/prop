@@ -1,9 +1,8 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Avatar, Badge, Button, IconChevronRight, IconClock, IconMapPin, IconTicket, LocationPreview, Text } from '@/components/ui';
+import { Avatar, Badge, Button, ExpandableText, IconChevronRight, IconClock, IconMapPin, IconTicket, LocationPreview, Text } from '@/components/ui';
 import { SentRequestCard } from '@/features/contracts/components/SentRequestCard';
 import { useFormatters } from '@/lib/format';
 import { radii, spacing, useStyles, useTheme, type Theme } from '@/theme';
@@ -49,7 +48,6 @@ export function ManagementDetail({
   const format = useFormatters();
   const badgeLabel = useBadgeLabel();
   const { setPublished, isSaving, error } = usePublication(onChanged);
-  const [expanded, setExpanded] = useState(false);
 
   const status = badgeLabel({ kind: 'status', status: property.status });
   const place = [property.location?.admin_area_2, property.location?.admin_area_1].filter(Boolean).join(', ');
@@ -92,14 +90,7 @@ export function ManagementDetail({
         </View>
 
         {property.description ? (
-          <View>
-            <Text variant="body" color={colors.text.secondary} numberOfLines={expanded ? undefined : 4}>
-              {property.description}
-            </Text>
-            <Text variant="body" weight="medium" color={colors.text.link} onPress={() => setExpanded((value) => !value)}>
-              {expanded ? t('detail.showLess') : t('detail.showMore')}
-            </Text>
-          </View>
+          <ExpandableText text={property.description} moreLabel={t('detail.showMore')} lessLabel={t('detail.showLess')} />
         ) : null}
 
         <Text variant="h1">
@@ -153,7 +144,7 @@ export function ManagementDetail({
         {contract ? (
           <View style={styles.card}>
             <View style={styles.row}>
-              {contract.tenant ? <Avatar name={contract.tenant.name} lastName={contract.tenant.last_name} tone="tint" size={42} /> : null}
+              {contract.tenant ? <Avatar name={contract.tenant.name} lastName={contract.tenant.last_name} photoUrl={contract.tenant.profile_photo} tone="tint" size={42} /> : null}
               <View style={styles.flex}>
                 <Text variant="bodyLarge" weight="medium">
                   {fullName(contract.tenant)}

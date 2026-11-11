@@ -198,7 +198,7 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
           {topBar(menu)}
 
           <View style={styles.person}>
-            {counterpart ? <Avatar name={counterpart.name} lastName={counterpart.last_name} size={44} tone="onBrand" /> : null}
+            {counterpart ? <Avatar name={counterpart.name} lastName={counterpart.last_name} photoUrl={counterpart.profile_photo} size={44} tone="onBrand" /> : null}
             {personInfo(false)}
           </View>
 

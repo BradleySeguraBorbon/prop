@@ -25,8 +25,8 @@
     "ticket": {
       "created": { "title": "New ticket #{{number}}", "body": "{{actor}} reported “{{ticket}}” at {{property}}" },
       "assigned": { "title": "Ticket assigned #{{number}}", "body": "“{{ticket}}”, at {{property}}" },
-      "updated": { "title": "Update on #{{number}}", "body": "{{actor}} replied on “{{ticket}}”" },
-      "statusChanged": { "title": "Update on #{{number}}", "body": "{{actor}} changed “{{ticket}}” to {{status}}" }
+      "updated": { "title": "Update on “{{ticket}}”", "body": "{{actor}} replied on ticket #{{number}}" },
+      "statusChanged": { "title": "Update on “{{ticket}}”", "body": "{{actor}} changed ticket #{{number}} to {{status}}" }
     },
     "payment": {
       "reported": { "title": "Payment notice", "body": "{{actor}} reported the {{month}} payment at {{property}}" },

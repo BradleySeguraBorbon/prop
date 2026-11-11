@@ -283,9 +283,9 @@ export async function fetchPropertyDetail(propertyId: string) {
         `id, owner_id, title, description, type, capacity, monthly_price, status, is_featured, published_at,
         location:locations(locality, admin_area_1, admin_area_2, latitude, longitude),
         photos:property_photos(url, sort_order),
-        contracts(id, start_date, end_date, payment_day, tenant:users(name, last_name)),
+        contracts(id, start_date, end_date, payment_day, tenant:users(name, last_name, profile_photo)),
         managers:property_managers(status, manager:users(name, last_name)),
-        requests:contract_requests(id, created_at, tenant:users!contract_requests_tenant_id_fkey(name, last_name))`,
+        requests:contract_requests(id, created_at, tenant:users!contract_requests_tenant_id_fkey(name, last_name, profile_photo))`,
       )
       .eq('id', propertyId)
       .eq('contracts.status', 'activo')

@@ -60,8 +60,8 @@
     "create": "Crear ticket"
   },
   "progress": {
-    "title": "Registrar avance #{{number}}",
-    "replyTitle": "Responder #{{number}}",
+    "title": "Registrar avance del ticket #{{number}}",
+    "replyTitle": "Responder ticket #{{number}}",
     "status": "Estado",
     "assignee": "Responsable",
     "scheduledFor": "Fecha de atención",

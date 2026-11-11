@@ -3,6 +3,8 @@ import '@/lib/i18n';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { StyleSheet } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AuthProvider, useAuth } from '@/features/auth/AuthProvider';
 import { ActiveContractProvider, useActiveContract } from '@/features/contracts/ActiveContractProvider';
@@ -19,17 +21,22 @@ export default function RootLayout() {
     return null;
   }
 
+  // GestureHandlerRootView: los gestos propios (ej. la galería de fotos) conviven con el scroll nativo
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <ActiveContractProvider>
-          <SplashScreenController />
-          <RootNavigator />
-        </ActiveContractProvider>
-      </AuthProvider>
-    </ThemeProvider>
+    <GestureHandlerRootView style={styles.root}>
+      <ThemeProvider>
+        <AuthProvider>
+          <ActiveContractProvider>
+            <SplashScreenController />
+            <RootNavigator />
+          </ActiveContractProvider>
+        </AuthProvider>
+      </ThemeProvider>
+    </GestureHandlerRootView>
   );
 }
+
+const styles = StyleSheet.create({ root: { flex: 1 } });
 
 // Las pestañas del inquilino dependen del contrato: esperarlo evita que la barra cambie al abrir
 function SplashScreenController() {

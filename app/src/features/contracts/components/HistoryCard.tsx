@@ -42,7 +42,7 @@ export function HistoryCard({ contract, isTenant, showProperty, pendingReview, o
       {isTenant ? (
         <PropertyThumb url={coverPhotoUrl(property?.photos ?? [])} size={50} />
       ) : tenant ? (
-        <Avatar name={tenant.name} lastName={tenant.last_name} size={44} />
+        <Avatar name={tenant.name} lastName={tenant.last_name} photoUrl={tenant.profile_photo} size={44} />
       ) : null}
 
       <View style={styles.text}>
