@@ -1,10 +1,10 @@
 import { Image } from 'expo-image';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { IconPlus, IconX, Text } from '@/components/ui';
-import { pickPhotos } from '@/lib/photos';
+import { pickPhotos, takePhoto } from '@/lib/photos';
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
 import type { TicketPhoto } from '../api';
@@ -24,19 +24,41 @@ type TicketPhotoFieldProps = {
 // Fotos de un ticket o de un avance (mockups prop_modal_*_ticket): miniaturas y un "+"
 export function TicketPhotoField({ value, onChange, max, saved = [], hint }: TicketPhotoFieldProps) {
   const { t } = useTranslation('tickets');
+  const { t: tCommon } = useTranslation();
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
   const [picking, setPicking] = useState(false);
   const remaining = max - saved.length - value.length;
 
-  async function add() {
+  async function addFrom(source: 'camera' | 'gallery') {
     setPicking(true);
     try {
-      const uris = await pickPhotos(remaining);
-      if (uris.length > 0) onChange([...value, ...uris]);
+      if (source === 'gallery') {
+        const uris = await pickPhotos(remaining);
+        if (uris.length > 0) onChange([...value, ...uris]);
+        return;
+      }
+      const uri = await takePhoto();
+      if (uri === 'denied') {
+        Alert.alert(tCommon('photos.cameraDeniedTitle'), tCommon('photos.cameraDenied'), [
+          { text: tCommon('actions.cancel'), style: 'cancel' },
+          { text: tCommon('photos.openSettings'), onPress: () => Linking.openSettings() },
+        ]);
+      } else if (uri) {
+        onChange([...value, uri]);
+      }
     } finally {
       setPicking(false);
     }
+  }
+
+  // Cámara o galería, con el diálogo del sistema
+  function add() {
+    Alert.alert(tCommon('photos.addTitle'), undefined, [
+      { text: tCommon('actions.cancel'), style: 'cancel' },
+      { text: tCommon('photos.gallery'), onPress: () => addFrom('gallery') },
+      { text: tCommon('photos.camera'), onPress: () => addFrom('camera') },
+    ]);
   }
 
   return (

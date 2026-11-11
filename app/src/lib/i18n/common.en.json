@@ -17,6 +17,14 @@
     "clear": "Clear",
     "select": "Select"
   },
+  "photos": {
+    "addTitle": "Add photo",
+    "camera": "Take photo",
+    "gallery": "Choose from gallery",
+    "cameraDeniedTitle": "No camera access",
+    "cameraDenied": "Allow camera access in your phone settings to take photos.",
+    "openSettings": "Open settings"
+  },
   "tabs": {
     "home": "Home",
     "properties": "Properties",
