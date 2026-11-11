@@ -28,10 +28,7 @@ _(vacía)_
 
 Opciones y recomendación de Claude. No se implementa hasta que el usuario decida.
 
-- [ ] **QA-33 — Inicio › Marca de la app** (todos): los inicios se ven algo vacíos y les falta identidad; la propuesta es mostrar el logo y/o el nombre para que la app se vea profesional y confiable. No está en los mockups `prop_home_*`.
-  - A) Una fila de marca arriba del inicio: el logo pequeño (sobre su recuadro de color de marca, como en la bienvenida) y "Propik" a la izquierda, y el avatar a la derecha; debajo, el saludo y el título como hoy (recomendado: identifica la app sin quitarle protagonismo al contenido y ocupa una línea).
-  - B) Solo el logo pequeño junto al saludo, sin el nombre.
-  - C) Dejar los inicios como están.
+_(ninguno)_
 
 ## Por corregir
 
@@ -62,11 +59,8 @@ Funciona, pero mal: datos, navegación, teclado, safe area.
 
 Textos, espaciados, detalles visuales.
 
-- [ ] **QA-06 — Notificaciones › Botón "Marcar leídas"** (todos): hoy es solo texto de enlace (como en el mockup `prop_notificaciones`) y no se ve como botón ni responde al toque. *Decidido: mejorar el estilo*: chip pequeño con ícono de check y efecto al presionar.
-- [ ] **QA-11 — Bienvenida › Selector de idioma** (sin sesión): el idioma solo se cambiaba en Ajustes, con sesión. *Decidido:* botón pequeño arriba a la derecha de la bienvenida (por ejemplo "ES") que abre la misma hoja de idioma de Ajustes. No está en el mockup `prop_splash`.
-- [ ] **QA-18 — Búsqueda › Limpiar filtros con IA** (buscador): después de una búsqueda con IA, que aplica varios filtros a la vez, solo se pueden limpiar uno por uno. "Limpiar filtros" hoy solo aparece cuando no hay resultados. Agregar un acceso visible para quitarlos todos.
 - [ ] **QA-20 — Splash › Contraste del logo** (todos): en el splash nativo, el logo va en blanco sobre el fondo de marca y el techo inferior (50 % de opacidad) casi no se distingue. *Decidido:* el logo no cambia; el splash usa la misma solución de la bienvenida: el logo de color de marca sobre un círculo blanco. Se genera en `npm run icons` (`splash-icon.png`) y requiere `npx expo prebuild` y recompilar.
-- [ ] **QA-32 — Historial de contratos › Fecha de cancelación** (inquilino y propietario): mejora: en un contrato cancelado, mostrar también la fecha en que se canceló (`ended_at`), sin reemplazar la fecha de fin pactada, que sirve si después se reactiva.
+- [ ] **QA-36 — Bienvenida › Frase de la app** (sin sesión): no mencionaba la gestión. *Decidido: opción A*, separando a quién va cada parte para que no parezca que un mismo usuario hace ambas: "Encuentra tu próximo alquiler o, si eres propietario, gestiona contratos, pagos y mantenimiento en un solo lugar". *(por verificar)*
 
 **Resueltos**
 
@@ -82,6 +76,13 @@ Textos, espaciados, detalles visuales.
 - [x] **QA-24 — Tickets › "Responder #1"** (todos): las hojas dicen "Responder ticket #1" y "Registrar avance del ticket #1".
 - [x] **QA-26 — Barra de pestañas › "Notificaciones" cortado** (todos): la etiqueta se achica para caber en vez de cortarse; el nombre se mantiene (es el del mockup).
 - [x] **QA-31 — Avatares › Foto de perfil de otros usuarios** (todos): los avatares de 40 px o más muestran la foto si la hay: banda del contrato, solicitudes enviadas y de reactivación, historial, dueño en el detalle público, inquilino en el detalle de gestión y búsqueda por correo. Los pequeños (bitácora, responsable de ticket) siguen con iniciales.
+- [x] **QA-06 — Notificaciones › Botón "Marcar leídas"** (todos): era solo texto de enlace. Ahora es un chip claro con ícono de doble check, efecto al presionar y un indicador mientras marca.
+- [x] **QA-11 — Bienvenida › Selector de idioma** (sin sesión): chip con el ícono de idioma y el código ("ES") arriba a la derecha de la bienvenida; abre la misma hoja de idioma de Ajustes. No está en el mockup `prop_splash`.
+- [x] **QA-32 — Historial de contratos › Fecha de cancelación** (inquilino y propietario): si el contrato terminó antes de la fecha pactada, la tarjeta agrega "Terminó el …" sin reemplazar las fechas pactadas.
+- [x] **QA-33 — Inicio › Marca de la app** (todos): fila de marca arriba de los inicios: el logo sobre su recuadro de color de marca y "Propik" a la izquierda, y el avatar a la derecha; debajo, el saludo y el título. No está en los mockups `prop_home_*`.
+- [x] **QA-34 — Inicio › Botones de la tarjeta del alquiler** (inquilino con contrato): "Ver contrato" se partía en dos líneas; los botones pasan a "Contrato" y "Pagos".
+- [x] **QA-35 — Pagos › "Fecha en que pagaste" cortado** (inquilino): la etiqueta pasa a "Fecha de pago".
+- [x] **QA-18 — Búsqueda › Búsqueda por texto y limpiar filtros** (buscador): la búsqueda por texto (IA) queda siempre a la vista sobre los filtros, sin botón para abrirla, y el chip "Limpiar filtros" (visible con algún filtro activo) vuelve al estado inicial: sin filtros, texto vacío y, en el mapa, todo el país.
 
 ## Descartado
 
