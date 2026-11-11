@@ -42,7 +42,6 @@ _(ninguno)_
 
 Funciona, pero mal: datos, navegación, teclado, safe area.
 
-
 _(ninguno)_
 
 **Resueltos**
@@ -64,7 +63,8 @@ _(ninguno)_
 
 Textos, espaciados, detalles visuales.
 
-- [ ] **QA-20 — Splash › Contraste del logo** (todos): en el splash nativo, el logo va en blanco sobre el fondo de marca y el techo inferior (50 % de opacidad) casi no se distingue. *Decidido:* el logo no cambia; el splash usa la misma solución de la bienvenida: el logo de color de marca sobre un círculo blanco. Se genera en `npm run icons` (`splash-icon.png`) y requiere `npx expo prebuild` y recompilar. *(por verificar)* `generate-icons.mjs` ya lo genera (círculo blanco con el logo en `brand.500`); los demás íconos no cambian.
+
+_(ninguno)_
 
 **Resueltos**
 
@@ -88,6 +88,7 @@ Textos, espaciados, detalles visuales.
 - [x] **QA-35 — Pagos › "Fecha en que pagaste" cortado** (inquilino): la etiqueta pasa a "Fecha de pago".
 - [x] **QA-18 — Búsqueda › Búsqueda por texto y limpiar filtros** (buscador): la búsqueda por texto (IA) queda siempre a la vista sobre los filtros, sin botón para abrirla, y el chip "Limpiar filtros" (visible con algún filtro activo) vuelve al estado inicial: sin filtros, texto vacío y, en el mapa, todo el país.
 - [x] **QA-36 — Bienvenida › Frase de la app** (sin sesión): no mencionaba la gestión. Ahora: "Gestiona y da seguimiento a tu alquiler, todo en un solo lugar" (sirve a inquilinos y propietarios).
+- [x] **QA-20 — Splash › Contraste del logo** (todos): el techo inferior casi no se distinguía en blanco sobre el fondo de marca. El logo no cambia; el splash muestra el logo en color de marca sobre un círculo blanco, como la bienvenida (generado por `npm run icons`).
 
 ## Descartado
 
