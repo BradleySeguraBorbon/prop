@@ -5,7 +5,7 @@ import { Avatar, Text } from '@/components/ui';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useTheme } from '@/theme';
 
-// Saludo con el nombre, título de la variante y avatar con iniciales
+// Saludo con el nombre, título de la variante y avatar (la foto de perfil, o las iniciales si no hay)
 export function HomeHeader({ title }: { title: string }) {
   const { t } = useTranslation('home');
   const { colors } = useTheme();
@@ -23,7 +23,7 @@ export function HomeHeader({ title }: { title: string }) {
           {title}
         </Text>
       </View>
-      {profile ? <Avatar name={profile.name} lastName={profile.last_name} /> : null}
+      {profile ? <Avatar name={profile.name} lastName={profile.last_name} photoUrl={profile.profile_photo} /> : null}
     </View>
   );
 }
