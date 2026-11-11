@@ -42,7 +42,8 @@ _(ninguno)_
 
 Funciona, pero mal: datos, navegación, teclado, safe area.
 
-- [ ] **QA-17 — Proyecto › Análisis de seguridad**: revisión enfocada de la API (auth, validación, errores) y de las políticas RLS y funciones `security definer`; se corrige solo lo grave. *Decidido: revisión enfocada antes de la entrega.*
+
+_(ninguno)_
 
 **Resueltos**
 
@@ -54,6 +55,10 @@ Funciona, pero mal: datos, navegación, teclado, safe area.
 - [x] **QA-13 — Detalle de propiedad › Galería** (todos): costaba deslizar las fotos de lado porque el gesto competía con el scroll vertical. La galería es ahora un gesto propio (no un ScrollView horizontal): un poco de movimiento lateral la toma y el vertical se cede a la pantalla; en los extremos el arrastre se frena.
 - [x] **QA-19 — Encabezados › Títulos cortados** (todos): títulos como "Solicitud de contrato" se cortaban porque el encabezado reservaba 84 px a cada lado. Ahora reserva 36 px (el botón de volver) y el título se achica hasta 80 % antes de cortarse.
 - [x] **QA-30 — Perfil › El menú se movía al cargar** (todos): las métricas llegaban después y empujaban el menú, y quien tocaba rápido presionaba otra opción. Las casillas aparecen desde el inicio con "–" hasta que llegan los números.
+- [x] **QA-17 — Proyecto › Análisis de seguridad**: revisión enfocada, sin hallazgos graves ni cambios de código.
+  - **API:** todas las rutas con usuario exigen el JWT de Supabase (`getClaims`) y consultan con ese token, así que RLS aplica igual que desde la app; la secret key solo se usa en el webhook y en la pasarela demo. Entradas validadas con zod, también la respuesta de la IA. Webhook con secreto comparado en tiempo constante. Límite por usuario en IA (10/min) y geocodificación (30/min). Errores 500 sin detalles internos. CORS abierto es aceptable: la API usa tokens Bearer, no cookies.
+  - **Base:** las 20 tablas tienen RLS; todas las funciones `security definer` fijan `search_path`; `complete_checkout` solo para `service_role` y `create_checkout` solo para `authenticated`; los usuarios solo editan nombre, apellido, teléfono y foto (grants por columna). Storage: fotos de propiedades y de perfil públicas para leer y escritura limitada al dueño; adjuntos de tickets privados y solo para los participantes, con plan vigente.
+  - **Riesgos aceptados para la v1:** (1) la pasarela demo activa planes sin cobrar: en producción `PAYMENT_GATEWAY` va vacío hasta integrar la real; (2) el límite de uso vive en memoria, válido con una sola instancia de Render; (3) nombre, teléfono y correo del dueño de una propiedad publicada son visibles sin sesión, a propósito, porque son el contacto del catálogo.
 
 ### Menor
 
