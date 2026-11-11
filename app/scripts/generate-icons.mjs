@@ -39,6 +39,20 @@ async function symbol(svg, scale) {
     .toBuffer();
 }
 
+// Splash: el logo en color de marca sobre un círculo blanco, como en la bienvenida. En blanco
+// directo sobre el fondo de marca, el techo inferior (a media opacidad) casi no se veía (QA-20)
+const logoOnWhite = Buffer.from(logo.toString().replaceAll('#fff', colors.brand[500]));
+const SPLASH_LOGO_SCALE = 0.62;
+async function splashIcon() {
+  const circle = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}"><circle cx="${SIZE / 2}" cy="${SIZE / 2}" r="${SIZE / 2}" fill="#fff"/></svg>`,
+  );
+  return sharp(circle)
+    .composite([{ input: await symbol(logoOnWhite, SPLASH_LOGO_SCALE) }])
+    .png()
+    .toBuffer();
+}
+
 const backgroundPng = await sharp(background).png().toBuffer();
 const symbolFull = await symbol(logo, 1);
 // Sin canal alfa: la App Store rechaza íconos con transparencia
@@ -50,8 +64,8 @@ const files = {
   'android-icon-background.png': backgroundPng,
   'android-icon-foreground.png': await symbol(logo, ADAPTIVE_SCALE),
   'android-icon-monochrome.png': await symbol(logoMono, ADAPTIVE_SCALE),
-  // El fondo del splash lo pone app.json; aquí solo va el símbolo
-  'splash-icon.png': symbolFull,
+  // El fondo del splash lo pone app.json; aquí va el círculo blanco con el logo
+  'splash-icon.png': await splashIcon(),
   'favicon.png': await sharp(iconPng).resize(196, 196).png().toBuffer(),
 };
 

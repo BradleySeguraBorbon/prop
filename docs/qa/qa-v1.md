@@ -59,7 +59,7 @@ Funciona, pero mal: datos, navegación, teclado, safe area.
 
 Textos, espaciados, detalles visuales.
 
-- [ ] **QA-20 — Splash › Contraste del logo** (todos): en el splash nativo, el logo va en blanco sobre el fondo de marca y el techo inferior (50 % de opacidad) casi no se distingue. *Decidido:* el logo no cambia; el splash usa la misma solución de la bienvenida: el logo de color de marca sobre un círculo blanco. Se genera en `npm run icons` (`splash-icon.png`) y requiere `npx expo prebuild` y recompilar.
+- [ ] **QA-20 — Splash › Contraste del logo** (todos): en el splash nativo, el logo va en blanco sobre el fondo de marca y el techo inferior (50 % de opacidad) casi no se distingue. *Decidido:* el logo no cambia; el splash usa la misma solución de la bienvenida: el logo de color de marca sobre un círculo blanco. Se genera en `npm run icons` (`splash-icon.png`) y requiere `npx expo prebuild` y recompilar. *(por verificar)* `generate-icons.mjs` ya lo genera (círculo blanco con el logo en `brand.500`); los demás íconos no cambian.
 
 **Resueltos**
 
