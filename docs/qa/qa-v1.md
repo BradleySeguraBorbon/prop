@@ -22,14 +22,16 @@ Registro de los bugs y correcciones encontrados al probar la app antes de la ver
 
 ## Bandeja de entrada
 
-- Al abrir la pestaña de ajustes en el navbar, muestra unas opciones, pero luego de 1 o 2 segundos se actualiza y muestra todas, eso hace que un uusario que trabaje muy rapido seleccione por ejemplo cerrar sesión rapidamente y luego se myestren todas las opciones, daña la UX
-- En la pantalla de gestión de contrato se sigue mostrando BP en el avatar en lugar de la imagen de perfil del propietario o inquilino según corresponda, revisar esto en todos los avatares, hay que mantener consistencia
+_(vacía)_
 
 ## Requiere decisión
 
 Opciones y recomendación de Claude. No se implementa hasta que el usuario decida.
 
-_(ninguno)_
+- [ ] **QA-33 — Inicio › Marca de la app** (todos): los inicios se ven algo vacíos y les falta identidad; la propuesta es mostrar el logo y/o el nombre para que la app se vea profesional y confiable. No está en los mockups `prop_home_*`.
+  - A) Una fila de marca arriba del inicio: el logo pequeño (sobre su recuadro de color de marca, como en la bienvenida) y "Propik" a la izquierda, y el avatar a la derecha; debajo, el saludo y el título como hoy (recomendado: identifica la app sin quitarle protagonismo al contenido y ocupa una línea).
+  - B) Solo el logo pequeño junto al saludo, sin el nombre.
+  - C) Dejar los inicios como están.
 
 ## Por corregir
 
@@ -43,9 +45,7 @@ _(ninguno)_
 
 Funciona, pero mal: datos, navegación, teclado, safe area.
 
-- [ ] **QA-13 — Detalle de propiedad › Galería** (todos): cuesta deslizar las fotos de lado; el gesto se confunde con el scroll vertical de la pantalla.
 - [ ] **QA-17 — Proyecto › Análisis de seguridad**: revisión enfocada de la API (auth, validación, errores) y de las políticas RLS y funciones `security definer`; se corrige solo lo grave. *Decidido: revisión enfocada antes de la entrega.*
-- [ ] **QA-19 — Encabezados › Títulos cortados** (todos): títulos como "Solicitud de contrato" o "Detalles de propiedad" se cortan ("Solicitu…"). El encabezado reserva 84 px a cada lado del título para centrarlo aunque no haya acción a la derecha. Plan: reservar solo lo que ocupan el botón de volver y la acción, y que el texto se reduzca un poco antes de cortarse.
 
 **Resueltos**
 
@@ -54,6 +54,9 @@ Funciona, pero mal: datos, navegación, teclado, safe area.
 - [x] **QA-05 — Perfil › Cerrar sesión** (todos): no siempre cerraba al primer toque, sin indicar que estaba cerrando. La fila muestra un indicador y queda bloqueada mientras cierra; si falla el cierre de Google, la sesión se cierra igual.
 - [x] **QA-12 — Inicio › Recomendados para ti** (inquilino sin contrato): las tarjetas no respondían un momento después de deslizar: mientras el carrusel seguía en movimiento, el primer toque solo lo detenía. Ahora frena rápido y se detiene en cada tarjeta.
 - [x] **QA-27 — Pagos › Tarjeta de un pago atrasado** (propietario): "Marcar pagado" se montaba sobre la etiqueta de estado. La tarjeta va en dos filas: el mes con la etiqueta a la derecha, y debajo el detalle con "Marcar pagado", bajo la etiqueta.
+- [x] **QA-13 — Detalle de propiedad › Galería** (todos): costaba deslizar las fotos de lado porque el gesto competía con el scroll vertical. La galería es ahora un gesto propio (no un ScrollView horizontal): un poco de movimiento lateral la toma y el vertical se cede a la pantalla; en los extremos el arrastre se frena.
+- [x] **QA-19 — Encabezados › Títulos cortados** (todos): títulos como "Solicitud de contrato" se cortaban porque el encabezado reservaba 84 px a cada lado. Ahora reserva 36 px (el botón de volver) y el título se achica hasta 80 % antes de cortarse.
+- [x] **QA-30 — Perfil › El menú se movía al cargar** (todos): las métricas llegaban después y empujaban el menú, y quien tocaba rápido presionaba otra opción. Las casillas aparecen desde el inicio con "–" hasta que llegan los números.
 
 ### Menor
 
@@ -63,10 +66,7 @@ Textos, espaciados, detalles visuales.
 - [ ] **QA-11 — Bienvenida › Selector de idioma** (sin sesión): el idioma solo se cambiaba en Ajustes, con sesión. *Decidido:* botón pequeño arriba a la derecha de la bienvenida (por ejemplo "ES") que abre la misma hoja de idioma de Ajustes. No está en el mockup `prop_splash`.
 - [ ] **QA-18 — Búsqueda › Limpiar filtros con IA** (buscador): después de una búsqueda con IA, que aplica varios filtros a la vez, solo se pueden limpiar uno por uno. "Limpiar filtros" hoy solo aparece cuando no hay resultados. Agregar un acceso visible para quitarlos todos.
 - [ ] **QA-20 — Splash › Contraste del logo** (todos): en el splash nativo, el logo va en blanco sobre el fondo de marca y el techo inferior (50 % de opacidad) casi no se distingue. *Decidido:* el logo no cambia; el splash usa la misma solución de la bienvenida: el logo de color de marca sobre un círculo blanco. Se genera en `npm run icons` (`splash-icon.png`) y requiere `npx expo prebuild` y recompilar.
-- [ ] **QA-21 — Detalle de propiedad › "Ver más"** (todos): aparece siempre, aunque la descripción quepa en las 4 líneas. Debe aparecer solo si el texto se corta (vista pública y de gestión).
-- [ ] **QA-23 — Notificaciones › Título de tickets** (todos): el título dice "Novedad en #1". Debe nombrar el ticket por su título, por ejemplo "Novedad en «Fuga en el baño»", y el número pasa al texto. Solo cambian las traducciones: el título del ticket ya viene en los datos de la notificación.
-- [ ] **QA-24 — Tickets › "Responder #1"** (todos): los títulos de las hojas dicen "Responder #1"; deben decir "Responder ticket #1", y lo mismo donde aparezca solo el número.
-- [ ] **QA-26 — Barra de pestañas › "Notificaciones" cortado** (todos): la etiqueta de la pestaña se corta ("Notificacion…") en pantallas angostas. Plan: mantener el nombre (es el del mockup) y que las etiquetas se ajusten al ancho (texto que se reduce un poco antes de cortarse).
+- [ ] **QA-32 — Historial de contratos › Fecha de cancelación** (inquilino y propietario): mejora: en un contrato cancelado, mostrar también la fecha en que se canceló (`ended_at`), sin reemplazar la fecha de fin pactada, que sirve si después se reactiva.
 
 **Resueltos**
 
@@ -77,6 +77,11 @@ Textos, espaciados, detalles visuales.
 - [x] **QA-22 — Inicio › Contador de notificaciones** (propietario y gestor): ahora es rojo, como en la barra de pestañas.
 - [x] **QA-28 — Inicio › Avatar abre Perfil** (todos): al tocar la foto o las iniciales del inicio se abre la pestaña Perfil.
 - [x] **QA-29 — Tickets › Detalle en una sola tarjeta** (todos): el reporte y su atención van en una tarjeta, con un separador ligero como en la lista; el responsable tiene más ancho que la fecha. Los avatares muy pequeños usan iniciales, no la foto.
+- [x] **QA-21 — Detalle de propiedad › "Ver más"** (todos): aparecía siempre. Ahora solo si la descripción pasa de 4 líneas (componente `ExpandableText`, que mide el texto completo), en la vista pública y la de gestión.
+- [x] **QA-23 — Notificaciones › Título de tickets** (todos): decía "Novedad en #1". Ahora nombra el ticket ("Novedad en «Fuga en el baño»") y el número va en el texto; también al cambiar el estado. Solo cambiaron las traducciones.
+- [x] **QA-24 — Tickets › "Responder #1"** (todos): las hojas dicen "Responder ticket #1" y "Registrar avance del ticket #1".
+- [x] **QA-26 — Barra de pestañas › "Notificaciones" cortado** (todos): la etiqueta se achica para caber en vez de cortarse; el nombre se mantiene (es el del mockup).
+- [x] **QA-31 — Avatares › Foto de perfil de otros usuarios** (todos): los avatares de 40 px o más muestran la foto si la hay: banda del contrato, solicitudes enviadas y de reactivación, historial, dueño en el detalle público, inquilino en el detalle de gestión y búsqueda por correo. Los pequeños (bitácora, responsable de ticket) siguen con iniciales.
 
 ## Descartado
 
