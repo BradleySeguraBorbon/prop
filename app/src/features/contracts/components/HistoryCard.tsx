@@ -36,6 +36,17 @@ export function HistoryCard({ contract, isTenant, showProperty, pendingReview, o
     ? `${format.mediumDate(contract.start_date)} – ${format.mediumDate(contract.end_date)}`
     : t('history.since', { date: format.mediumDate(contract.start_date) });
   const price = t('history.perMonth', { amount: format.currency(contract.monthly_amount) });
+  // Si terminó antes de lo pactado (cancelado), se muestra cuándo, sin reemplazar la fecha de
+  // fin pactada, que sirve si se reactiva (QA-32)
+  const endedEarly =
+    contract.ended_at && (!contract.end_date || contract.ended_at.slice(0, 10) < contract.end_date)
+      ? t('history.endedEarly', { date: format.mediumDate(new Date(contract.ended_at)) })
+      : null;
+  const endedLine = endedEarly ? (
+    <Text variant="caption" color={colors.semantic.warning.text}>
+      {endedEarly}
+    </Text>
+  ) : null;
 
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
@@ -59,6 +70,7 @@ export function HistoryCard({ contract, isTenant, showProperty, pendingReview, o
             <Text variant="caption" color={colors.text.secondary}>
               {`${dates} · ${price}`}
             </Text>
+            {endedLine}
           </>
         ) : (
           <>
@@ -73,6 +85,7 @@ export function HistoryCard({ contract, isTenant, showProperty, pendingReview, o
             <Text variant="caption" color={colors.text.secondary}>
               {dates}
             </Text>
+            {endedLine}
             <Text variant="caption" color={colors.text.secondary}>
               {price}
             </Text>

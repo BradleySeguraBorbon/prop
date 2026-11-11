@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 
-import { MapMarker, MapView, type MapBounds, type MapHandle } from '@/components/ui';
+import { COSTA_RICA_CENTER, COSTA_RICA_ZOOM, MapMarker, MapView, type MapBounds, type MapHandle } from '@/components/ui';
 import { useFormatters } from '@/lib/format';
 
 import { searchProperties, type SearchResult } from '../api';
@@ -14,13 +14,15 @@ type SearchMapProps = {
   results: SearchResult[];
   /** Bordes visibles: la pantalla busca dentro de ellos */
   onBoundsChange: (bounds: MapBounds) => void;
+  /** Cambia al limpiar todos los filtros: el mapa vuelve a la vista inicial */
+  resetCount: number;
 };
 
 const CARD_GAP = 10;
 const SIDE = 16;
 
 // Vista de mapa de la búsqueda: un marcador con el precio por propiedad y sus tarjetas abajo
-export function SearchMap({ filters, results, onBoundsChange }: SearchMapProps) {
+export function SearchMap({ filters, results, resetCount, onBoundsChange }: SearchMapProps) {
   const format = useFormatters();
   const { width } = useWindowDimensions();
   const mapRef = useRef<MapHandle>(null);
@@ -64,6 +66,10 @@ export function SearchMap({ filters, results, onBoundsChange }: SearchMapProps) 
   useEffect(() => {
     if (area) mapRef.current?.fitBounds(area.bounds);
   }, [area]);
+
+  useEffect(() => {
+    if (resetCount > 0) mapRef.current?.moveTo({ center: COSTA_RICA_CENTER, zoom: COSTA_RICA_ZOOM });
+  }, [resetCount]);
 
   function selectFromMarker(id: string) {
     setSelectedId(id);

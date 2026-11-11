@@ -56,7 +56,7 @@
   "next": {
     "title": "Próximo pago: {{month}}",
     "detail": "{{amount}} · vence el {{date}}",
-    "paidOn": "Fecha en que pagaste",
+    "paidOn": "Fecha de pago",
     "reference": "Nota o referencia (opcional)",
     "submit": "Enviar aviso de pago",
     "awaiting": "Enviaste el aviso el {{date}}. Falta que el propietario lo confirme.",

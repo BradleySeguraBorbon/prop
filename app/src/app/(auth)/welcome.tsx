@@ -1,19 +1,33 @@
 import { router, useFocusEffect } from 'expo-router';
 import { setStatusBarStyle } from 'expo-status-bar';
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Button, Logo, Screen, Text } from '@/components/ui';
+import { Button, IconLanguage, Logo, Screen, Text } from '@/components/ui';
 import { GoogleButton } from '@/features/auth/components/GoogleButton';
 import { LegalText } from '@/features/auth/components/LegalText';
-import { fontSizes, fonts, useStyles, useTheme, type Theme } from '@/theme';
+import { LanguageSheet } from '@/features/profile/components/LanguageSheet';
+import { readLanguagePreference, setLanguagePreference, type LanguagePreference } from '@/lib/i18n/language';
+import { fontSizes, fonts, radii, useStyles, useTheme, type Theme } from '@/theme';
 
 // Bienvenida (mockup 4. Login/prop_splash): marca y accesos a iniciar sesión, crear cuenta o Google
 export default function Welcome() {
-  const { t } = useTranslation(['auth', 'common']);
+  const { t, i18n } = useTranslation(['auth', 'common', 'profile']);
   const { colors, statusBar } = useTheme();
   const styles = useStyles(createStyles);
+  const [language, setLanguage] = useState<LanguagePreference>('system');
+  const [languageOpen, setLanguageOpen] = useState(false);
+
+  useEffect(() => {
+    readLanguagePreference().then(setLanguage);
+  }, []);
+
+  async function changeLanguage(preference: LanguagePreference) {
+    setLanguage(preference);
+    setLanguageOpen(false);
+    await setLanguagePreference(preference);
+  }
 
   // Fondo de marca: barra de estado clara solo mientras esta pantalla está enfocada,
   // porque sigue montada debajo del login y del registro
@@ -26,6 +40,20 @@ export default function Welcome() {
 
   return (
     <Screen surface="brand">
+      {/* Idioma antes de iniciar sesión (QA-11): la misma hoja de Ajustes. No está en el mockup */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t('profile:settings.language')}
+        hitSlop={8}
+        onPress={() => setLanguageOpen(true)}
+        style={({ pressed }) => [styles.languageChip, pressed && styles.pressed]}
+      >
+        <IconLanguage size={14} color={colors.text.onBrand} />
+        <Text variant="caption" weight="semibold" color={colors.text.onBrand}>
+          {i18n.language.slice(0, 2).toUpperCase()}
+        </Text>
+      </Pressable>
+
       <View style={styles.brand}>
         <View style={styles.logo}>
           <Logo size={60} color={colors.brand[500]} />
@@ -50,6 +78,8 @@ export default function Welcome() {
           align="center"
         />
       </View>
+
+      <LanguageSheet visible={languageOpen} value={language} onChange={changeLanguage} onClose={() => setLanguageOpen(false)} />
     </Screen>
   );
 }
@@ -69,4 +99,15 @@ const createStyles = ({ colors }: Theme) =>
     name: { fontFamily: fonts.heading.bold, fontSize: fontSizes.h1 * 2, color: colors.text.onBrand, letterSpacing: -0.5 },
     tagline: { textAlign: 'center', maxWidth: 290, lineHeight: 24 },
     actions: { gap: 10 },
+    languageChip: {
+      alignSelf: 'flex-end',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+      paddingVertical: 5,
+      paddingHorizontal: 10,
+      borderRadius: radii.pill,
+      backgroundColor: colors.overlayOnBrand.medium,
+    },
+    pressed: { opacity: 0.7 },
   });

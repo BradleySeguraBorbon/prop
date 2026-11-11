@@ -31,7 +31,6 @@
     }
   },
   "ai": {
-    "toggle": "Buscar con IA",
     "label": "Describe lo que buscas",
     "placeholder": "Ej. cuarto para 2 cerca de la UNA",
     "submit": "Buscar",

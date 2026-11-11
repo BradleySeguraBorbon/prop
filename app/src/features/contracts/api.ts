@@ -354,7 +354,7 @@ export async function fetchContractHistory({ tenantId, propertyId }: ContractHis
   let query = supabase
     .from('contracts')
     .select(
-      `id, start_date, end_date, monthly_amount, tenant_id, review_deadline,
+      `id, start_date, end_date, ended_at, monthly_amount, tenant_id, review_deadline,
       property:properties(id, title, owner_id, owner:users(name, last_name, profile_photo), photos:property_photos(url, sort_order)),
       tenant:users(name, last_name, profile_photo),
       reviews(author_id)`,

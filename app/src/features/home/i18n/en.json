@@ -29,8 +29,8 @@
     "dueInDays": "Next payment in {{count}} days",
     "dueDetail": "{{amount}} · due {{date}}",
     "noUpcoming": "No upcoming payments",
-    "viewContract": "View contract",
-    "viewPayments": "View payments",
+    "viewContract": "Contract",
+    "viewPayments": "Payments",
     "recentActivity": "Recent activity",
     "noActivity": "There's no activity on your contract yet."
   },

@@ -31,7 +31,6 @@
     }
   },
   "ai": {
-    "toggle": "Search with AI",
     "label": "Describe what you're looking for",
     "placeholder": "E.g. room for 2 near UNA",
     "submit": "Search",

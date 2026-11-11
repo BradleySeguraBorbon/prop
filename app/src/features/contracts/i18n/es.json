@@ -167,6 +167,7 @@
     "count_other": "{{count}} contratos finalizados",
     "owner": "Propietario: {{name}}",
     "since": "Desde {{date}}",
+    "endedEarly": "Terminó el {{date}}",
     "perMonth": "{{amount}}/mes",
     "unknownTenant": "Inquilino",
     "pendingReview": "Reseña pendiente",
