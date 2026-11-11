@@ -7,6 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "prop",
     "userInterfaceStyle": "light",
+    "owner": "propik",
     "ios": {
       "bundleIdentifier": "com.propik.app",
       "infoPlist": {
@@ -53,6 +54,16 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "expo-navigation-bar": {
+        "enforceContrast": false,
+        "style": "dark"
+      },
+      "eas": {
+        "projectId": "f1a8d71d-9ae0-4acf-a848-641cecf1ab67"
+      }
     }
   }
 }
