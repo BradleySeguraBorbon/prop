@@ -14,8 +14,6 @@ export type QuickAction = {
   badge?: number;
   /** 'alert' pinta el contador en rojo (ej. tickets abiertos del inquilino) */
   badgeTone?: 'brand' | 'alert';
-  /** Acceso secundario en tono neutro (ej. Buscar del inquilino con contrato) */
-  neutral?: boolean;
   /** Sin destino todavía (pantalla por construir), se muestra sin acción */
   onPress?: () => void;
 };
@@ -27,7 +25,7 @@ export function QuickActions({ actions }: { actions: QuickAction[] }) {
 
   return (
     <View style={styles.row}>
-      {actions.map(({ key, icon: Icon, label, badge = 0, badgeTone = 'brand', neutral, onPress }) => (
+      {actions.map(({ key, icon: Icon, label, badge = 0, badgeTone = 'brand', onPress }) => (
         <Pressable
           key={key}
           accessibilityRole={onPress ? 'button' : undefined}
@@ -36,8 +34,8 @@ export function QuickActions({ actions }: { actions: QuickAction[] }) {
           onPress={onPress}
           style={({ pressed }) => [styles.item, pressed && styles.pressed]}
         >
-          <View style={[styles.tile, neutral && styles.neutralTile]}>
-            <Icon size={24} color={neutral ? colors.text.secondary : colors.text.onTint} />
+          <View style={styles.tile}>
+            <Icon size={24} color={colors.text.onTint} />
             {badge > 0 ? (
               <View style={[styles.badge, badgeTone === 'alert' && styles.alertBadge]}>
                 <Text variant="micro" weight="semibold" color={colors.text.onBrand}>
@@ -70,7 +68,6 @@ const createStyles = ({ colors }: Theme) =>
       alignItems: 'center',
       justifyContent: 'center',
     },
-    neutralTile: { backgroundColor: colors.surface.neutralChip },
     badge: {
       position: 'absolute',
       top: -4,

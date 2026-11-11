@@ -63,8 +63,8 @@ _(ninguno)_
 
 Textos, espaciados, detalles visuales.
 
-
-_(ninguno)_
+- [X] **QA-37 — Mi contrato › Encabezado superior duplicado al entrar** (propietario; no se ha visto en otros roles): al entrar a un contrato, justo después de cargar, se ven por un breve momento dos elementos a la vez en la parte superior: uno que se mantiene mientras aparece el otro. Se espera que solo se vea uno, sin parpadeo ni superposición durante la carga. *(por verificar)* Causa probable: la banda compacta calcula cuándo aparecer con el alto de la banda completa y el suyo; si se medía primero la compacta, el rango quedaba mal y se veía encima de la completa hasta medir la otra. Ahora permanece invisible hasta tener ambas medidas (`ContractOverview`).
+- [X] **QA-38 — Inicio › Acceso a la búsqueda** (inquilino con y sin contrato) *(por verificar)*: la búsqueda era poco visible: con contrato, "Buscar" era la acción rápida más apagada (tono neutro); sin contrato, el acceso directo era "Mapa", que abre la misma pantalla. *Decidido:* en ambos inicios, "Buscar" (lupa) es una acción rápida con el estilo normal. Con contrato: Tickets · Bitácora · Reseñas · Buscar. Sin contrato: Buscar · Guardados · Historial · Reseñas (Buscar reemplaza a Mapa; el mapa sigue a un toque con el selector lista/mapa de la búsqueda). Sin contrato, además queda el enlace grande de la tarjeta de arriba. Pendiente de decidir: ahí Historial y Reseñas llevan a la misma pantalla.
 
 **Resueltos**
 

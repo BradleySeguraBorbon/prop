@@ -118,7 +118,7 @@ export function TenantHome({ contract }: { contract: ActiveContract }) {
               },
               // Las reseñas son de contratos terminados: el historial marca las pendientes
               { key: 'reviews', icon: IconStar, label: t('quickActions.reviews'), onPress: () => router.push('/contracts/history') },
-              { key: 'search', icon: IconSearch, label: t('quickActions.search'), neutral: true, onPress: () => router.push('/search') },
+              { key: 'search', icon: IconSearch, label: t('quickActions.search'), onPress: () => router.push('/search') },
             ]}
           />
 

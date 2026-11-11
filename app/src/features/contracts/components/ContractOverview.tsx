@@ -89,6 +89,9 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
     scrollY.value = event.contentOffset.y;
   });
   const compactStyle = useAnimatedStyle(() => {
+    // Hasta medir las dos bandas el rango no existe: sin esto, si la compacta se mide antes que la
+    // completa, `end` queda en 1 y la compacta se ve un instante sobre la completa al entrar
+    if (bandHeight.value === 0 || compactHeight.value === 0) return { opacity: 0, transform: [{ translateY: -COMPACT_SLIDE }] };
     const end = Math.max(bandHeight.value - compactHeight.value, 1);
     const progress = interpolate(scrollY.value, [end - COMPACT_FADE, end], [0, 1], Extrapolation.CLAMP);
     return { opacity: progress, transform: [{ translateY: (1 - progress) * -COMPACT_SLIDE }] };

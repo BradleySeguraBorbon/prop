@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { IconHeart, IconHistory, IconMap, IconSparkles, IconStar, Text } from '@/components/ui';
+import { IconHeart, IconHistory, IconSearch, IconSparkles, IconStar, Text } from '@/components/ui';
 import { TenantRequests } from '@/features/contracts/components/TenantRequests';
 import { spacing, useTheme } from '@/theme';
 
@@ -37,7 +37,8 @@ export function SeekerHome({ tenantId }: { tenantId: string }) {
 
           <QuickActions
             actions={[
-              { key: 'map', icon: IconMap, label: t('quickActions.map'), onPress: () => router.push({ pathname: '/search', params: { view: 'map' } }) },
+              // El mapa se alcanza con el selector lista/mapa de la búsqueda
+              { key: 'search', icon: IconSearch, label: t('quickActions.search'), onPress: () => router.push('/search') },
               { key: 'saved', icon: IconHeart, label: t('quickActions.saved'), onPress: () => router.navigate('/saved') },
               { key: 'history', icon: IconHistory, label: t('quickActions.history'), onPress: () => router.push('/contracts/history') },
               // Las reseñas se hacen desde cada contrato: el historial marca las pendientes
