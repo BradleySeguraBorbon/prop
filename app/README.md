@@ -1,6 +1,6 @@
 # Prop — Cliente móvil
 
-La app se llama **Propik**. "Prop" es el nombre en clave del proyecto (repo, carpetas, `slug`, esquema `prop://`, paquete `com.prop.app`); el nombre comercial solo está en lo que ve el usuario: `name` en `app.json` y la clave `appName` de i18n (`common`), que los textos traducidos insertan con `$t(common:appName)`.
+La app se llama **Propik**. "Prop" es el nombre en clave del proyecto (repo, carpetas, `slug`, esquema `prop://`); el nombre comercial está en lo que ve el usuario: `name` en `app.json`, el paquete `com.propik.app` y la clave `appName` de i18n (`common`), que los textos traducidos insertan con `$t(common:appName)`.
 
 Cliente en React Native + Expo (Expo Router). El modelo de datos, los roles, RLS y los planes están en el [README raíz](../README.md). Este documento define **qué pantallas existen, dónde van y quién puede hacer qué en cada una**.
 
@@ -21,7 +21,7 @@ npx tsc --noEmit            # typecheck antes de dar algo por terminado
 
 - **Cuándo recompilar:** solo hace falta volver a correr `npx expo run:android` al agregar una librería con código nativo o al cambiar `app.json`. Los cambios de JS y TS se ven al instante con `npx expo start`.
 - **La carpeta `android/` se genera** (`npx expo prebuild`) y está en `.gitignore`: nunca se edita a mano. Lo nativo se configura en `app.json` y los plugins.
-- **Paquete:** `com.prop.app`. Se puede cambiar mientras la app no esté publicada en una tienda; después ya no. Si se cambia, hay que registrar el nuevo paquete (con su SHA-1) en el cliente Android de Google Sign-In.
+- **Paquete:** `com.propik.app` (Android e iOS). Se puede cambiar mientras la app no esté publicada en una tienda; después ya no. Si se cambia, hay que crear en Google Cloud los clientes OAuth Android del nuevo paquete (uno por SHA-1: el de debug y el de EAS) y regenerar `android/` con `npx expo prebuild --clean`.
 
 ### Logo e íconos
 
@@ -44,7 +44,7 @@ npx eas-cli build -p android --profile preview    # genera el APK; el enlace o e
 ```
 
 - `EXPO_PUBLIC_API_URL` en `eas.json` apunta a la API en Render (`https://prop-api-mmu3.onrender.com`). Si el servicio cambia de URL, actualizarla en los tres perfiles.
-- **Google Sign-In en el APK:** el keystore de EAS tiene su propio SHA-1 (`npx eas-cli credentials -p android`). Hay que crear en Google Cloud otro cliente OAuth **Android** con `com.prop.app` y ese SHA-1.
+- **Google Sign-In en el APK:** el keystore de EAS tiene su propio SHA-1 (`npx eas-cli credentials -p android`). Hay que crear en Google Cloud otro cliente OAuth **Android** con `com.propik.app` y ese SHA-1.
 - La carpeta `android/` local se queda con el nombre y los íconos anteriores: para ver los nuevos en un build local, `npx expo prebuild --clean` y recompilar. EAS genera la suya en cada build.
 
 Tipos del esquema, que se regeneran tras cada migración. Se ejecuta desde la raíz del repo:

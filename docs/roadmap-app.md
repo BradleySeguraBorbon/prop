@@ -199,13 +199,13 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
 Entrega final: 13/11/2026. Las etapas van en orden. **(Claude)** es código o documentación; **(Manual)** se hace en dashboards, cuentas o la terminal.
 
 - [x] **Etapa 31 — Identidad visual (Claude).** Logo reemplazable: una sola fuente y todo lo demás se genera de ella.
-  - **Nombre:** "Prop" es el nombre en clave del proyecto (repo, código, servicios como Render y Supabase, `slug`, esquema `prop://`). El nombre comercial se decide junto con el logo y solo cambia lo que ve el usuario: `name` en `app.json` y una clave `appName` de i18n que interpolan los textos que hoy dicen "Prop". El paquete `com.prop.app` solo se cambia antes de publicar en Google Play (después ya no se puede).
+  - **Nombre:** "Prop" es el nombre en clave del proyecto (repo, código, servicios como Render y Supabase, `slug`, esquema `prop://`). El nombre comercial se decide junto con el logo y solo cambia lo que ve el usuario: `name` en `app.json` y una clave `appName` de i18n que interpolan los textos que hoy dicen "Prop". El paquete solo se cambia antes de publicar en Google Play (después ya no se puede).
   - Fuente única en `app/assets/brand/`: `logo.svg` (a color) y `logo-mono.svg` (silueta de un color, para el ícono monocromo de Android y el splash).
   - `npm run icons` (script `app/scripts/generate-icons.mjs`, con `sharp` como dependencia de desarrollo) genera desde esos SVG `icon`, el ícono adaptable de Android (fondo, frente y monocromo), el splash y el favicon en `assets/images/`. Los colores de fondo salen de la marca del tema.
   - Componente `Logo` en `components/ui` (con `react-native-svg`), que usa la bienvenida en lugar de `IconHome`.
   - El ícono de iOS pasa a `icon.png` (se borra `assets/expo.icon`, que es de Expo).
   - **Cambiar el logo después:** reemplazar los dos SVG, `npm run icons` y recompilar (los íconos y el splash son nativos).
-  - [x] (Manual) Elegir el logo: dos techos con chimenea, en `app/assets/brand/`. Nombre comercial: **Propik**. El paquete se queda en `com.prop.app` mientras no se publique en Google Play.
+  - [x] (Manual) Elegir el logo: dos techos con chimenea, en `app/assets/brand/`. Nombre comercial: **Propik**, con paquete `com.propik.app` (Android e iOS; antes `com.prop.app`).
 - [x] **Etapa 32 — Pasarela demo.**
   - [x] (Claude) `demoGateway` en `api/src/lib/payments/demo.ts`, activa con `PAYMENT_GATEWAY=demo`: aprueba el pago con `complete_checkout` (secret key) y devuelve `prop://plans`. La app, al recibir un enlace propio, vuelve a Planes con `router.dismissTo` en lugar de abrir un navegador. Cierra la etapa 26; la pasarela real queda como trabajo futuro (otra implementación de `PaymentGateway`).
   - [x] (Manual) Probar en local: agregar a `api/.env` `SUPABASE_SECRET_KEY` (Supabase > Project Settings > API Keys > Secret key) y `PAYMENT_GATEWAY=demo`, correr `npm run dev` y comprar un plan desde Checkout con `propietario@prop.test`. Debe volver a Planes con el plan activo.
@@ -219,8 +219,12 @@ Entrega final: 13/11/2026. Las etapas van en orden. **(Claude)** es código o do
       - Probar `https://<servicio>.onrender.com/health`. En el plan gratuito se duerme tras 15 min sin uso: el primer request tarda cerca de un minuto.
   - [ ] **App con EAS.**
     - [x] (Claude) `app/eas.json` con los perfiles `development`, `preview` (APK) y `production` (AAB), y las `EXPO_PUBLIC_*`. `EXPO_PUBLIC_API_URL` apunta a `https://prop-api-mmu3.onrender.com`.
-    - (Manual) Dentro de `app/`: `npx eas-cli@latest login` (cuenta de Expo), `npx eas-cli build:configure` (agrega el `projectId` a `app.json`) y `npx eas-cli build -p android --profile preview`. El APK se descarga del enlace o el QR que da al terminar.
-    - (Manual) Google Sign-In en el APK: `npx eas-cli credentials -p android` muestra el SHA-1 del keystore de EAS. En Google Cloud > Credentials, crear otro cliente OAuth **Android** con `com.prop.app` y ese SHA-1.
+    - [ ] (Manual) Dentro de `app/`: `npx eas-cli@latest login` (cuenta de Expo) y `npx eas-cli build:configure` (plataforma Android). Crea el proyecto en Expo y agrega a `app.json` `extra.eas.projectId` y `owner`; ese cambio se sube al repo.
+    - [ ] (Manual) `npx eas-cli build -p android --profile preview`. La primera vez pregunta si genera un keystore: aceptar. El APK se descarga del enlace o el QR que da al terminar.
+    - [ ] (Manual) Google Sign-In con el paquete nuevo `com.propik.app`. En Google Cloud > APIs & Services > Credentials (mismo proyecto del cliente Web), crear dos clientes OAuth **Android** con `com.propik.app`:
+      - **EAS (APK):** SHA-1 de `npx eas-cli credentials -p android` > perfil `preview` > Keystore.
+      - **Desarrollo local:** `npx expo prebuild --clean` (regenera `android/` con el paquete, el nombre y los íconos nuevos), luego `cd android && ./gradlew signingReport` y usar el SHA-1 de `debug`. Recompilar con `npx expo run:android`; la app vieja `com.prop.app` queda instalada aparte y se puede desinstalar.
+      - El cliente Web y `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` no cambian. Los clientes de `com.prop.app` se pueden borrar. Los cambios en Google tardan unos minutos.
 - [ ] **Etapa 34 — Pruebas y documentación.**
   - [ ] (Manual; Claude corrige lo que falle) Prueba en el APK: ícono, splash y bienvenida; login con correo y con Google; búsqueda con IA y sugerencia de dirección; checkout demo hasta ver el plan activo; tickets con fotos; teclado y safe area en cada pantalla con campos (pendiente de abajo).
   - [ ] (Claude) README raíz, de la app y de la API, y este roadmap, al estado de la v1.0.
