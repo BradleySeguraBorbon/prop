@@ -230,11 +230,24 @@ Entrega final: 13/11/2026. Las etapas van en orden. **(Claude)** es código o do
   - [x] (Manual; Claude corrige lo que falle) Prueba en el APK y en el development build, por rol, siguiendo el flujo de la defensa. Los reportes y su corrección están en [qa/qa-v1.md](qa/qa-v1.md) (QA-01 a QA-38), junto con la revisión de seguridad (QA-17).
   - [x] (Claude) README raíz, de la app y de la API, y este roadmap, al estado de la v1.0.
 - [ ] **Etapa 35 — Entrega final (Manual).**
-  - [ ] **Modelo de datos:** actualizar el diagrama de Draw.io del segundo avance, hecho con 38 migraciones (hoy 43). Faltan, entre otros, `users.role_selected`, `contracts.ended_at` y `review_deadline`, `tickets.number`, `notifications.code` y `data`, y `transactions.plan_id` y `extra_units`. La fuente de verdad es `supabase/migrations/` (o `app/src/types/database.ts`).
-  - [ ] **Documento del proyecto:** propuesta desarrollada (segundo avance más lo terminado), el modelo de datos y las situaciones del desarrollo (mapas, teclado en Android, proveedor de IA, pasarela).
-  - [ ] **Manual técnico:** a partir de los README (arquitectura, RLS, instalación, despliegue).
+  - [x] **Modelo de datos:** el Draw.io del segundo avance se hizo con 38 migraciones; hoy son 43. Cambios de las migraciones 39 a 43 (`tickets.number` ya estaba en el diagrama):
+    - `users`: + `role_selected` (boolean, por defecto true).
+    - `contracts`: + `ended_at` (timestamptz) y + `review_deadline` (timestamptz).
+    - `notifications`: + `code` (text) y + `data` (jsonb); `title` pasa a opcional.
+    - `transactions`: + `plan_id` (uuid, FK a `plans.id`: agregar la relación), + `extra_units` (integer) y + `payment_method` (enum `tarjeta` | `sinpe_movil`).
+    - Exportar la imagen nueva para el documento. La fuente de verdad es `supabase/migrations/` (o `app/src/types/database.ts`).
+  - [x] **Documento del proyecto:** partir del segundo avance, que ya tiene la estructura, y pasarlo a entrega final. La consigna pide propuesta desarrollada, modelo de datos y cualquier aspecto importante.
+    - Portada: "Entrega final".
+    - 2.1 Herramientas: el LLM es **Gemini** (con modelo de respaldo); la geocodificación, **Nominatim**; el despliegue, **Render** (API) y **EAS** (APK); Google ya está implementado.
+    - 2.2 Base de datos: la imagen nueva del Draw.io y "43 migraciones".
+    - 2.3 Infraestructura: en el diagrama, LLM → Gemini y Pasarela → "demo (la real, trabajo futuro)". El texto de la pasarela pasa a la demo, que activa el plan al instante.
+    - 3.1 Pantallas: Notificaciones, Perfil y Ajustes también son del gestor. Agregar las que no tenían mockup: recuperar contraseña, completar perfil (Google), detalle de solicitud de contrato, reactivar contrato y selección de propiedades del plan. Mencionar el nombre y logo **Propik**.
+    - 4 Distribución: la v1 se entrega como APK de EAS; Google Play (prueba cerrada) sigue como siguiente paso.
+    - 6 Situaciones (agregar a la de mapas): IA (modelos de Gemini que se retiran o se saturan → modelo de respaldo); pasarela sin proveedor → pasarela demo detrás de una interfaz; teclado en Android de borde a borde (el alto del teclado no incluía la barra de navegación, QA-04); Google Sign-In (SHA-1 por keystore y cambio de paquete a `com.propik.app`); Render gratuito, que se duerme; límite de correos de Supabase → SMTP.
+    - 7 Avance → "Resultado final": las 35 etapas completas, la ronda de QA (38 reportes, ver `docs/qa/qa-v1.md`) y la revisión de seguridad. Lo que queda fuera: push, iOS, Play, pasarela real.
+  - [x] **Manual técnico:** a partir de los README (arquitectura, RLS, instalación, despliegue). En [Manual Técnico - Propik.pdf](Manual%20Técnico%20-%20Propik.pdf); el de usuario, en [Manual de Usuario - Propik.pdf](Manual%20de%20Usuario%20-%20Propik.pdf).
   - [x] **Manual de usuario:** por rol (propietario, gestor, inquilino), con capturas del APK. Hecho por el equipo, junto con la prueba del flujo de la defensa.
-  - [ ] **Defensa:** APK instalado, datos de prueba (`seed_test_data.sql` y `seed_home_scenario.sql`) y la API despierta antes de empezar. Mostrar los criterios de la propuesta: registro, proceso, salidas (indicadores de pagos, WhatsApp, Google, mapas), análisis e IA.
+  - [ ] **Defensa:** guion de unos 8 minutos, preparación y restauración de la demo en [defense-plan.md](defense-plan.md) (`supabase/scripts/reset_defense_demo.sql` después de cada ensayo). Se marca al presentarla.
 
 ## Pendientes antes de producción
 
