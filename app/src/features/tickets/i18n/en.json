@@ -1,0 +1,98 @@
+{
+  "title": "Tickets",
+  "loadError": "Couldn't load the tickets",
+  "notFound": "We couldn't find the contract",
+  "new": "New ticket",
+  "emptyFilter": "No tickets match this filter.",
+  "empty": {
+    "title": "No tickets yet",
+    "message": "Report any damage or issue with the property here."
+  },
+  "indicators": {
+    "open_one": "{{count}} open",
+    "open_other": "{{count}} open",
+    "inProgress_one": "{{count}} in progress",
+    "inProgress_other": "{{count}} in progress"
+  },
+  "filters": {
+    "all": "All",
+    "unassigned": "Unassigned",
+    "mine": "Assigned to me",
+    "open": "Open",
+    "inProgress": "In progress",
+    "resolved": "Resolved"
+  },
+  "priority": {
+    "alta": "High",
+    "media": "Medium",
+    "baja": "Low"
+  },
+  "category": {
+    "mantenimiento": "Maintenance",
+    "convivencia": "Neighbors",
+    "pago": "Payment",
+    "otro": "Other"
+  },
+  "card": {
+    "number": "#{{number}}",
+    "noAssignee": "No assignee",
+    "notAssignedYet": "Not assigned yet",
+    "assigned": "Assigned",
+    "resolvedOn": "Resolved on {{date}}",
+    "photos_one": "{{count}} photo",
+    "photos_other": "{{count}} photos"
+  },
+  "form": {
+    "newTitle": "New ticket",
+    "editTitle": "Edit ticket #{{number}} details",
+    "title": "Title",
+    "titlePlaceholder": "E.g. Bathroom water leak",
+    "category": "Category",
+    "priority": "Priority",
+    "description": "Description",
+    "descriptionPlaceholder": "What's happening, where and since when",
+    "photos": "Photos",
+    "photosUpTo": "up to {{max}}",
+    "photosOptional": "optional",
+    "addPhotos": "Add photos",
+    "removePhoto": "Remove photo {{number}}",
+    "save": "Save changes",
+    "create": "Create ticket"
+  },
+  "progress": {
+    "title": "Log progress on ticket #{{number}}",
+    "replyTitle": "Reply to ticket #{{number}}",
+    "status": "Status",
+    "assignee": "Assignee",
+    "scheduledFor": "Visit date",
+    "datePlaceholder": "Pick a date",
+    "message": "Message",
+    "messagePlaceholder": "What was done or what's next",
+    "replyPlaceholder": "Write your reply",
+    "submit": "Log progress",
+    "sendReply": "Send reply",
+    "messageRequired": "Write a message to reply.",
+    "photosNeedMessage": "Add a message to go with the photos.",
+    "nothingChanged": "There are no changes to log."
+  },
+  "detail": {
+    "title": "Ticket #{{number}}",
+    "notFound": "We couldn't find the ticket",
+    "loadError": "Couldn't load the ticket",
+    "reportedByMe": "Reported by me",
+    "assignee": "Assignee",
+    "scheduledFor": "Scheduled visit",
+    "resolvedAt": "Resolved on",
+    "noDate": "No date",
+    "evidence": "Evidence",
+    "noPhotos": "No photos",
+    "updates": "Updates",
+    "noUpdates": "No updates yet.",
+    "me": "Me",
+    "editData": "Edit details",
+    "addProgress": "Log progress",
+    "reply": "Reply",
+    "openPhoto": "View photo {{number}}",
+    "closePhoto": "Close photo"
+  }
+}

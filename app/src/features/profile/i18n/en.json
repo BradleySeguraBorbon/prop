@@ -1,0 +1,50 @@
+{
+  "profile": {
+    "title": "My profile",
+    "memberSince": "Member since {{date}}",
+    "edit": "Edit profile",
+    "contact": "Contact information",
+    "email": "Email",
+    "phone": "Phone",
+    "noPhone": "No phone",
+    "settings": "Settings",
+    "signOut": "Sign out",
+    "stats": {
+      "properties": "Properties",
+      "activeContracts": "Active contracts",
+      "assignedProperties": "Assigned properties",
+      "openTickets": "Open tickets",
+      "activeContract": "Active contract",
+      "pastContracts": "Past contracts"
+    }
+  },
+  "edit": {
+    "title": "Edit profile",
+    "save": "Save",
+    "changePhoto": "Change photo",
+    "name": "First name",
+    "lastName": "Last name",
+    "phone": "Phone",
+    "phonePrefix": "+506",
+    "phonePlaceholder": "8888 8888",
+    "email": "Email",
+    "emailLocked": "Your email can't be changed.",
+    "accountType": "Account type",
+    "role": "You're a {{role}} on $t(common:appName)",
+    "roleNotice": "The account type can't be changed. To use $t(common:appName) with another role, create another account.",
+    "photoError": "Couldn't upload the photo. Try again."
+  },
+  "settings": {
+    "title": "Settings",
+    "account": "Account",
+    "plan": "My plan",
+    "preferences": "Preferences",
+    "language": "Language",
+    "languages": {
+      "system": "Phone language",
+      "es": "Español",
+      "en": "English"
+    },
+    "signOut": "Sign out"
+  }
+}

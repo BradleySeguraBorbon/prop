@@ -1,0 +1,108 @@
+{
+  "welcome": {
+    "tagline": "Manage and keep track of your rental, all in one place",
+    "signIn": "Sign in",
+    "createAccount": "Create account",
+    "legal": "By continuing you accept the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>"
+  },
+  "login": {
+    "title": "Sign in",
+    "heading": "Welcome back",
+    "subtitle": "Sign in to your account",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot your password?",
+    "submit": "Sign in",
+    "orContinueWith": "or continue with",
+    "google": "Google",
+    "noAccount": "Don't have an account?",
+    "createAccount": "Create account",
+    "errors": {
+      "invalidCredentials": "Incorrect email or password",
+      "emailNotConfirmed": "Confirm your email before signing in"
+    },
+    "emailPlaceholder": "you@email.com"
+  },
+  "forgot": {
+    "title": "Reset password",
+    "heading": "Forgot your password?",
+    "subtitle": "We'll send you a link to create a new one",
+    "submit": "Send link",
+    "sent": {
+      "title": "Check your email",
+      "body": "If an account exists for {{email}}, we sent you a link to create a new password."
+    },
+    "errors": {
+      "rateLimited": "You requested too many links. Wait a few minutes and try again."
+    }
+  },
+  "reset": {
+    "title": "New password",
+    "heading": "Create your new password",
+    "subtitle": "Use it to sign in from now on",
+    "password": "New password",
+    "confirmPassword": "Confirm password",
+    "submit": "Save password",
+    "cancel": "Cancel",
+    "checking": "Verifying the link…",
+    "invalid": {
+      "title": "Invalid link",
+      "body": "The link expired or was already used. Request a new one.",
+      "action": "Request another link"
+    },
+    "errors": {
+      "samePassword": "The new password must be different from the current one"
+    }
+  },
+  "confirm": {
+    "title": "Account confirmed",
+    "checking": "Confirming your account…",
+    "signedIn": {
+      "body": "Your account is ready. You can now enter $t(common:appName).",
+      "action": "Enter $t(common:appName)"
+    },
+    "login": {
+      "body": "Your account is ready. Sign in with your email and password.",
+      "action": "Sign in"
+    }
+  },
+  "register": {
+    "title": "Create account",
+    "roleQuestion": "What do you want to do on $t(common:appName)?",
+    "roleHelp": {
+      "inquilino": "As a tenant you can search for and rent properties.",
+      "propietario": "As an owner you can list and manage your properties.",
+      "gestor": "As a manager you look after the properties you're invited to."
+    },
+    "name": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone",
+    "phonePrefix": "+506",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "acceptTerms": "I accept the <terms>Terms and Conditions</terms> and the <privacy>Privacy Policy</privacy>",
+    "submit": "Create account",
+    "orRegisterWith": "or sign up with",
+    "google": "Google",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "checkEmail": {
+      "title": "Check your email",
+      "body": "We sent a link to {{email}} to confirm your account.",
+      "backToLogin": "Go to sign in"
+    },
+    "errors": {
+      "emailTaken": "An account with this email already exists"
+    },
+    "emailPlaceholder": "you@email.com",
+    "phonePlaceholder": "8888 8888",
+    "passwordPlaceholder": "At least 8 characters",
+    "confirmPasswordPlaceholder": "Repeat your password"
+  },
+  "completeProfile": {
+    "title": "Complete your profile",
+    "subtitle": "One more step to start using $t(common:appName).",
+    "submit": "Continue"
+  }
+}

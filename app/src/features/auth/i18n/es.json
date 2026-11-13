@@ -1,0 +1,108 @@
+{
+  "welcome": {
+    "tagline": "Gestiona y da seguimiento a tu alquiler, todo en un solo lugar",
+    "signIn": "Iniciar sesión",
+    "createAccount": "Crear cuenta",
+    "legal": "Al continuar aceptas los <terms>Términos</terms> y la <privacy>Política de Privacidad</privacy>"
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "heading": "Bienvenido de nuevo",
+    "subtitle": "Inicia sesión en tu cuenta",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "submit": "Iniciar sesión",
+    "orContinueWith": "o continúa con",
+    "google": "Google",
+    "noAccount": "¿No tienes cuenta?",
+    "createAccount": "Crear cuenta",
+    "errors": {
+      "invalidCredentials": "Correo o contraseña incorrectos",
+      "emailNotConfirmed": "Confirma tu correo antes de iniciar sesión"
+    },
+    "emailPlaceholder": "tu@correo.com"
+  },
+  "forgot": {
+    "title": "Recuperar contraseña",
+    "heading": "¿Olvidaste tu contraseña?",
+    "subtitle": "Te enviaremos un enlace para crear una nueva",
+    "submit": "Enviar enlace",
+    "sent": {
+      "title": "Revisa tu correo",
+      "body": "Si existe una cuenta con {{email}}, te enviamos un enlace para crear una nueva contraseña."
+    },
+    "errors": {
+      "rateLimited": "Pediste demasiados enlaces. Espera unos minutos e inténtalo de nuevo."
+    }
+  },
+  "reset": {
+    "title": "Nueva contraseña",
+    "heading": "Crea tu nueva contraseña",
+    "subtitle": "Úsala para iniciar sesión desde ahora",
+    "password": "Nueva contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "submit": "Guardar contraseña",
+    "cancel": "Cancelar",
+    "checking": "Verificando el enlace…",
+    "invalid": {
+      "title": "Enlace no válido",
+      "body": "El enlace venció o ya se usó. Solicita uno nuevo.",
+      "action": "Solicitar otro enlace"
+    },
+    "errors": {
+      "samePassword": "La nueva contraseña debe ser distinta de la actual"
+    }
+  },
+  "confirm": {
+    "title": "Cuenta confirmada",
+    "checking": "Confirmando tu cuenta…",
+    "signedIn": {
+      "body": "Tu cuenta quedó lista. Ya puedes entrar a $t(common:appName).",
+      "action": "Entrar a $t(common:appName)"
+    },
+    "login": {
+      "body": "Tu cuenta quedó lista. Inicia sesión con tu correo y contraseña.",
+      "action": "Iniciar sesión"
+    }
+  },
+  "register": {
+    "title": "Crear cuenta",
+    "roleQuestion": "¿Qué quieres hacer en $t(common:appName)?",
+    "roleHelp": {
+      "inquilino": "Como inquilino puedes buscar y alquilar propiedades.",
+      "propietario": "Como propietario puedes publicar y administrar tus propiedades.",
+      "gestor": "Como gestor atiendes las propiedades a las que te inviten."
+    },
+    "name": "Nombre",
+    "lastName": "Apellido",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "phonePrefix": "+506",
+    "password": "Contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "acceptTerms": "Acepto los <terms>Términos y Condiciones</terms> y la <privacy>Política de Privacidad</privacy>",
+    "submit": "Crear cuenta",
+    "orRegisterWith": "o regístrate con",
+    "google": "Google",
+    "haveAccount": "¿Ya tienes cuenta?",
+    "signIn": "Iniciar sesión",
+    "checkEmail": {
+      "title": "Revisa tu correo",
+      "body": "Te enviamos un enlace a {{email}} para confirmar tu cuenta.",
+      "backToLogin": "Ir a iniciar sesión"
+    },
+    "errors": {
+      "emailTaken": "Ya existe una cuenta con este correo"
+    },
+    "emailPlaceholder": "tu@correo.com",
+    "phonePlaceholder": "8888 8888",
+    "passwordPlaceholder": "Mínimo 8 caracteres",
+    "confirmPasswordPlaceholder": "Repite tu contraseña"
+  },
+  "completeProfile": {
+    "title": "Completa tu perfil",
+    "subtitle": "Solo falta un paso para empezar a usar $t(common:appName).",
+    "submit": "Continuar"
+  }
+}

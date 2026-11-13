@@ -1,0 +1,209 @@
+{
+  "legalNotice": "$t(common:appName) helps you keep track of the contract, but it doesn't replace it and has no legal validity.",
+  "logbook": {
+    "title": "Logbook",
+    "subtitle": "{{property}} · since {{date}}",
+    "loadError": "Couldn't load the logbook",
+    "system": "System",
+    "unknownActor": "User",
+    "legend": {
+      "payment": "Payment",
+      "ticket": "Ticket",
+      "contract": "Contract"
+    },
+    "untitled": "Event",
+    "events": {
+      "contract": {
+        "created": "Contract created",
+        "edited": "Contract terms updated",
+        "statusChanged": "Contract status: {{status}}"
+      },
+      "ticket": {
+        "created": "Ticket reported: {{title}}",
+        "assigned": "Ticket assigned: {{title}}",
+        "unassigned": "Ticket unassigned: {{title}}",
+        "edited": "Ticket edited: {{title}}",
+        "statusChanged": "Ticket {{title}}: {{status}}",
+        "updated": "New ticket update: {{title}}"
+      },
+      "payment": {
+        "paid": "Payment recorded: {{month}}",
+        "overdue": "Payment overdue: {{month}}",
+        "pending": "Payment pending: {{month}}",
+        "reported": "Payment reported, awaiting confirmation: {{month}}",
+        "changed": "Payment updated: {{month}}"
+      }
+    }
+  },
+  "request": {
+    "view": "View request",
+    "reactivation": "Reactivation",
+    "status": {
+      "pendiente": "Pending",
+      "aceptada": "Accepted",
+      "rechazada": "Declined",
+      "cancelada": "Cancelled"
+    },
+    "new": {
+      "title": "New contract",
+      "hint": "Find the tenant by their exact email. They'll get a request, and the contract is created when they accept it.",
+      "email": "Tenant's email",
+      "emailPlaceholder": "tenant@email.com",
+      "search": "Search",
+      "notFound": "We couldn't find a tenant account with that email.",
+      "changeTenant": "Change tenant",
+      "terms": "Contract terms",
+      "submit": "Send request",
+      "loadError": "Couldn't load the property",
+      "propertyNotFound": "We couldn't find the property",
+      "forbidden": "Only the owner or a co-manager can create contracts.",
+      "hasContract": "This property already has an active contract.",
+      "hasRequest": "This property already has a pending request. Cancel it from the details to send another.",
+      "inactivePlan": "To create contracts, the property must be included in an active plan. You can choose which properties to include from Plans."
+    },
+    "detail": {
+      "title": "Contract request",
+      "loadError": "Couldn't load the request",
+      "notFound": "We couldn't find the request",
+      "sentBy": "Sent by {{name}} on {{date}}",
+      "sentTo": "To {{name}}",
+      "terms": "Proposed terms"
+    },
+    "fields": {
+      "monthlyAmount": "Monthly amount",
+      "paymentDay": "Payment day",
+      "paymentDayValue": "Day {{day}}",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "datePlaceholder": "Pick a date",
+      "noEndDate": "No end date",
+      "start": "Start",
+      "end": "End",
+      "paymentDayOption": "Day {{day}} of each month"
+    },
+    "sent": {
+      "sentOn": "Sent on {{date}}",
+      "cancel": "Cancel request",
+      "cancelConfirm": {
+        "title": "Cancel the request?",
+        "message": "The tenant won't be able to accept it anymore. You can send another one later.",
+        "confirm": "Cancel request",
+        "keep": "Back"
+      }
+    },
+    "received": {
+      "title": "Contract requests",
+      "from": "Sent by {{name}}",
+      "more_one": "View the other request",
+      "more_other": "View the other {{count}} requests",
+      "accept": "Accept",
+      "reject": "Decline",
+      "inactive": "This property doesn't have an active plan: you'll be able to respond once the owner activates it.",
+      "rejectConfirm": {
+        "title": "Decline the request?",
+        "message": "The contract won't be created. The owner can send you another one.",
+        "confirm": "Decline",
+        "keep": "Back"
+      }
+    }
+  },
+  "detail": {
+    "title": "Contract",
+    "myTitle": "My contract",
+    "loadError": "Couldn't load the contract",
+    "notFound": "We couldn't find the contract",
+    "menu": "More options",
+    "nextPayment": "Next payment",
+    "today": "Today",
+    "inDays_one": "In {{count}} day",
+    "inDays_other": "In {{count}} days",
+    "noUpcoming": "No upcoming payments",
+    "openTickets": "Open tickets",
+    "myOpenTickets": "My open tickets",
+    "pending_one": "{{count}} pending",
+    "pending_other": "{{count}} pending",
+    "noTickets": "None",
+    "edit": "Edit details",
+    "addEvent": "Add event",
+    "terms": "Contract details",
+    "readOnly": "Read only",
+    "events": "Events",
+    "calendar": {
+      "legend": {
+        "today": "Today",
+        "payment": "Payment",
+        "ticket": "Ticket",
+        "event": "Event"
+      },
+      "payment": "Payment of {{amount}}",
+      "ticketReported": "Ticket reported: {{title}}",
+      "ticketScheduled": "Scheduled visit: {{title}}",
+      "views": {
+        "calendar": "Calendar",
+        "agenda": "Upcoming"
+      },
+      "hint": "Tap a day to see what happens on it",
+      "agendaEmpty": "Nothing coming up for this contract.",
+      "seeAll": "See all",
+      "upcomingTitle": "Upcoming events"
+    },
+    "management": "Management",
+    "actions": {
+      "payments": "Payments",
+      "tickets": "Tickets",
+      "logbook": "Logbook",
+      "reviews": "Reviews",
+      "reviewsLocked": "When it ends",
+      "reviewsParties": "Tenant and owner only",
+      "noAccess": "No access"
+    },
+    "history": "View previous contracts for this property",
+    "myHistory": "View my previous contracts"
+  },
+  "history": {
+    "title": "Contract history",
+    "tenantTitle": "My previous contracts",
+    "count_one": "{{count}} ended contract",
+    "count_other": "{{count}} ended contracts",
+    "owner": "Owner: {{name}}",
+    "since": "Since {{date}}",
+    "endedEarly": "Ended on {{date}}",
+    "perMonth": "{{amount}}/month",
+    "unknownTenant": "Tenant",
+    "pendingReview": "Review pending",
+    "loadError": "Couldn't load the history",
+    "empty": {
+      "title": "No ended contracts yet",
+      "message": "Contracts that end will show up here."
+    }
+  },
+  "edit": {
+    "title": "Edit details",
+    "submit": "Save changes"
+  },
+  "event": {
+    "title": "Add event",
+    "name": "Title",
+    "namePlaceholder": "E.g. Routine inspection",
+    "date": "Date",
+    "description": "Description",
+    "descriptionPlaceholder": "E.g. Nothing to report during the visit",
+    "submit": "Add event"
+  },
+  "end": {
+    "menuTitle": "Contract options",
+    "finish": "End contract",
+    "reactivate": "Reactivate contract",
+    "keep": "Back",
+    "finishConfirm": {
+      "title": "End the contract?",
+      "message": "The contract ends. The property will be paused until you publish it again, and you can reactivate the contract if needed.",
+      "confirm": "End"
+    }
+  },
+  "reactivate": {
+    "title": "Reactivate contract",
+    "hint": "The tenant will get a request with these terms. The contract becomes active again when they accept it.",
+    "notEnded": "This contract is active."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "greeting": "Hola, {{name}}",
+  "openProfile": "Abrir mi perfil",
+  "loadError": "No se pudo cargar el inicio",
+  "owner": {
+    "title": "Tus propiedades",
+    "stats": {
+      "total": "Propiedades",
+      "occupied": "Ocupadas",
+      "available": "Disponibles"
+    },
+    "publish": "Publicar propiedad"
+  },
+  "manager": {
+    "title": "Propiedades asignadas",
+    "stats": {
+      "assigned": "A tu cargo",
+      "open": "Abiertos",
+      "visitsToday": "Visitas hoy"
+    },
+    "assignedTickets": "Tickets asignados"
+  },
+  "tenant": {
+    "title": "Tu alquiler",
+    "upToDate": "Al día",
+    "overdue": "Pago atrasado",
+    "dueToday": "Tu pago vence hoy",
+    "dueTomorrow": "Próximo pago mañana",
+    "dueInDays": "Próximo pago en {{count}} días",
+    "dueDetail": "{{amount}} · vence el {{date}}",
+    "noUpcoming": "No hay pagos próximos",
+    "viewContract": "Contrato",
+    "viewPayments": "Pagos",
+    "recentActivity": "Actividad reciente",
+    "noActivity": "Todavía no hay actividad en tu contrato."
+  },
+  "seeker": {
+    "title": "Encuentra tu próximo hogar",
+    "prompt": "¿Qué estás buscando?",
+    "search": "Buscar alquiler",
+    "example": "Ej. \"cuarto para 2 en San Isidro\"",
+    "recommended": "Recomendados para ti",
+    "noRecommendations": "Todavía no hay propiedades publicadas.",
+    "perMonth": "{{price}}/mes"
+  },
+  "quickActions": {
+    "panel": "Panel",
+    "notifications": "Notificaciones",
+    "history": "Historial",
+    "plans": "Planes",
+    "tickets": "Tickets",
+    "logbook": "Bitácora",
+    "reviews": "Reseñas",
+    "search": "Buscar",
+    "saved": "Guardados"
+  },
+  "pending": {
+    "title": "Pendientes",
+    "empty": "Todo al día.",
+    "openTickets": "Tickets sin resolver: {{count}}",
+    "overduePayment": "Pago atrasado",
+    "paymentToConfirm": "Pago por confirmar",
+    "unassignedTickets": "Tickets sin asignar: {{count}}",
+    "visitToday": "Visita programada hoy",
+    "visitDetail": "{{property}} · {{ticket}}",
+    "invitations": "Invitaciones pendientes: {{count}}",
+    "invitationsDetail": "Acéptalas o recházalas en Propiedades"
+  }
+}

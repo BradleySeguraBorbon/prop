@@ -1,0 +1,33 @@
+{
+  "title": "Reseñas",
+  "subtitle": "{{property}} · contrato finalizado",
+  "loadError": "No se pudieron cargar las reseñas",
+  "notFound": "No encontramos este contrato",
+  "otherParty": "la otra parte",
+  "score": "{{value}}/5",
+  "partiesOnly": {
+    "title": "Reseñas entre inquilino y dueño",
+    "message": "Solo el inquilino y el dueño se reseñan entre sí cuando termina el contrato."
+  },
+  "notEnded": {
+    "title": "El contrato no ha finalizado",
+    "message": "Podrás dejar tu reseña cuando el contrato termine."
+  },
+  "mine": {
+    "title": "Tu reseña sobre {{name}}",
+    "question": "¿Cómo fue tu experiencia con {{name}} durante el contrato?",
+    "comment": "Comentario",
+    "commentPlaceholder": "Cuenta cómo te fue (opcional)",
+    "submit": "Enviar reseña",
+    "notice": "Una vez enviada no podrás editarla. Tienes hasta el {{date}}.",
+    "sentOn": "Enviada el {{date}}",
+    "closed": "El plazo para reseñar terminó el {{date}}."
+  },
+  "theirs": {
+    "title": "Reseña de {{name}} sobre ti",
+    "hidden": "Se revelará cuando ambas partes hayan enviado su reseña o, a más tardar, el {{date}}",
+    "waitingYou": "{{name}} ya envió su reseña. Envía la tuya para verla.",
+    "none": "{{name}} no dejó reseña.",
+    "sentOn": "Enviada el {{date}}"
+  }
+}

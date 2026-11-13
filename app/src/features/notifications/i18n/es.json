@@ -1,0 +1,58 @@
+{
+  "title": "Notificaciones",
+  "markAllRead": "Marcar leídas",
+  "today": "Hoy",
+  "thisWeek": "Esta semana",
+  "retention": "Las notificaciones se borran a los 7 días. El historial completo está en la bitácora de cada contrato.",
+  "loadError": "No se pudieron cargar las notificaciones",
+  "empty": {
+    "title": "No tienes notificaciones",
+    "message": "Aquí te avisaremos de tickets, pagos, contratos e invitaciones."
+  },
+  "someone": "Alguien",
+  "accept": "Aceptar",
+  "reject": "Rechazar",
+  "ago": {
+    "now": "Ahora",
+    "minutes_one": "Hace {{count}} minuto",
+    "minutes_other": "Hace {{count}} minutos",
+    "hours_one": "Hace {{count}} hora",
+    "hours_other": "Hace {{count}} horas",
+    "days_one": "Ayer",
+    "days_other": "Hace {{count}} días"
+  },
+  "events": {
+    "ticket": {
+      "created": { "title": "Nuevo ticket #{{number}}", "body": "{{actor}} reportó «{{ticket}}» en {{property}}" },
+      "assigned": { "title": "Ticket asignado #{{number}}", "body": "«{{ticket}}», en {{property}}" },
+      "updated": { "title": "Novedad en «{{ticket}}»", "body": "{{actor}} respondió en el ticket #{{number}}" },
+      "statusChanged": { "title": "Novedad en «{{ticket}}»", "body": "{{actor}} cambió el ticket #{{number}} a {{status}}" }
+    },
+    "payment": {
+      "reported": { "title": "Aviso de pago", "body": "{{actor}} avisó el pago de {{month}} en {{property}}" },
+      "paid": { "title": "Pago confirmado", "body": "El pago de {{month}} fue registrado" },
+      "pending": { "title": "Pago pendiente", "body": "El pago de {{month}} volvió a pendiente" },
+      "overdue": { "title": "Pago atrasado", "body": "El pago de {{month}} en {{property}} está atrasado" }
+    },
+    "contract": {
+      "ended": { "title": "Contrato finalizado", "body": "El contrato de {{property}} terminó. Deja tu reseña" },
+      "cancelled": { "title": "Contrato cancelado", "body": "El contrato de {{property}} fue cancelado" },
+      "edited": { "title": "Contrato actualizado", "body": "{{actor}} editó los términos del contrato de {{property}}" }
+    },
+    "contractRequest": {
+      "received": { "title": "Nueva solicitud de contrato", "body": "{{actor}} te envió una solicitud para {{property}}" },
+      "reactivation": { "title": "Solicitud para reactivar el contrato", "body": "{{actor}} quiere reactivar el contrato de {{property}}" },
+      "accepted": { "title": "Solicitud aceptada", "body": "{{actor}} aceptó el contrato de {{property}}" },
+      "rejected": { "title": "Solicitud rechazada", "body": "{{actor}} rechazó la solicitud de {{property}}" },
+      "cancelled": { "title": "Solicitud cancelada", "body": "{{actor}} canceló la solicitud de {{property}}" }
+    },
+    "manager": {
+      "invited": { "title": "Invitación para gestionar", "body": "{{actor}} te invita a gestionar {{property}} como {{role}}" },
+      "accepted": { "title": "Invitación aceptada", "body": "{{actor}} aceptó gestionar {{property}}" },
+      "declined": { "title": "Invitación rechazada", "body": "{{actor}} rechazó gestionar {{property}}" }
+    },
+    "review": {
+      "received": { "title": "Nueva reseña", "body": "{{actor}} te dejó una reseña por el contrato de {{property}}" }
+    }
+  }
+}

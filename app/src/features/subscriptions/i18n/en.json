@@ -1,0 +1,86 @@
+{
+  "plans": {
+    "title": "Plans",
+    "heading": "Choose your plan",
+    "current": "You're on the {{plan}} plan",
+    "currentUntil": "You're on the {{plan}} plan · expires {{date}}",
+    "currentGrace": "Your {{plan}} plan expired on {{date}}. Renew it to keep managing.",
+    "none": "You don't have a plan yet. Publishing is free; a plan unlocks contracts, payments and tickets.",
+    "loadError": "We couldn't load the plans",
+    "period": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "perMonth": "/mo",
+    "perYear": "/yr",
+    "units_one": "{{count}} managed property",
+    "units_other": "Up to {{count}} managed properties",
+    "extraUnit": "More properties at {{price}} {{period}} each",
+    "savings": "You save {{amount}} a year",
+    "recommended": "Recommended",
+    "currentBadge": "Current plan",
+    "choose": "Choose {{plan}}",
+    "renew": "Renew",
+    "names": {
+      "basic": "Basic",
+      "pro": "Pro",
+      "max": "Max"
+    },
+    "includes": {
+      "title": "All plans include",
+      "contracts": "Manage contracts inside the app",
+      "payments": "Payment tracking and log, with full history",
+      "tickets": "Maintenance tickets: tenants use them for free and you cover them",
+      "managers": "Invite managers to your properties"
+    },
+    "free": "Publishing properties and receiving contacts is free and doesn't depend on a plan.",
+    "managed": {
+      "title": "Managed properties",
+      "count": "{{used}} of {{limit}}",
+      "action": "Choose properties"
+    }
+  },
+  "managed": {
+    "title": "Plan properties",
+    "intro": "Choose the properties you manage with your plan: contracts, payments and tickets can only be created on them.",
+    "count": "{{used}} of {{limit}} managed",
+    "limitReached": "You've reached your plan's limit. Unselect a property or switch to a plan with more room.",
+    "noPlan": "You need an active plan to manage properties.",
+    "seePlans": "See plans",
+    "empty": {
+      "title": "You don't have properties yet",
+      "message": "Publish a property to include it in your plan."
+    },
+    "loadError": "We couldn't load your properties"
+  },
+  "checkout": {
+    "title": "Confirm payment",
+    "plan": "{{plan}} plan",
+    "change": "Change",
+    "period": {
+      "monthly": "Monthly payment · covers {{days}} days",
+      "yearly": "Yearly payment · covers {{days}} days"
+    },
+    "extras": {
+      "label": "Additional properties",
+      "value_one": "{{count}} additional",
+      "value_other": "{{count}} additional",
+      "hint": "{{price}} each, on top of the plan"
+    },
+    "method": {
+      "title": "Payment method",
+      "tarjeta": "Credit or debit card",
+      "sinpe_movil": "SINPE Móvil"
+    },
+    "gatewayNote": "You'll enter your payment details in the gateway's secure window. $t(common:appName) doesn't store them.",
+    "summary": {
+      "plan": "{{plan}} plan",
+      "extras": "{{count}} × {{price}}",
+      "total": "Total due today"
+    },
+    "pay": "Pay {{amount}}",
+    "secure": "Payment processed securely",
+    "notFound": "We couldn't find that plan",
+    "loadError": "We couldn't load the payment"
+  }
+}

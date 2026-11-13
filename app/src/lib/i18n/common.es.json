@@ -1,0 +1,132 @@
+{
+  "appName": "Propik",
+  "actions": {
+    "continue": "Continuar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "back": "Volver",
+    "retry": "Reintentar",
+    "signOut": "Cerrar sesión",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "close": "Cerrar",
+    "decrease": "Disminuir",
+    "increase": "Aumentar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "clear": "Borrar",
+    "select": "Elegir"
+  },
+  "photos": {
+    "addTitle": "Agregar foto",
+    "camera": "Tomar foto",
+    "gallery": "Elegir de la galería",
+    "cameraDeniedTitle": "Sin acceso a la cámara",
+    "cameraDenied": "Permite el acceso a la cámara en los ajustes del teléfono para tomar fotos.",
+    "openSettings": "Abrir ajustes"
+  },
+  "tabs": {
+    "home": "Inicio",
+    "properties": "Propiedades",
+    "contract": "Contrato",
+    "saved": "Guardados",
+    "notifications": "Notificaciones",
+    "profile": "Perfil"
+  },
+  "comingSoon": {
+    "title": "Próximamente",
+    "message": "Esta sección todavía está en construcción."
+  },
+  "contracts": {
+    "status": {
+      "activo": "Activo",
+      "finalizado": "Finalizado",
+      "cancelado": "Cancelado"
+    }
+  },
+  "tickets": {
+    "status": {
+      "abierto": "Abierto",
+      "en_progreso": "En progreso",
+      "resuelto": "Resuelto"
+    }
+  },
+  "payments": {
+    "status": {
+      "pendiente": "Pendiente",
+      "pagado": "Pagado",
+      "atrasado": "Atrasado",
+      "por_confirmar": "Por confirmar"
+    }
+  },
+  "roles": {
+    "propietario": "Propietario",
+    "inquilino": "Inquilino",
+    "gestor": "Gestor"
+  },
+  "managerRoles": {
+    "mantenimiento": "Mantenimiento",
+    "coadministrador": "Coadministrador"
+  },
+  "calendar": {
+    "previous": "Mes anterior",
+    "next": "Mes siguiente"
+  },
+  "validation": {
+    "required": "Este campo es obligatorio",
+    "invalidEmail": "Ingresa un correo válido",
+    "passwordMin": "La contraseña debe tener al menos {{min}} caracteres",
+    "passwordsMismatch": "Las contraseñas no coinciden",
+    "invalidPhone": "Ingresa un teléfono de 8 dígitos",
+    "acceptTerms": "Debes aceptar los términos para continuar",
+    "positiveAmount": "Ingresa un monto mayor que cero",
+    "location": "Completa la ubicación",
+    "endAfterStart": "La fecha de fin debe ser posterior al inicio",
+    "maxLength": "Máximo {{max}} caracteres",
+    "rating": "Elige una calificación"
+  },
+  "inactivePlan": {
+    "title": "Plan inactivo",
+    "owner": "Esta propiedad no está incluida en un plan vigente. Puedes consultar todo, pero para crear o editar contratos, pagos, tickets y gestores necesitas renovar tu plan.",
+    "other": "Esta propiedad no tiene un plan activo, así que por ahora todo está en solo lectura. Se reactiva cuando el propietario renueva su plan."
+  },
+  "errors": {
+    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "network": "No hay conexión. Revisa tu internet e inténtalo de nuevo.",
+    "PLAN_REQUIRED": "Necesitas una suscripción activa para gestionar propiedades.",
+    "PLAN_UNIT_LIMIT": "Tu plan permite {{limit}} propiedades gestionadas.",
+    "PLAN_NOT_FOUND": "Ese plan ya no está disponible.",
+    "PLAN_EXTRA_UNITS_NOT_ALLOWED": "Ese plan no admite propiedades adicionales.",
+    "PLAN_BELOW_MANAGED": "Ese plan cubre {{limit}} propiedades y ya gestionas {{managed}}. Desmarca algunas antes de cambiar.",
+    "CHECKOUT_OWNER_ONLY": "Solo los propietarios pueden contratar un plan.",
+    "TRANSACTION_NOT_FOUND": "No encontramos ese pago.",
+    "PAYMENT_GATEWAY_UNAVAILABLE": "El pago en línea todavía no está disponible. Vuelve a intentarlo pronto.",
+    "PAYMENT_REPORT_NOT_ALLOWED": "No se puede reportar este pago.",
+    "AI_UNAVAILABLE": "La búsqueda con IA no está disponible por ahora. Usa los filtros o inténtalo más tarde.",
+    "AI_QUOTA_EXCEEDED": "La búsqueda con IA recibió muchas consultas. Inténtalo en unos minutos o usa los filtros.",
+    "AI_INVALID_RESPONSE": "No pudimos interpretar tu búsqueda. Intenta decirlo de otra forma.",
+    "GEOCODING_UNAVAILABLE": "No pudimos consultar el mapa. Inténtalo de nuevo en un momento.",
+    "RATE_LIMITED": "Hiciste muchas consultas seguidas. Espera {{retryAfterSeconds}} segundos e inténtalo de nuevo.",
+    "MANAGER_NOT_GESTOR": "Esa cuenta no es de tipo gestor.",
+    "INVITATION_RESPONSE_OWNER_FORBIDDEN": "Solo el gestor puede aceptar o rechazar la invitación.",
+    "INVITATION_RESPONSE_STATUS_ONLY": "Al responder la invitación solo puedes cambiar su estado.",
+    "TICKET_TENANT_FIELD_FORBIDDEN": "Solo el propietario o un gestor pueden cambiar la prioridad o el responsable.",
+    "CONTRACT_TENANT_NOT_INQUILINO": "Esa cuenta no es de tipo inquilino.",
+    "PROPERTY_HAS_ACTIVE_CONTRACT": "Esta propiedad ya tiene un contrato activo.",
+    "TENANT_HAS_ACTIVE_CONTRACT": "Esa persona ya tiene un contrato activo.",
+    "CONTRACT_REQUEST_PENDING": "Esta propiedad ya tiene una solicitud de contrato pendiente.",
+    "CONTRACT_REQUEST_NOT_PENDING": "Esta solicitud ya no está pendiente.",
+    "CONTRACT_NOT_ENDED": "Ese contrato no está terminado o no corresponde a esa persona.",
+    "CONTRACT_REACTIVATION_REQUIRES_REQUEST": "Para reactivar el contrato, envía una solicitud al inquilino.",
+    "REVIEW_WINDOW_CLOSED": "El plazo para reseñar este contrato ya terminó.",
+    "UNAUTHORIZED": "Tu sesión expiró. Inicia sesión de nuevo.",
+    "VALIDATION_FAILED": "Revisa los datos e inténtalo de nuevo.",
+    "NOT_FOUND": "No encontramos lo que buscas.",
+    "ROLE_ALREADY_SET": "Tu perfil ya está completo."
+  },
+  "rating": {
+    "label": "{{value}} de {{max}} estrellas",
+    "star_one": "{{count}} estrella",
+    "star_other": "{{count}} estrellas"
+  }
+}

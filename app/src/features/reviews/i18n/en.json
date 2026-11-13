@@ -1,0 +1,33 @@
+{
+  "title": "Reviews",
+  "subtitle": "{{property}} · contract ended",
+  "loadError": "Couldn't load the reviews",
+  "notFound": "We couldn't find this contract",
+  "otherParty": "the other party",
+  "score": "{{value}}/5",
+  "partiesOnly": {
+    "title": "Reviews between tenant and owner",
+    "message": "Only the tenant and the owner review each other when the contract ends."
+  },
+  "notEnded": {
+    "title": "The contract hasn't ended",
+    "message": "You can leave your review once the contract ends."
+  },
+  "mine": {
+    "title": "Your review of {{name}}",
+    "question": "How was your experience with {{name}} during the contract?",
+    "comment": "Comment",
+    "commentPlaceholder": "Tell how it went (optional)",
+    "submit": "Send review",
+    "notice": "Once sent, you can't edit it. You have until {{date}}.",
+    "sentOn": "Sent on {{date}}",
+    "closed": "The time to leave a review ended on {{date}}."
+  },
+  "theirs": {
+    "title": "{{name}}'s review of you",
+    "hidden": "It will be revealed once both parties have sent their review, or on {{date}} at the latest",
+    "waitingYou": "{{name}} already sent their review. Send yours to see it.",
+    "none": "{{name}} didn't leave a review.",
+    "sentOn": "Sent on {{date}}"
+  }
+}

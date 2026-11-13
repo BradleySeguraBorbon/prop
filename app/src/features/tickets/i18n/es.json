@@ -1,0 +1,98 @@
+{
+  "title": "Tickets",
+  "loadError": "No se pudieron cargar los tickets",
+  "notFound": "No encontramos el contrato",
+  "new": "Nuevo ticket",
+  "emptyFilter": "No hay tickets en este filtro.",
+  "empty": {
+    "title": "Aún no hay tickets",
+    "message": "Reporta aquí cualquier daño o situación de la propiedad."
+  },
+  "indicators": {
+    "open_one": "{{count}} abierto",
+    "open_other": "{{count}} abiertos",
+    "inProgress_one": "{{count}} en progreso",
+    "inProgress_other": "{{count}} en progreso"
+  },
+  "filters": {
+    "all": "Todos",
+    "unassigned": "Sin asignar",
+    "mine": "Asignados a mí",
+    "open": "Abiertos",
+    "inProgress": "En progreso",
+    "resolved": "Resueltos"
+  },
+  "priority": {
+    "alta": "Alta",
+    "media": "Media",
+    "baja": "Baja"
+  },
+  "category": {
+    "mantenimiento": "Mantenimiento",
+    "convivencia": "Convivencia",
+    "pago": "Pago",
+    "otro": "Otro"
+  },
+  "card": {
+    "number": "#{{number}}",
+    "noAssignee": "Sin responsable",
+    "notAssignedYet": "Aún sin asignar",
+    "assigned": "Asignado",
+    "resolvedOn": "Resuelto el {{date}}",
+    "photos_one": "{{count}} foto",
+    "photos_other": "{{count}} fotos"
+  },
+  "form": {
+    "newTitle": "Nuevo ticket",
+    "editTitle": "Editar datos del ticket #{{number}}",
+    "title": "Título",
+    "titlePlaceholder": "Ej. Fuga de agua en el baño",
+    "category": "Categoría",
+    "priority": "Prioridad",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Qué pasa, dónde y desde cuándo",
+    "photos": "Fotos",
+    "photosUpTo": "hasta {{max}}",
+    "photosOptional": "opcional",
+    "addPhotos": "Agregar fotos",
+    "removePhoto": "Quitar foto {{number}}",
+    "save": "Guardar cambios",
+    "create": "Crear ticket"
+  },
+  "progress": {
+    "title": "Registrar avance del ticket #{{number}}",
+    "replyTitle": "Responder ticket #{{number}}",
+    "status": "Estado",
+    "assignee": "Responsable",
+    "scheduledFor": "Fecha de atención",
+    "datePlaceholder": "Elegir fecha",
+    "message": "Mensaje",
+    "messagePlaceholder": "Qué se hizo o qué sigue",
+    "replyPlaceholder": "Escribe tu respuesta",
+    "submit": "Registrar avance",
+    "sendReply": "Enviar respuesta",
+    "messageRequired": "Escribe un mensaje para responder.",
+    "photosNeedMessage": "Agrega un mensaje para acompañar las fotos.",
+    "nothingChanged": "No hay cambios que registrar."
+  },
+  "detail": {
+    "title": "Ticket #{{number}}",
+    "notFound": "No encontramos el ticket",
+    "loadError": "No se pudo cargar el ticket",
+    "reportedByMe": "Reportado por mí",
+    "assignee": "Responsable",
+    "scheduledFor": "Atención programada",
+    "resolvedAt": "Resuelto el",
+    "noDate": "Sin fecha",
+    "evidence": "Evidencia",
+    "noPhotos": "Sin fotos",
+    "updates": "Actualizaciones",
+    "noUpdates": "Aún no hay actualizaciones.",
+    "me": "Yo",
+    "editData": "Editar datos",
+    "addProgress": "Registrar avance",
+    "reply": "Responder",
+    "openPhoto": "Ver foto {{number}}",
+    "closePhoto": "Cerrar foto"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "greeting": "Hi, {{name}}",
+  "openProfile": "Open my profile",
+  "loadError": "Couldn't load your home screen",
+  "owner": {
+    "title": "Your properties",
+    "stats": {
+      "total": "Properties",
+      "occupied": "Occupied",
+      "available": "Available"
+    },
+    "publish": "List a property"
+  },
+  "manager": {
+    "title": "Assigned properties",
+    "stats": {
+      "assigned": "In your care",
+      "open": "Open",
+      "visitsToday": "Visits today"
+    },
+    "assignedTickets": "Assigned tickets"
+  },
+  "tenant": {
+    "title": "Your rental",
+    "upToDate": "Up to date",
+    "overdue": "Payment overdue",
+    "dueToday": "Your payment is due today",
+    "dueTomorrow": "Next payment tomorrow",
+    "dueInDays": "Next payment in {{count}} days",
+    "dueDetail": "{{amount}} · due {{date}}",
+    "noUpcoming": "No upcoming payments",
+    "viewContract": "Contract",
+    "viewPayments": "Payments",
+    "recentActivity": "Recent activity",
+    "noActivity": "There's no activity on your contract yet."
+  },
+  "seeker": {
+    "title": "Find your next home",
+    "prompt": "What are you looking for?",
+    "search": "Search rentals",
+    "example": "E.g. \"room for 2 in San Isidro\"",
+    "recommended": "Recommended for you",
+    "noRecommendations": "No properties have been listed yet.",
+    "perMonth": "{{price}}/mo"
+  },
+  "quickActions": {
+    "panel": "Dashboard",
+    "notifications": "Notifications",
+    "history": "History",
+    "plans": "Plans",
+    "tickets": "Tickets",
+    "logbook": "Logbook",
+    "reviews": "Reviews",
+    "search": "Search",
+    "saved": "Saved"
+  },
+  "pending": {
+    "title": "To do",
+    "empty": "All caught up.",
+    "openTickets": "Unresolved tickets: {{count}}",
+    "overduePayment": "Payment overdue",
+    "paymentToConfirm": "Payment awaiting confirmation",
+    "unassignedTickets": "Unassigned tickets: {{count}}",
+    "visitToday": "Visit scheduled today",
+    "visitDetail": "{{property}} · {{ticket}}",
+    "invitations": "Pending invitations: {{count}}",
+    "invitationsDetail": "Accept or decline them in Properties"
+  }
+}

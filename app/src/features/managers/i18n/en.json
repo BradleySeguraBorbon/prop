@@ -1,0 +1,50 @@
+{
+  "title": "Managers",
+  "loadError": "Couldn't load the managers",
+  "counts": {
+    "active_one": "{{count}} active",
+    "active_other": "{{count}} active",
+    "pending_one": "{{count}} pending",
+    "pending_other": "{{count}} pending"
+  },
+  "status": {
+    "pendiente": "Pending",
+    "activo": "Active",
+    "rechazado": "Declined",
+    "revocado": "Revoked"
+  },
+  "receivesTickets": "Receives tickets",
+  "invitedOn": "Invited on {{date}}",
+  "role": "Role",
+  "roleDescriptions": {
+    "mantenimiento": "Handles the property's tickets. Sees the contract as read-only.",
+    "coadministrador": "Also manages payments and edits the contract details."
+  },
+  "inactivePlan": "This property doesn't have an active plan: you can only remove access.",
+  "empty": {
+    "title": "No managers yet",
+    "message": "Invite a manager to handle tickets or manage the contract."
+  },
+  "invite": {
+    "title": "Invite manager",
+    "hint": "Search for the manager account by its exact email.",
+    "email": "Manager's email",
+    "emailPlaceholder": "manager@email.com",
+    "search": "Search",
+    "submit": "Send invitation",
+    "notFound": "We couldn't find a manager account with that email.",
+    "alreadyAssigned": "That person already manages this property or has a pending invitation.",
+    "inactivePlan": "To invite managers, the property must be included in your active plan. You'll be able to choose which properties to include from Plans."
+  },
+  "edit": {
+    "receivesTickets": "Receives new tickets",
+    "receivesTicketsHint": "They're assigned when created; otherwise they stay unassigned.",
+    "save": "Save",
+    "remove": "Remove access",
+    "removeConfirm": {
+      "title": "Remove access?",
+      "message": "They'll no longer see or handle this property. You can invite them again later.",
+      "cancel": "Cancel"
+    }
+  }
+}
