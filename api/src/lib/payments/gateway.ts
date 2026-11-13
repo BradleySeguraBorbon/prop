@@ -1,4 +1,6 @@
+import { env } from '../../env.js';
 import { ApiError } from '../../middleware/errors.js';
+import { demoGateway } from './demo.js';
 
 export type PaymentMethod = 'tarjeta' | 'sinpe_movil';
 
@@ -29,5 +31,5 @@ const unavailableGateway: PaymentGateway = {
 };
 
 export function getGateway(): PaymentGateway {
-  return unavailableGateway;
+  return env.PAYMENT_GATEWAY === 'demo' ? demoGateway : unavailableGateway;
 }

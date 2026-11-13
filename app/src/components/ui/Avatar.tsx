@@ -14,7 +14,11 @@ type AvatarProps = {
    * onBrand: translúcido sobre la banda de marca (ej. Gestión de contrato)
    */
   tone?: 'brand' | 'tint' | 'muted' | 'onBrand';
-  /** Foto de perfil; sin ella, las iniciales */
+  /**
+   * Foto de perfil; sin ella, las iniciales. Solo en avatares medianos o grandes (inicio,
+   * perfil, paneles): en los muy pequeños, como el responsable de un ticket, van las
+   * iniciales, porque una foto a ese tamaño no se distingue.
+   */
   photoUrl?: string | null;
 };
 

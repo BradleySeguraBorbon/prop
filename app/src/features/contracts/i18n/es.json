@@ -1,5 +1,5 @@
 {
-  "legalNotice": "Prop te ayuda a llevar el contrato, pero no lo sustituye ni tiene validez legal.",
+  "legalNotice": "$t(common:appName) te ayuda a llevar el contrato, pero no lo sustituye ni tiene validez legal.",
   "logbook": {
     "title": "Bitácora",
     "subtitle": "{{property}} · desde {{date}}",
@@ -167,6 +167,7 @@
     "count_other": "{{count}} contratos finalizados",
     "owner": "Propietario: {{name}}",
     "since": "Desde {{date}}",
+    "endedEarly": "Terminó el {{date}}",
     "perMonth": "{{amount}}/mes",
     "unknownTenant": "Inquilino",
     "pendingReview": "Reseña pendiente",

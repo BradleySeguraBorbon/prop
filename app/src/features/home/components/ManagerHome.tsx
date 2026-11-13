@@ -42,6 +42,7 @@ export function ManagerHome({ managerId }: { managerId: string }) {
                 icon: IconBell,
                 label: t('quickActions.notifications'),
                 badge: unread,
+                badgeTone: 'alert',
                 onPress: () => router.navigate('/notifications'),
               },
               { key: 'tickets', icon: IconTool, label: t('quickActions.tickets'), onPress: goToTicketProperties },

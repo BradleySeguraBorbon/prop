@@ -38,6 +38,7 @@ export function OwnerHome({ ownerId }: { ownerId: string }) {
                 icon: IconBell,
                 label: t('quickActions.notifications'),
                 badge: unread,
+                badgeTone: 'alert',
                 onPress: () => router.navigate('/notifications'),
               },
               { key: 'history', icon: IconHistory, label: t('quickActions.history'), onPress: () => router.push('/contracts/history') },

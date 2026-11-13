@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet } from 'react-native';
@@ -7,6 +7,7 @@ import { ScrollView, StyleSheet } from 'react-native';
 import { Button, ChipSelect, DateField, SelectField, Sheet, Text, TextField } from '@/components/ui';
 import { translateError } from '@/lib/errors';
 import { useFieldError } from '@/lib/forms';
+import { useKeyboardHeight } from '@/lib/useKeyboardHeight';
 import { useTheme } from '@/theme';
 
 import { fetchAssignees, postTicketProgress, type TicketDetail } from '../api';
@@ -43,6 +44,19 @@ export function TicketProgressSheet({ visible, variant, contractId, ticket, onCl
   const isReply = variant === 'reply';
   const canAssign = variant === 'manage';
   const assignees = useAssignees(contractId, visible && canAssign);
+  const scrollRef = useRef<ScrollView>(null);
+  const [writing, setWriting] = useState(false);
+  const keyboard = useKeyboardHeight();
+
+  // El mensaje va casi al final: con el teclado abierto, la hoja se achica y hay que
+  // bajar hasta él (con el botón de enviar a la vista). Se repite cuando la hoja termina
+  // de achicarse o el mensaje crece, porque antes de eso el final todavía no es el real.
+  function revealEnd() {
+    if (writing && keyboard > 0) scrollRef.current?.scrollToEnd({ animated: true });
+  }
+  useEffect(() => {
+    if (writing && keyboard > 0) requestAnimationFrame(() => scrollRef.current?.scrollToEnd({ animated: true }));
+  }, [writing, keyboard]);
 
   const {
     control,
@@ -85,7 +99,13 @@ export function TicketProgressSheet({ visible, variant, contractId, ticket, onCl
 
   return (
     <Sheet visible={visible} title={title} onClose={onClose}>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
+      <ScrollView
+        ref={scrollRef}
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={styles.content}
+        onLayout={revealEnd}
+        onContentSizeChange={revealEnd}
+      >
         {!isReply ? (
           <Controller
             control={control}
@@ -143,7 +163,11 @@ export function TicketProgressSheet({ visible, variant, contractId, ticket, onCl
               placeholder={isReply ? t('progress.replyPlaceholder') : t('progress.messagePlaceholder')}
               value={value}
               onChangeText={onChange}
-              onBlur={onBlur}
+              onFocus={() => setWriting(true)}
+              onBlur={() => {
+                setWriting(false);
+                onBlur();
+              }}
               multiline
               maxLength={TICKET_TEXT_MAX}
               error={fieldError(errors.body?.message, { max: TICKET_TEXT_MAX })}

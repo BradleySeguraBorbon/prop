@@ -1,13 +1,12 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import {
   Header,
   IconList,
   IconMap,
-  IconSparkles,
   Screen,
   SegmentedControl,
   Text,
@@ -20,7 +19,7 @@ import { SearchList } from '@/features/discovery/components/SearchList';
 import { SearchMap } from '@/features/discovery/components/SearchMap';
 import { useSearchProperties } from '@/features/discovery/hooks/useSearchProperties';
 import { EMPTY_FILTERS, hasActiveFilters, type FilterKey, type SearchView } from '@/features/discovery/search';
-import { radii, spacing, useStyles, useTheme, type Theme } from '@/theme';
+import { spacing, useStyles, useTheme, type Theme } from '@/theme';
 
 /**
  * Búsqueda del catálogo (mockups prop_busqueda y prop_busqueda_mapa): filtros
@@ -34,9 +33,17 @@ export default function SearchScreen() {
   const [view, setView] = useState<SearchView>(params.view === 'map' ? 'map' : 'list');
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [openFilter, setOpenFilter] = useState<FilterKey | null>(null);
-  const [aiOpen, setAiOpen] = useState(false);
   // null: el mapa todavía no informó qué zona muestra
   const [bounds, setBounds] = useState<MapBounds | null>(null);
+  // Cambia al limpiar todo: el mapa vuelve a la vista inicial (todo el país)
+  const [resetCount, setResetCount] = useState(0);
+
+  // Vuelve al estado inicial de la búsqueda: sin filtros, con la barra de IA vacía (se vuelve a montar) y,
+  // en el mapa, con todo el catálogo a la vista (QA-18)
+  function clearAll() {
+    setFilters(EMPTY_FILTERS);
+    setResetCount((count) => count + 1);
+  }
 
   // En la lista no se limita por los bordes del mapa
   const search = useSearchProperties(filters, view === 'map' ? bounds : undefined);
@@ -44,25 +51,14 @@ export default function SearchScreen() {
   return (
     <Screen header={<Header title={t('search.title')} fallbackHref="/" />} style={styles.flush}>
       <View style={styles.top}>
-        <View style={styles.chips}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('ai.toggle')}
-            accessibilityState={{ expanded: aiOpen }}
-            onPress={() => setAiOpen((open) => !open)}
-            style={({ pressed }) => [styles.aiButton, aiOpen && styles.aiButtonActive, pressed && styles.pressed]}
-          >
-            <IconSparkles size={16} color={aiOpen ? colors.text.onBrand : colors.brand[700]} />
-          </Pressable>
-          <View style={styles.filterChips}>
-            <FilterChips
-              filters={filters}
-              onOpen={setOpenFilter}
-              onClearArea={() => setFilters((current) => ({ ...current, area: null }))}
-            />
-          </View>
-        </View>
-        {aiOpen ? <AiSearchBar onResult={setFilters} /> : null}
+        {/* Búsqueda por texto siempre a la vista, sobre los filtros que completa (QA-18) */}
+        <AiSearchBar key={resetCount} onResult={setFilters} />
+        <FilterChips
+          filters={filters}
+          onOpen={setOpenFilter}
+          onClearArea={() => setFilters((current) => ({ ...current, area: null }))}
+          onClearAll={clearAll}
+        />
       </View>
 
       <View style={styles.bar}>
@@ -88,10 +84,10 @@ export default function SearchScreen() {
           error={search.error}
           hasFilters={hasActiveFilters(filters)}
           onRetry={search.refetch}
-          onClearFilters={() => setFilters(EMPTY_FILTERS)}
+          onClearFilters={clearAll}
         />
       ) : (
-        <SearchMap filters={filters} results={search.results} onBoundsChange={setBounds} />
+        <SearchMap filters={filters} results={search.results} resetCount={resetCount} onBoundsChange={setBounds} />
       )}
 
       <FilterSheet
@@ -111,18 +107,6 @@ const createStyles = ({ colors }: Theme) =>
   StyleSheet.create({
     flush: { paddingHorizontal: 0, paddingVertical: 0 },
     top: { gap: 10, paddingHorizontal: spacing.screenX * 1.5, paddingVertical: 10 },
-    chips: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    filterChips: { flex: 1 },
-    aiButton: {
-      width: 34,
-      height: 34,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: radii.pill,
-      backgroundColor: colors.brand[50],
-    },
-    aiButtonActive: { backgroundColor: colors.brand[500] },
-    pressed: { opacity: 0.85 },
     bar: {
       flexDirection: 'row',
       alignItems: 'center',

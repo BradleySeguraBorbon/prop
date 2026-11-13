@@ -1,3 +1,4 @@
+import { router, type Href } from 'expo-router';
 import { Linking } from 'react-native';
 import { useState } from 'react';
 
@@ -5,6 +6,9 @@ import { translateError } from '@/lib/errors';
 
 import { startCheckout } from '../api';
 import type { PaymentMethod } from '../plans';
+
+// Enlace de la propia app (esquema de app.json)
+const APP_LINK = 'prop://';
 
 /**
  * Inicia el pago por la API y abre la página de la pasarela donde se completa.
@@ -20,7 +24,12 @@ export function useCheckout() {
     setError(null);
     try {
       const { paymentUrl } = await startCheckout(input);
-      await Linking.openURL(paymentUrl);
+      if (paymentUrl.startsWith(APP_LINK)) {
+        // Pasarela demo: el pago ya quedó aprobado; se vuelve a esa pantalla sin apilar otra
+        router.dismissTo(`/${paymentUrl.slice(APP_LINK.length)}` as Href);
+      } else {
+        await Linking.openURL(paymentUrl);
+      }
     } catch (reason) {
       setError(translateError(reason));
     } finally {

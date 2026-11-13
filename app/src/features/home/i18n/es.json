@@ -1,5 +1,6 @@
 {
   "greeting": "Hola, {{name}}",
+  "openProfile": "Abrir mi perfil",
   "loadError": "No se pudo cargar el inicio",
   "owner": {
     "title": "Tus propiedades",
@@ -28,8 +29,8 @@
     "dueInDays": "Próximo pago en {{count}} días",
     "dueDetail": "{{amount}} · vence el {{date}}",
     "noUpcoming": "No hay pagos próximos",
-    "viewContract": "Ver contrato",
-    "viewPayments": "Ver pagos",
+    "viewContract": "Contrato",
+    "viewPayments": "Pagos",
     "recentActivity": "Actividad reciente",
     "noActivity": "Todavía no hay actividad en tu contrato."
   },
@@ -51,7 +52,6 @@
     "logbook": "Bitácora",
     "reviews": "Reseñas",
     "search": "Buscar",
-    "map": "Mapa",
     "saved": "Guardados"
   },
   "pending": {

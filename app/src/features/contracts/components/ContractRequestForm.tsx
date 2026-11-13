@@ -14,7 +14,7 @@ import { contractTermsSchema, formToTerms, PAYMENT_DAY_MIN, type ContractTermsFo
 import { ContractTermsFields } from './ContractTermsFields';
 import { LegalNotice } from './LegalNotice';
 
-type FixedTenant = { id: string; name: string; last_name: string };
+type FixedTenant = { id: string; name: string; last_name: string; profile_photo?: string | null };
 
 type ContractRequestFormProps = {
   propertyId: string;
@@ -68,7 +68,7 @@ export function ContractRequestForm({ propertyId, monthlyPrice, reactivation, on
 
       {reactivation ? (
         <View style={styles.tenant}>
-          <Avatar name={reactivation.tenant.name} lastName={reactivation.tenant.last_name} size={40} tone="tint" />
+          <Avatar name={reactivation.tenant.name} lastName={reactivation.tenant.last_name} photoUrl={reactivation.tenant.profile_photo} size={40} tone="tint" />
           <Text variant="bodyLarge" weight="medium" style={styles.flex}>
             {`${reactivation.tenant.name} ${reactivation.tenant.last_name}`}
           </Text>

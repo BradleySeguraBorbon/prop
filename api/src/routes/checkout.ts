@@ -35,7 +35,7 @@ checkoutRouter.post('/', requireAuth, validate('body', bodySchema), async (_req,
     transactionId,
     amount: Number(amount),
     method,
-    description: 'Prop subscription',
+    description: 'Propik subscription',
   });
 
   res.status(201).json({ transactionId, amount: Number(amount), paymentUrl });

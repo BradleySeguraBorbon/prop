@@ -34,6 +34,21 @@ export async function pickPhotos(limit: number): Promise<string[]> {
   );
 }
 
+/**
+ * Abre la cámara y devuelve la foto comprimida. `denied` si no hay permiso (y no se
+ * puede volver a pedir desde la app), null si se cancela.
+ */
+export async function takePhoto(): Promise<string | 'denied' | null> {
+  const permission = await ImagePicker.requestCameraPermissionsAsync();
+  if (!permission.granted) return 'denied';
+
+  const result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 1 });
+  if (result.canceled) return null;
+
+  const asset = result.assets[0];
+  return resizePhoto(asset.uri, asset.width, PHOTO_MAX_WIDTH, PHOTO_QUALITY);
+}
+
 export const PROFILE_PHOTO_WIDTH = 512;
 
 /** Una foto cuadrada (recortada en la galería) para el perfil, reducida a 512 px; null si se cancela */

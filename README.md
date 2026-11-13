@@ -2,21 +2,26 @@
 
 Aplicación móvil de búsqueda y gestión de alquileres residenciales de largo plazo, enfocada en zonas fuera del GAM (Pérez Zeledón / Zona Sur).
 
+El nombre comercial es **Propik**. "Prop" es el nombre en clave del proyecto (repo, código, servicios y esquema `prop://`); ver [app/README.md](app/README.md).
+
 ## Estructura
 
 ```
 prop/
   app/        Cliente móvil (React Native + Expo)
-  api/        API de lógica compleja (Express)
-  supabase/   Migraciones del esquema de base de datos
+  api/        API para lo que necesita secretos o servicios externos (Express)
+  supabase/   Migraciones del esquema, datos de prueba y test de RLS
+  docs/       Roadmap, registro de QA, mockups y propuestas de marca
 ```
 
 ## Stack
 
-- **Cliente:** React Native + Expo
-- **Base de datos:** PostgreSQL en Supabase
-- **Auth y Storage:** Supabase
-- **API:** Express + TypeScript
+- **Cliente:** React Native + Expo SDK 57 (Expo Router, development build), compilado con EAS
+- **Base de datos, Auth y Storage:** Supabase (PostgreSQL con RLS)
+- **API:** Express 5 + TypeScript, desplegada en Render
+- **Mapas:** MapLibre con teselas de OpenFreeMap; geocodificación con Nominatim (OpenStreetMap)
+- **IA:** Gemini, para convertir la búsqueda en texto libre en filtros
+- **Inicio de sesión:** correo y contraseña, o Google
 
 ## Requisitos previos
 
@@ -161,14 +166,13 @@ Las políticas aplican igual desde la app y desde la API, porque ambas usan el J
 
 ## Estado actual
 
-- [x] Esquema completo de base de datos
-- [x] Buckets de Storage con políticas de acceso
-- [x] Modelo de gestores por propiedad y triggers de bitácora
-- [x] Políticas RLS de las tablas
-- [x] Aviso de pago del inquilino (estado `por_confirmar` y función `report_payment`)
-- [x] Datos semilla de catálogos (`plans`, `property_manager_roles`, `admin_divisions`)
-- [ ] Cliente en Expo
-- [ ] API en Express: esqueleto listo (autenticación, errores, `/health`, `/checkout` y el webhook de pagos); los demás endpoints llegan con cada etapa
+Versión 1.0, la de la entrega final del curso. El plan de trabajo está en [docs/roadmap-app.md](docs/roadmap-app.md) y las pruebas finales, en [docs/qa/qa-v1.md](docs/qa/qa-v1.md).
+
+- **Base de datos:** esquema completo con RLS, gestores por propiedad, bitácora, notificaciones, pagos, tickets, reseñas, planes y catálogos semilla.
+- **App (Android):** los tres roles completos, con búsqueda (lista, mapa y texto con IA), publicación, contratos, pagos, tickets, bitácora, reseñas, planes y notificaciones, en español e inglés. Se instala como APK de EAS.
+- **API:** en Render, con la búsqueda con IA, la geocodificación y el checkout.
+- **Pagos:** la API usa una pasarela **demo**, que aprueba el pago al instante sin cobrar. Integrar una pasarela real queda como trabajo futuro (ver [Planes y acceso de pago](#planes-y-acceso-de-pago)).
+- **Fuera de la v1:** notificaciones push, iOS, publicación en Google Play y un SMTP propio para los correos de Supabase (ver "Pendientes antes de producción" en el roadmap).
 
 ## API
 
@@ -178,12 +182,12 @@ La API de Express (`api/`) **solo hace lo que necesita secretos o servicios exte
   - la app manda en `Authorization: Bearer` el access token de su sesión;
   - `requireAuth` lo verifica con `getClaims()` contra las claves públicas del proyecto;
   - con ese mismo token crea el cliente de Supabase de la petición, así RLS aplica igual que desde la app.
-- **Sin `service_role`** en rutas con usuario. Solo se usará donde no hay usuario, como el webhook de pagos.
+- **Sin `service_role`** en rutas con usuario. Solo se usa donde no hay usuario o en el cobro: el webhook de pagos y la pasarela demo.
 - **Errores.** Mismo contrato que la base: `{ code, details }`, con el código en MAYÚSCULAS y los datos en JSON como texto. La app los traduce con `translateError`, y todo código nuevo necesita su traducción en `common`.
   - Códigos base: `UNAUTHORIZED`, `VALIDATION_FAILED`, `NOT_FOUND` e `INTERNAL`.
 - **Entrada.** Se valida con zod mediante `validate(source, schema)`.
 
-Por ahora se corre local; el deploy está por definir. Cómo correrla: [api/README.md](api/README.md).
+Está desplegada en Render (`https://prop-api-mmu3.onrender.com`, plan gratuito: se duerme tras 15 minutos sin uso y el primer request tarda cerca de un minuto). Cómo correrla y desplegarla: [api/README.md](api/README.md).
 
 ## Planes y acceso de pago
 
@@ -191,8 +195,8 @@ Publicar propiedades es gratis. La parte de pago (contratos, pagos, tickets, bit
 
 | Plan | Propiedades | Mensual | Anual | Unidad adicional |
 |---|---|---|---|---|
-| Básico | 1 | ₡4.900 | ₡49.000 | — |
-| Pro | 3 | ₡9.900 | ₡99.000 | — |
+| Básico | 1 | ₡4.900 | ₡49.000 | No aplica |
+| Pro | 3 | ₡9.900 | ₡99.000 | No aplica |
 | Max | 6 | ₡16.900 | ₡169.000 | ₡2.500/mes o ₡25.000/año |
 
 - **Qué se gestiona.** El propietario elige qué propiedades incluye (`properties.is_managed`). Puede tener más propiedades creadas o publicadas de las que su plan cubre.
@@ -206,7 +210,7 @@ Publicar propiedades es gratis. La parte de pago (contratos, pagos, tickets, bit
 - **Compra de un plan.** El monto nunca lo manda el cliente; el flujo es:
   1. La app llama a `POST /checkout` de la API (plan, unidades adicionales y método: `tarjeta` o `sinpe_movil`).
   2. La API llama a `create_checkout` con el JWT del propietario: valida el plan, que las unidades adicionales las admita y que cubra lo que ya gestiona (`PLAN_BELOW_MANAGED`), y registra una `transactions` pendiente con `plan_id`, `extra_units` y el monto.
-  3. La pasarela (`PaymentGateway`) crea el cobro y devuelve dónde pagarlo. Los datos de tarjeta los captura ella, no Prop.
+  3. La pasarela (`PaymentGateway`) crea el cobro y devuelve dónde pagarlo. Los datos de tarjeta los captura ella, no Prop. En la v1 es la **pasarela demo** (`PAYMENT_GATEWAY=demo`): llama a `complete_checkout` en el momento y devuelve `prop://plans`, así que la app vuelve a Planes con el plan activo sin pasar por el paso 4.
   4. Al pagar, la pasarela avisa a `POST /webhooks/payments`, que llama a `complete_checkout` (solo `service_role`, idempotente): marca la transacción `completado` o `fallido` y, si se pagó, crea la suscripción.
   - **Renovar el mismo plan** suma el período al final del actual. **Cambiar de plan** cancela el actual y empieza hoy, sin prorrateo.
   - `create_checkout` y `complete_checkout` no pasan por las políticas de `is_property_active`: no escriben en la parte de pago, sino en el cobro.

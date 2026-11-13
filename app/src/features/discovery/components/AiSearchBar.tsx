@@ -12,7 +12,8 @@ type AiSearchBarProps = {
   onResult: (filters: SearchFilters) => void;
 };
 
-// Barra de búsqueda con IA: el texto libre se convierte en filtros y reemplaza a los actuales
+// Barra de búsqueda con IA: el texto libre se convierte en filtros y reemplaza a los actuales.
+// Siempre visible arriba de los filtros (QA-18); quien la usa la vuelve a montar para vaciarla
 export function AiSearchBar({ onResult }: AiSearchBarProps) {
   const { t } = useTranslation('discovery');
   const { colors } = useTheme();
@@ -31,7 +32,6 @@ export function AiSearchBar({ onResult }: AiSearchBarProps) {
         <View style={styles.field}>
           <TextField
             hideLabel
-            autoFocus
             label={t('ai.label')}
             placeholder={t('ai.placeholder')}
             value={text}

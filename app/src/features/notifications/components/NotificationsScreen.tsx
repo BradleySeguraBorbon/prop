@@ -1,11 +1,12 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { EmptyState, Header, IconAlertCircle, IconBell, Screen, Text } from '@/components/ui';
+import { EmptyState, Header, IconAlertCircle, IconBell, IconChecks, Screen, Text } from '@/components/ui';
 import { useRespondInvitation } from '@/features/properties/hooks/useRespondInvitation';
 import { translateError } from '@/lib/errors';
 import { useFocusQuery } from '@/lib/useFocusQuery';
-import { spacing, useStyles, useTheme, type Theme } from '@/theme';
+import { radii, spacing, useStyles, useTheme, type Theme } from '@/theme';
 
 import { fetchNotifications, markAllNotificationsRead, markNotificationRead, type AppNotification } from '../api';
 import { openNotificationTarget } from '../navigation';
@@ -33,8 +34,12 @@ export function NotificationsScreen() {
   const { respond, pendingId, error: respondError } = useRespondInvitation(reload);
   const hasUnread = !!data?.notifications.some((notification) => !notification.is_read);
 
+  const [marking, setMarking] = useState(false);
+
   async function markAll() {
+    setMarking(true);
     await markAllNotificationsRead().catch(() => undefined);
+    setMarking(false);
     reload();
   }
 
@@ -59,8 +64,16 @@ export function NotificationsScreen() {
       showBack={false}
       right={
         hasUnread ? (
-          <Pressable accessibilityRole="button" hitSlop={10} onPress={markAll}>
-            <Text variant="caption" color={colors.text.link} numberOfLines={1}>
+          // Chip con ícono, para que se lea como botón (QA-06); se bloquea mientras marca
+          <Pressable
+            accessibilityRole="button"
+            hitSlop={8}
+            disabled={marking}
+            onPress={markAll}
+            style={({ pressed }) => [styles.markChip, (pressed || marking) && styles.markChipPressed]}
+          >
+            {marking ? <ActivityIndicator size="small" color={colors.text.onTint} /> : <IconChecks size={14} color={colors.text.onTint} />}
+            <Text variant="caption" weight="medium" color={colors.text.onTint} numberOfLines={1}>
               {t('markAllRead')}
             </Text>
           </Pressable>
@@ -144,8 +157,18 @@ export function NotificationsScreen() {
   );
 }
 
-const createStyles = (_theme: Theme) =>
+const createStyles = ({ colors }: Theme) =>
   StyleSheet.create({
+    markChip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+      paddingVertical: 5,
+      paddingHorizontal: 10,
+      borderRadius: radii.pill,
+      backgroundColor: colors.brand[50],
+    },
+    markChipPressed: { opacity: 0.7 },
     center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 32 },
     content: { padding: spacing.screenX, gap: 18 },
     group: { gap: 8 },

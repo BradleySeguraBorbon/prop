@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet } from 'react-native';
 import { IconChevronDown, IconX, Text } from '@/components/ui';
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
-import { isFilterActive, type FilterKey, type SearchFilters } from '../search';
+import { hasActiveFilters, isFilterActive, type FilterKey, type SearchFilters } from '../search';
 
 const KEYS: FilterKey[] = ['zone', 'price', 'type', 'capacity'];
 
@@ -13,16 +13,31 @@ type FilterChipsProps = {
   onOpen: (key: FilterKey) => void;
   /** Quita la zona alrededor de un lugar (búsqueda con IA) */
   onClearArea: () => void;
+  /** Quita todos los filtros de una vez (útil tras una búsqueda con IA, que aplica varios) */
+  onClearAll: () => void;
 };
 
 // Chips de filtro (mockup prop_busqueda): el que tiene un valor elegido va en color de marca
-export function FilterChips({ filters, onOpen, onClearArea }: FilterChipsProps) {
+export function FilterChips({ filters, onOpen, onClearArea, onClearAll }: FilterChipsProps) {
   const { t } = useTranslation('discovery');
   const { colors } = useTheme();
   const styles = useStyles(createStyles);
 
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
+      {/* Primero, para que se vea sin deslizar la fila (QA-18) */}
+      {hasActiveFilters(filters) ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={onClearAll}
+          style={({ pressed }) => [styles.chip, styles.clear, pressed && styles.pressed]}
+        >
+          <IconX size={14} color={colors.brand[700]} />
+          <Text variant="bodySmall" weight="medium" color={colors.brand[700]}>
+            {t('filters.clearAll')}
+          </Text>
+        </Pressable>
+      ) : null}
       {KEYS.map((key) => {
         const active = isFilterActive(filters, key);
         const color = active ? colors.text.onBrand : colors.brand[700];
@@ -71,5 +86,6 @@ const createStyles = ({ colors }: Theme) =>
       backgroundColor: colors.brand[50],
     },
     active: { backgroundColor: colors.brand[500] },
+    clear: { borderWidth: 1, borderColor: colors.border.accent, backgroundColor: colors.surface.card },
     pressed: { opacity: 0.85 },
   });

@@ -85,24 +85,25 @@ export function PaymentCard({ payment, status, canAct, busy, onConfirm, onReject
 
   if (canAct && (status === 'pendiente' || status === 'atrasado')) {
     return (
-      <View style={[styles.card, styles.unreported, styles.row]}>
-        <View style={styles.text}>
-          <View style={styles.titleRow}>
-            {title}
-            {status === 'atrasado' ? badge : null}
-          </View>
-          {subtitle}
+      // Dos filas: el mes con la etiqueta a la derecha, y el detalle con el botón debajo de ella
+      <View style={[styles.card, styles.unreported]}>
+        <View style={styles.row}>
+          {title}
+          {status === 'atrasado' ? badge : null}
         </View>
-        <Pressable
-          accessibilityRole="button"
-          disabled={busy}
-          onPress={onMarkPaid}
-          style={({ pressed }) => [styles.chip, (pressed || busy) && styles.pressed]}
-        >
-          <Text variant="caption" weight="medium" color={colors.text.onTint}>
-            {t('actions.markPaid')}
-          </Text>
-        </Pressable>
+        <View style={styles.row}>
+          <View style={styles.text}>{subtitle}</View>
+          <Pressable
+            accessibilityRole="button"
+            disabled={busy}
+            onPress={onMarkPaid}
+            style={({ pressed }) => [styles.chip, styles.noShrink, (pressed || busy) && styles.pressed]}
+          >
+            <Text variant="caption" weight="medium" color={colors.text.onTint}>
+              {t('actions.markPaid')}
+            </Text>
+          </Pressable>
+        </View>
       </View>
     );
   }
@@ -133,7 +134,6 @@ const createStyles = ({ colors, shadows }: Theme) =>
     // Pendiente sin aviso: borde discontinuo, como lo disponible en el panel
     unreported: { borderWidth: 1, borderStyle: 'dashed', borderColor: colors.border.accent },
     row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-    titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     text: { flex: 1, gap: 3 },
     buttons: { flexDirection: 'row', gap: 8 },
     button: { flex: 1, minHeight: 40 },
@@ -145,5 +145,6 @@ const createStyles = ({ colors, shadows }: Theme) =>
       backgroundColor: colors.surface.app,
       boxShadow: shadows.chip,
     },
+    noShrink: { flexShrink: 0 },
     pressed: { opacity: 0.6 },
   });

@@ -56,7 +56,7 @@
   "next": {
     "title": "Next payment: {{month}}",
     "detail": "{{amount}} · due {{date}}",
-    "paidOn": "Date you paid",
+    "paidOn": "Payment date",
     "reference": "Note or reference (optional)",
     "submit": "Send payment notice",
     "awaiting": "You sent the notice on {{date}}. The owner still has to confirm it.",

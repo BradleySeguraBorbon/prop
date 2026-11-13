@@ -6,12 +6,10 @@ import {
   Avatar,
   Badge,
   Header,
-  IconBell,
   IconLogout,
   IconMail,
   IconPhone,
   IconSettings,
-  IconUserEdit,
   Screen,
   Text,
 } from '@/components/ui';
@@ -21,12 +19,14 @@ import { useFormatters } from '@/lib/format';
 import { formatPhone } from '@/lib/phone';
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
+import type { ProfileStat } from '../api';
 import { useProfileStats } from '../hooks/useProfileStats';
 import { MenuGroup, MenuRow } from './MenuRow';
 
 /**
  * Pestaña Perfil (mockup prop_perfil): foto, nombre y rol, métricas según el rol,
- * contacto y menú de cuenta. Es una pestaña: sin volver, con Ajustes a la derecha.
+ * contacto y menú de cuenta (sin las filas repetidas del mockup: Editar perfil ya está bajo
+ * el nombre y Notificaciones es una pestaña). Es una pestaña: sin volver, con Ajustes a la derecha.
  */
 export function ProfileScreen() {
   const { t } = useTranslation('profile');
@@ -37,6 +37,8 @@ export function ProfileScreen() {
   const { session, profile } = useAuth();
   const { signOut, isSigningOut } = useSignOut();
   const stats = useProfileStats(profile);
+  const statItems: { key: ProfileStat['key']; value: number | null }[] =
+    stats.data ?? (profile ? STAT_KEYS[profile.role].map((key) => ({ key, value: null })) : []);
 
   const header = (
     <Header
@@ -77,12 +79,14 @@ export function ProfileScreen() {
         </Pressable>
       </View>
 
-      {stats.data && stats.data.length > 0 ? (
+      {/* Mientras cargan, las mismas casillas con un guion: así el menú no se mueve al llegar los
+          números y nadie toca otra opción por error (QA-30) */}
+      {statItems.length > 0 ? (
         <View style={styles.stats}>
-          {stats.data.map((stat) => (
+          {statItems.map((stat) => (
             <View key={stat.key} style={styles.stat}>
-              <Text variant="h2" color={colors.text.onTint}>
-                {stat.value}
+              <Text variant="h2" color={stat.value === null ? colors.text.muted : colors.text.onTint}>
+                {stat.value ?? '–'}
               </Text>
               <Text variant="caption" color={colors.text.secondary} style={styles.statLabel}>
                 {t(`profile.stats.${stat.key}`)}
@@ -102,14 +106,19 @@ export function ProfileScreen() {
       </MenuGroup>
 
       <MenuGroup>
-        <MenuRow icon={IconUserEdit} label={t('profile.edit')} onPress={() => router.push('/profile/edit')} />
         <MenuRow icon={IconSettings} label={t('profile.settings')} onPress={() => router.push('/settings')} />
-        <MenuRow icon={IconBell} label={t('profile.notifications')} onPress={() => router.navigate('/notifications')} />
-        <MenuRow icon={IconLogout} label={t('profile.signOut')} danger onPress={isSigningOut ? undefined : signOut} />
+        <MenuRow icon={IconLogout} label={t('profile.signOut')} danger loading={isSigningOut} onPress={signOut} />
       </MenuGroup>
     </Screen>
   );
 }
+
+/** Métricas de cada rol, en el orden de fetchProfileStats: se muestran vacías mientras cargan */
+const STAT_KEYS = {
+  propietario: ['properties', 'activeContracts'],
+  gestor: ['assignedProperties', 'openTickets'],
+  inquilino: ['activeContract', 'pastContracts'],
+} as const;
 
 function ContactRow({ icon: Icon, label, value }: { icon: typeof IconMail; label: string; value: string }) {
   const { colors } = useTheme();

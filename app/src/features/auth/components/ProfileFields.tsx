@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { IconBuilding, IconSearch, IconTool, SegmentedControl, Text, TextField } from '@/components/ui';
 import { useFieldError } from '@/lib/forms';
+import { formatPhoneInput } from '@/lib/phone';
 import { useTheme } from '@/theme';
 
 import { REGISTER_ROLES, type ProfileForm } from '../schemas';
@@ -110,12 +111,11 @@ export function PhoneField<T extends ProfileForm & FieldValues>(props: ProfileFi
           prefix={t('register.phonePrefix')}
           placeholder={t('register.phonePlaceholder')}
           value={value}
-          onChangeText={onChange}
+          onChangeText={(text) => onChange(formatPhoneInput(text))}
           onBlur={onBlur}
           keyboardType="phone-pad"
           autoComplete="tel"
           textContentType="telephoneNumber"
-          maxLength={9}
           error={fieldError(errors.phone?.message)}
         />
       )}

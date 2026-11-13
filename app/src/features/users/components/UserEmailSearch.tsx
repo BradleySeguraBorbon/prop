@@ -34,7 +34,7 @@ export function UserEmailSearch({ search, label, placeholder }: UserEmailSearchP
 
       {found ? (
         <View style={styles.found}>
-          <Avatar name={found.name} lastName={found.last_name} size={40} tone="tint" />
+          <Avatar name={found.name} lastName={found.last_name} photoUrl={found.profile_photo} size={40} tone="tint" />
           <Text variant="bodyLarge" weight="medium" style={styles.flex}>
             {`${found.name} ${found.last_name}`}
           </Text>

@@ -1,4 +1,5 @@
 {
+  "appName": "Propik",
   "actions": {
     "continue": "Continuar",
     "cancel": "Cancelar",
@@ -15,6 +16,14 @@
     "delete": "Eliminar",
     "clear": "Borrar",
     "select": "Elegir"
+  },
+  "photos": {
+    "addTitle": "Agregar foto",
+    "camera": "Tomar foto",
+    "gallery": "Elegir de la galería",
+    "cameraDeniedTitle": "Sin acceso a la cámara",
+    "cameraDenied": "Permite el acceso a la cámara en los ajustes del teléfono para tomar fotos.",
+    "openSettings": "Abrir ajustes"
   },
   "tabs": {
     "home": "Inicio",

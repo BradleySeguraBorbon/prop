@@ -158,11 +158,11 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
   - `plans` (mockup `prop_planes_propietario` adaptado): Básico, Pro y Max con selector mensual/anual, el ahorro del plan anual, la suscripción vigente (o en gracia) y el acceso a la selección. Todos los planes incluyen lo mismo; solo cambia cuántas propiedades cubren.
   - `plans/properties` (sin mockup): marca y desmarca `is_managed` con el contador del plan; sin plan o con el cupo lleno solo se puede desmarcar. La base valida el límite (`PLAN_UNIT_LIMIT`, `PLAN_REQUIRED`).
   - Conecta "Planes" del inicio del propietario, "Mi plan" de Ajustes y el aviso `InactivePlanNotice` (solo para el propietario).
-- [ ] **Etapa 26 — Checkout** `checkout` (mockup `prop_checkout`): la estructura está lista; falta la pasarela.
+- [x] **Etapa 26 — Checkout** `checkout` (mockup `prop_checkout`): completo con la pasarela demo (etapa 32); la pasarela real queda como trabajo futuro.
   - [x] Pantalla: plan y período, propiedades adicionales (Stepper, solo Max), método (tarjeta o SINPE Móvil) y total. Sin campos de tarjeta: los captura la pasarela.
   - [x] Migración `plan_checkout`: `create_checkout` (calcula el monto y registra la transacción pendiente) y `complete_checkout` (solo `service_role`; crea o renueva la suscripción, idempotente).
   - [x] API: `POST /checkout`, `POST /webhooks/payments` (secreto compartido, provisional) y la interfaz `PaymentGateway`. Hoy responde `PAYMENT_GATEWAY_UNAVAILABLE`.
-  - [ ] Elegir la pasarela: implementar `PaymentGateway`, verificar su firma en el webhook, definir el regreso a la app tras pagar y probar el flujo completo. Pendiente de decidir: prorrateo al cambiar de plan y renovación automática.
+  - [ ] Trabajo futuro — elegir la pasarela real: implementar `PaymentGateway`, verificar su firma en el webhook, definir el regreso a la app tras pagar y probar el flujo completo. Pendiente de decidir: prorrateo al cambiar de plan y renovación automática.
 
 ## Recuperar contraseña y deep links (rama `feat/password-recovery`)
 
@@ -192,12 +192,69 @@ Cada sección es una rama y un PR. Las etapas se numeran de forma continua entre
   - Un lugar que es provincia, cantón o distrito llena el chip de zona. Cualquier otro sitio se geocodifica y filtra por 2 km a su alrededor: aparece el chip removible "Cerca de …" y el mapa se centra ahí. Si el lugar no se encuentra, un aviso y se busca sin él. El filtro de tipo admite uno solo: si el texto pide varios, no se filtra por tipo.
   - Proveedor: **Gemini** (Google AI Studio, plan gratuito) detrás de la interfaz `AiProvider`. Reintenta si responde 503 y usa un modelo de respaldo. Variables y notas en `api/.env.example` y `api/README.md`.
   - `properties/new` y editar: "Seleccionar ubicación en mapa" va **primero** en la sección Ubicación (el mockup lo tenía al final, cuando la dirección ya suele estar escrita). Al confirmar el pin, si la dirección está vacía se sugiere la del punto (`GET /geocode/reverse`, Nominatim); nunca pisa lo escrito y provincia, cantón y distrito se eligen a mano.
-  - Requiere sesión: sin ella el botón de la búsqueda con IA responde con el error genérico (pendiente decidir si se oculta o se abre con límite por IP).
+  - Requiere sesión: la búsqueda solo se abre desde los inicios del inquilino, ya con sesión, así que no aplica el caso sin ella.
+  - Después, en el QA de la v1 (QA-18), la barra de texto quedó siempre visible sobre los filtros, sin el botón que la abría.
+
+## Versión 1.0 (rama `feat/release-1.0`)
+
+Entrega final: 13/11/2026. Las etapas van en orden. **(Claude)** es código o documentación; **(Manual)** se hace en dashboards, cuentas o la terminal.
+
+- [x] **Etapa 31 — Identidad visual (Claude).** Logo reemplazable: una sola fuente y todo lo demás se genera de ella.
+  - **Nombre:** "Prop" es el nombre en clave del proyecto (repo, código, servicios como Render y Supabase, `slug`, esquema `prop://`). El nombre comercial se decide junto con el logo y solo cambia lo que ve el usuario: `name` en `app.json` y una clave `appName` de i18n que interpolan los textos que hoy dicen "Prop". El paquete solo se cambia antes de publicar en Google Play (después ya no se puede).
+  - Fuente única en `app/assets/brand/`: `logo.svg` (a color) y `logo-mono.svg` (silueta de un color, para el ícono monocromo de Android y el splash).
+  - `npm run icons` (script `app/scripts/generate-icons.mjs`, con `sharp` como dependencia de desarrollo) genera desde esos SVG `icon`, el ícono adaptable de Android (fondo, frente y monocromo), el splash y el favicon en `assets/images/`. Los colores de fondo salen de la marca del tema.
+  - Componente `Logo` en `components/ui` (con `react-native-svg`), que usa la bienvenida en lugar de `IconHome`.
+  - El ícono de iOS pasa a `icon.png` (se borra `assets/expo.icon`, que es de Expo).
+  - **Cambiar el logo después:** reemplazar los dos SVG, `npm run icons` y recompilar (los íconos y el splash son nativos).
+  - [x] (Manual) Elegir el logo: dos techos con chimenea, en `app/assets/brand/`. Nombre comercial: **Propik**, con paquete `com.propik.app` (Android e iOS; antes `com.prop.app`).
+- [x] **Etapa 32 — Pasarela demo.**
+  - [x] (Claude) `demoGateway` en `api/src/lib/payments/demo.ts`, activa con `PAYMENT_GATEWAY=demo`: aprueba el pago con `complete_checkout` (secret key) y devuelve `prop://plans`. La app, al recibir un enlace propio, vuelve a Planes con `router.dismissTo` en lugar de abrir un navegador. Cierra la etapa 26; la pasarela real queda como trabajo futuro (otra implementación de `PaymentGateway`).
+  - [x] (Manual) Probar en local: agregar a `api/.env` `SUPABASE_SECRET_KEY` (Supabase > Project Settings > API Keys > Secret key) y `PAYMENT_GATEWAY=demo`, correr `npm run dev` y comprar un plan desde Checkout con `propietario@prop.test`. Debe volver a Planes con el plan activo.
+- [x] **Etapa 33 — Despliegue.**
+  - [x] **API en Render.**
+    - [x] (Claude) `npm start` funciona sin `.env` (`--env-file-if-exists`).
+    - [x] (Manual) En [render.com](https://render.com): New > Web Service > conectar el repo de GitHub.
+      - Root Directory `api`, Runtime Node, Build `npm ci && npm run build`, Start `npm start`, Instance Free, Health Check Path `/health`. Si el repo no aparece: GitHub > Settings > Applications > Render > Configure y darle acceso a `prop`.
+      - Variables: las de `api/.env.example` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `AI_API_KEY`, `AI_MODEL`, `AI_FALLBACK_MODEL`, `AI_THINKING_LEVEL`), más `PAYMENT_GATEWAY=demo` y `NODE_VERSION=24`. `PORT` lo pone Render.
+      - Rama: `feat/release-1.0` mientras se prueba; `main` al final.
+      - Probar `https://<servicio>.onrender.com/health`. En el plan gratuito se duerme tras 15 min sin uso: el primer request tarda cerca de un minuto.
+  - [x] **App con EAS.**
+    - [x] (Claude) `app/eas.json` con los perfiles `development`, `preview` (APK) y `production` (AAB), y las `EXPO_PUBLIC_*`. `EXPO_PUBLIC_API_URL` apunta a `https://prop-api-mmu3.onrender.com`.
+    - [x] (Manual) Dentro de `app/`: `npx eas-cli@latest login` (cuenta de Expo) y `npx eas-cli build:configure` (plataforma Android). Crea el proyecto en Expo y agrega a `app.json` `extra.eas.projectId` y `owner`; ese cambio se sube al repo.
+    - [x] (Manual) `npx eas-cli build -p android --profile preview`. La primera vez pregunta si genera un keystore: aceptar. El APK se descarga del enlace o el QR que da al terminar.
+    - [x] (Manual) Google Sign-In con el paquete nuevo `com.propik.app`. En Google Cloud > APIs & Services > Credentials (mismo proyecto del cliente Web), crear dos clientes OAuth **Android** con `com.propik.app`:
+      - **EAS (APK):** SHA-1 de `npx eas-cli credentials -p android` > perfil `preview` > Keystore.
+      - **Desarrollo local** (al volver a compilar en local): `npx expo prebuild --clean` (regenera `android/` con el paquete, el nombre y los íconos nuevos), luego `cd android && ./gradlew signingReport` y usar el SHA-1 de `debug`. Recompilar con `npx expo run:android`; la app vieja `com.prop.app` queda instalada aparte y se puede desinstalar.
+      - El cliente Web y `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` no cambian. Los clientes de `com.prop.app` se pueden borrar. Los cambios en Google tardan unos minutos.
+- [x] **Etapa 34 — Pruebas y documentación.**
+  - [x] (Manual; Claude corrige lo que falle) Prueba en el APK y en el development build, por rol, siguiendo el flujo de la defensa. Los reportes y su corrección están en [qa/qa-v1.md](qa/qa-v1.md) (QA-01 a QA-38), junto con la revisión de seguridad (QA-17).
+  - [x] (Claude) README raíz, de la app y de la API, y este roadmap, al estado de la v1.0.
+- [ ] **Etapa 35 — Entrega final (Manual).**
+  - [x] **Modelo de datos:** el Draw.io del segundo avance se hizo con 38 migraciones; hoy son 43. Cambios de las migraciones 39 a 43 (`tickets.number` ya estaba en el diagrama):
+    - `users`: + `role_selected` (boolean, por defecto true).
+    - `contracts`: + `ended_at` (timestamptz) y + `review_deadline` (timestamptz).
+    - `notifications`: + `code` (text) y + `data` (jsonb); `title` pasa a opcional.
+    - `transactions`: + `plan_id` (uuid, FK a `plans.id`: agregar la relación), + `extra_units` (integer) y + `payment_method` (enum `tarjeta` | `sinpe_movil`).
+    - Exportar la imagen nueva para el documento. La fuente de verdad es `supabase/migrations/` (o `app/src/types/database.ts`).
+  - [x] **Documento del proyecto:** partir del segundo avance, que ya tiene la estructura, y pasarlo a entrega final. La consigna pide propuesta desarrollada, modelo de datos y cualquier aspecto importante.
+    - Portada: "Entrega final".
+    - 2.1 Herramientas: el LLM es **Gemini** (con modelo de respaldo); la geocodificación, **Nominatim**; el despliegue, **Render** (API) y **EAS** (APK); Google ya está implementado.
+    - 2.2 Base de datos: la imagen nueva del Draw.io y "43 migraciones".
+    - 2.3 Infraestructura: en el diagrama, LLM → Gemini y Pasarela → "demo (la real, trabajo futuro)". El texto de la pasarela pasa a la demo, que activa el plan al instante.
+    - 3.1 Pantallas: Notificaciones, Perfil y Ajustes también son del gestor. Agregar las que no tenían mockup: recuperar contraseña, completar perfil (Google), detalle de solicitud de contrato, reactivar contrato y selección de propiedades del plan. Mencionar el nombre y logo **Propik**.
+    - 4 Distribución: la v1 se entrega como APK de EAS; Google Play (prueba cerrada) sigue como siguiente paso.
+    - 6 Situaciones (agregar a la de mapas): IA (modelos de Gemini que se retiran o se saturan → modelo de respaldo); pasarela sin proveedor → pasarela demo detrás de una interfaz; teclado en Android de borde a borde (el alto del teclado no incluía la barra de navegación, QA-04); Google Sign-In (SHA-1 por keystore y cambio de paquete a `com.propik.app`); Render gratuito, que se duerme; límite de correos de Supabase → SMTP.
+    - 7 Avance → "Resultado final": las 35 etapas completas, la ronda de QA (38 reportes, ver `docs/qa/qa-v1.md`) y la revisión de seguridad. Lo que queda fuera: push, iOS, Play, pasarela real.
+  - [x] **Manual técnico:** a partir de los README (arquitectura, RLS, instalación, despliegue). En [Manual Técnico - Propik.pdf](Manual%20Técnico%20-%20Propik.pdf); el de usuario, en [Manual de Usuario - Propik.pdf](Manual%20de%20Usuario%20-%20Propik.pdf).
+  - [x] **Manual de usuario:** por rol (propietario, gestor, inquilino), con capturas del APK. Hecho por el equipo, junto con la prueba del flujo de la defensa.
+  - [ ] **Defensa:** guion de unos 8 minutos, preparación y restauración de la demo en [defense-plan.md](defense-plan.md) (`supabase/scripts/reset_defense_demo.sql` después de cada ensayo). Se marca al presentarla.
 
 ## Pendientes antes de producción
 
 - **SMTP propio en Supabase.** El correo integrado permite muy pocos envíos por hora para todo el proyecto (confirmación de registro y recuperar contraseña comparten el cupo), y al pasarlo la app muestra "pediste demasiados enlaces". Ya hay un SMTP configurado (Authentication > Emails > SMTP Settings) con una cuenta personal/académica, solo para desarrollo y pruebas. Antes de producción, cambiarlo por una cuenta que no sea de uso personal ni académico (por ejemplo un dominio propio del proyecto) y revisar Authentication > Rate Limits.
-- **`KeyboardAvoidingView` y safe area.** Revisar todas las pantallas y modales con campos de texto: que el teclado no tape los campos ni los botones (`KeyboardAvoidingView`) y que el contenido respete la safe area (notch, barra de estado y barra de navegación del sistema) en Android e iOS.
+- **Teclado y safe area en iOS.** En Android quedó revisado en el QA de la v1: `useKeyboardHeight` suma la barra de navegación del sistema, que React Native deja fuera del alto del teclado (QA-04), y lo usan todas las hojas y pantallas con campos. Falta probarlo en iOS, que no se compiló para la v1.
+- **Pasarela de pago real.** La v1 usa la pasarela demo, que activa planes sin cobrar: en producción, `PAYMENT_GATEWAY` va vacío hasta integrar la real (etapa 26, trabajo futuro).
+- **Límite de uso compartido.** El límite de la IA y la geocodificación vive en memoria; con más de una instancia de la API, pasarlo a un almacén compartido.
 
 ## Decisiones tomadas
 

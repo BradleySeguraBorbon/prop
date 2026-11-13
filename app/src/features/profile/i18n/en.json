@@ -8,7 +8,6 @@
     "phone": "Phone",
     "noPhone": "No phone",
     "settings": "Settings",
-    "notifications": "Notifications",
     "signOut": "Sign out",
     "stats": {
       "properties": "Properties",
@@ -31,14 +30,13 @@
     "email": "Email",
     "emailLocked": "Your email can't be changed.",
     "accountType": "Account type",
-    "role": "You're a {{role}} on Prop",
-    "roleNotice": "The account type can't be changed. To use Prop with another role, create another account.",
+    "role": "You're a {{role}} on $t(common:appName)",
+    "roleNotice": "The account type can't be changed. To use $t(common:appName) with another role, create another account.",
     "photoError": "Couldn't upload the photo. Try again."
   },
   "settings": {
     "title": "Settings",
     "account": "Account",
-    "editProfile": "Edit profile",
     "plan": "My plan",
     "preferences": "Preferences",
     "language": "Language",

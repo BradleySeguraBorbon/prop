@@ -8,9 +8,11 @@ export function useSignOut() {
   const [isSigningOut, setIsSigningOut] = useState(false);
 
   async function signOut() {
+    if (isSigningOut) return;
     setIsSigningOut(true);
     try {
-      await Promise.all([supabase.auth.signOut(), signOutGoogle()]);
+      // allSettled: si Google falla (o no se entró con Google), la sesión de Supabase se cierra igual
+      await Promise.allSettled([supabase.auth.signOut(), signOutGoogle()]);
     } finally {
       setIsSigningOut(false);
     }

@@ -1,20 +1,23 @@
 {
   "expo": {
-    "name": "Prop",
+    "name": "Propik",
     "slug": "prop",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "prop",
     "userInterfaceStyle": "light",
+    "owner": "propik",
     "ios": {
-      "bundleIdentifier": "com.prop.app",
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "com.propik.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
-      "package": "com.prop.app",
+      "package": "com.propik.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6FBFC",
+        "backgroundColor": "#0D8E9C",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -32,7 +35,7 @@
         {
           "backgroundColor": "#0D8E9C",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 200
         }
       ],
       "expo-secure-store",
@@ -51,6 +54,16 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "expo-navigation-bar": {
+        "enforceContrast": false,
+        "style": "dark"
+      },
+      "eas": {
+        "projectId": "f1a8d71d-9ae0-4acf-a848-641cecf1ab67"
+      }
     }
   }
 }

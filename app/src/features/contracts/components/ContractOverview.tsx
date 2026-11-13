@@ -89,6 +89,9 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
     scrollY.value = event.contentOffset.y;
   });
   const compactStyle = useAnimatedStyle(() => {
+    // Hasta medir las dos bandas el rango no existe: sin esto, si la compacta se mide antes que la
+    // completa, `end` queda en 1 y la compacta se ve un instante sobre la completa al entrar
+    if (bandHeight.value === 0 || compactHeight.value === 0) return { opacity: 0, transform: [{ translateY: -COMPACT_SLIDE }] };
     const end = Math.max(bandHeight.value - compactHeight.value, 1);
     const progress = interpolate(scrollY.value, [end - COMPACT_FADE, end], [0, 1], Extrapolation.CLAMP);
     return { opacity: progress, transform: [{ translateY: (1 - progress) * -COMPACT_SLIDE }] };
@@ -150,8 +153,15 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
 
   // Nombre de la contraparte, estado y propiedad. En la banda completa se leen enteros;
   // en la compacta, una línea cada uno, porque esa banda existe para ocupar poco
+  const role = tCommon(isTenant ? 'roles.propietario' : 'roles.inquilino');
   const personInfo = (compact: boolean) => (
     <View style={styles.flex}>
+      {/* Quién es la persona de la banda: el dueño para el inquilino, el inquilino para la gestión */}
+      {compact ? null : (
+        <Text variant="caption" color={colors.brand[100]}>
+          {role}
+        </Text>
+      )}
       <View style={styles.nameRow}>
         <Text variant="h2" color={colors.text.onBrand} numberOfLines={compact ? 1 : undefined} style={styles.shrink}>
           {counterpart ? `${counterpart.name} ${counterpart.last_name}` : ''}
@@ -162,8 +172,9 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
           </Text>
         </View>
       </View>
+      {/* En la compacta, el rol va junto a la propiedad, para dar contexto sin ocupar otra línea */}
       <Text variant="bodySmall" color={colors.brand[100]} numberOfLines={compact ? 1 : undefined}>
-        {place}
+        {compact ? `${role} · ${place}` : place}
       </Text>
     </View>
   );
@@ -190,7 +201,7 @@ export function ContractOverview({ contractId, title, showBack = false }: Contra
           {topBar(menu)}
 
           <View style={styles.person}>
-            {counterpart ? <Avatar name={counterpart.name} lastName={counterpart.last_name} size={44} tone="onBrand" /> : null}
+            {counterpart ? <Avatar name={counterpart.name} lastName={counterpart.last_name} photoUrl={counterpart.profile_photo} size={44} tone="onBrand" /> : null}
             {personInfo(false)}
           </View>
 

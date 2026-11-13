@@ -1,5 +1,6 @@
 {
   "greeting": "Hi, {{name}}",
+  "openProfile": "Open my profile",
   "loadError": "Couldn't load your home screen",
   "owner": {
     "title": "Your properties",
@@ -28,8 +29,8 @@
     "dueInDays": "Next payment in {{count}} days",
     "dueDetail": "{{amount}} · due {{date}}",
     "noUpcoming": "No upcoming payments",
-    "viewContract": "View contract",
-    "viewPayments": "View payments",
+    "viewContract": "Contract",
+    "viewPayments": "Payments",
     "recentActivity": "Recent activity",
     "noActivity": "There's no activity on your contract yet."
   },
@@ -51,7 +52,6 @@
     "logbook": "Logbook",
     "reviews": "Reviews",
     "search": "Search",
-    "map": "Map",
     "saved": "Saved"
   },
   "pending": {

@@ -15,7 +15,7 @@ export async function fetchPublicProperty(propertyId: string) {
       `id, owner_id, title, description, type, capacity, monthly_price, status,
       location:locations(locality, admin_area_1, admin_area_2, latitude, longitude),
       photos:property_photos(url, sort_order),
-      owner:users(name, last_name, phone)`,
+      owner:users(name, last_name, phone, profile_photo)`,
     )
     .eq('id', propertyId)
     .eq('status', 'publicada')

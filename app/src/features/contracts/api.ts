@@ -171,7 +171,7 @@ export async function fetchContractRequest(requestId: string, userId: string) {
       `id, status, created_at, responded_at, start_date, end_date, monthly_amount, payment_day, tenant_id, contract_id,
       property:properties(id, title, location:locations(locality, admin_area_2), photos:property_photos(url, sort_order)),
       requester:users!contract_requests_requested_by_fkey(name, last_name),
-      tenant:users!contract_requests_tenant_id_fkey(name, last_name)`,
+      tenant:users!contract_requests_tenant_id_fkey(name, last_name, profile_photo)`,
     )
     .eq('id', requestId)
     .maybeSingle();
@@ -214,8 +214,8 @@ export async function fetchContractDetail(contractId: string) {
     .from('contracts')
     .select(
       `id, status, start_date, end_date, monthly_amount, payment_day, tenant_id,
-      property:properties(id, title, owner_id, location:locations(locality, admin_area_2), owner:users(name, last_name)),
-      tenant:users(name, last_name)`,
+      property:properties(id, title, owner_id, location:locations(locality, admin_area_2), owner:users(name, last_name, profile_photo)),
+      tenant:users(name, last_name, profile_photo)`,
     )
     .eq('id', contractId)
     .maybeSingle();
@@ -354,9 +354,9 @@ export async function fetchContractHistory({ tenantId, propertyId }: ContractHis
   let query = supabase
     .from('contracts')
     .select(
-      `id, start_date, end_date, monthly_amount, tenant_id, review_deadline,
-      property:properties(id, title, owner_id, owner:users(name, last_name), photos:property_photos(url, sort_order)),
-      tenant:users(name, last_name),
+      `id, start_date, end_date, ended_at, monthly_amount, tenant_id, review_deadline,
+      property:properties(id, title, owner_id, owner:users(name, last_name, profile_photo), photos:property_photos(url, sort_order)),
+      tenant:users(name, last_name, profile_photo),
       reviews(author_id)`,
     )
     .eq('status', 'finalizado')

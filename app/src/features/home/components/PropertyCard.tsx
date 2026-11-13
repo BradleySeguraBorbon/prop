@@ -9,6 +9,9 @@ import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
 import type { RecommendedProperty } from '../api';
 
+/** Ancho fijo de la tarjeta: el carrusel lo usa para detenerse en cada una */
+export const PROPERTY_CARD_WIDTH = 180;
+
 // Tarjeta compacta de "Recomendados para ti": foto, título y precio mensual. Abre el detalle público.
 export function PropertyCard({ property }: { property: RecommendedProperty }) {
   const { t } = useTranslation('home');
@@ -43,7 +46,7 @@ export function PropertyCard({ property }: { property: RecommendedProperty }) {
 const createStyles = ({ colors }: Theme) =>
   StyleSheet.create({
     card: {
-      width: 180,
+      width: PROPERTY_CARD_WIDTH,
       borderRadius: radii.control,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.border.default,

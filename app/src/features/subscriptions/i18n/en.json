@@ -72,7 +72,7 @@
       "tarjeta": "Credit or debit card",
       "sinpe_movil": "SINPE Móvil"
     },
-    "gatewayNote": "You'll enter your payment details in the gateway's secure window. Prop doesn't store them.",
+    "gatewayNote": "You'll enter your payment details in the gateway's secure window. $t(common:appName) doesn't store them.",
     "summary": {
       "plan": "{{plan}} plan",
       "extras": "{{count}} × {{price}}",

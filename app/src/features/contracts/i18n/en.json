@@ -1,5 +1,5 @@
 {
-  "legalNotice": "Prop helps you keep track of the contract, but it doesn't replace it and has no legal validity.",
+  "legalNotice": "$t(common:appName) helps you keep track of the contract, but it doesn't replace it and has no legal validity.",
   "logbook": {
     "title": "Logbook",
     "subtitle": "{{property}} · since {{date}}",
@@ -167,6 +167,7 @@
     "count_other": "{{count}} ended contracts",
     "owner": "Owner: {{name}}",
     "since": "Since {{date}}",
+    "endedEarly": "Ended on {{date}}",
     "perMonth": "{{amount}}/month",
     "unknownTenant": "Tenant",
     "pendingReview": "Review pending",

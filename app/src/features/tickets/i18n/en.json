@@ -60,8 +60,8 @@
     "create": "Create ticket"
   },
   "progress": {
-    "title": "Log progress #{{number}}",
-    "replyTitle": "Reply #{{number}}",
+    "title": "Log progress on ticket #{{number}}",
+    "replyTitle": "Reply to ticket #{{number}}",
     "status": "Status",
     "assignee": "Assignee",
     "scheduledFor": "Visit date",

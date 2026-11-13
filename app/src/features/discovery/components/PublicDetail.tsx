@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Avatar, Button, IconHome, IconMapPin, IconUsers, LocationPreview, Text } from '@/components/ui';
+import { Avatar, Button, ExpandableText, IconHome, IconMapPin, IconUsers, LocationPreview, Text } from '@/components/ui';
 import { PhotoCarousel } from '@/features/properties/components/PhotoCarousel';
 import { fullName } from '@/features/properties/summary';
 import { useFormatters } from '@/lib/format';
@@ -28,7 +28,6 @@ export function PublicDetail({ property, photos, ownerEmail }: PublicDetailProps
   const styles = useStyles(createStyles);
   const format = useFormatters();
   const insets = useSafeAreaInsets();
-  const [expanded, setExpanded] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
 
   const { location, owner } = property;
@@ -81,7 +80,7 @@ export function PublicDetail({ property, photos, ownerEmail }: PublicDetailProps
 
           {owner ? (
             <View style={styles.owner}>
-              <Avatar name={owner.name} lastName={owner.last_name} size={44} />
+              <Avatar name={owner.name} lastName={owner.last_name} photoUrl={owner.profile_photo} size={44} />
               <View style={styles.fill}>
                 <Text variant="bodyLarge" weight="semibold">
                   {fullName(owner)}
@@ -99,12 +98,11 @@ export function PublicDetail({ property, photos, ownerEmail }: PublicDetailProps
             <Text variant="sectionTitle" weight="semibold">
               {t('detail.description')}
             </Text>
-            <Text variant="body" color={colors.text.secondary} numberOfLines={expanded ? undefined : 4}>
-              {property.description}
-            </Text>
-            <Text variant="body" weight="medium" color={colors.text.link} onPress={() => setExpanded((value) => !value)}>
-              {expanded ? tProperties('detail.showLess') : tProperties('detail.showMore')}
-            </Text>
+            <ExpandableText
+              text={property.description}
+              moreLabel={tProperties('detail.showMore')}
+              lessLabel={tProperties('detail.showLess')}
+            />
           </View>
         ) : null}
 

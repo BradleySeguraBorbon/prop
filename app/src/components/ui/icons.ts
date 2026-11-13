@@ -17,6 +17,7 @@ export { default as IconCamera } from '@tabler/icons-react-native/IconCamera';
 export { default as IconCameraPlus } from '@tabler/icons-react-native/IconCameraPlus';
 export { default as IconCash } from '@tabler/icons-react-native/IconCash';
 export { default as IconCheck } from '@tabler/icons-react-native/IconCheck';
+export { default as IconChecks } from '@tabler/icons-react-native/IconChecks';
 export { default as IconChevronDown } from '@tabler/icons-react-native/IconChevronDown';
 export { default as IconChevronLeft } from '@tabler/icons-react-native/IconChevronLeft';
 export { default as IconChevronRight } from '@tabler/icons-react-native/IconChevronRight';
