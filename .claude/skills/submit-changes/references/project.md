@@ -28,7 +28,7 @@ A new migration goes in the same commit as the code that depends on it only if n
 - Title in the commit format. The base is the integration branch.
 - The reviewer is the other person. Find out who is working with `gh api user --jq .login`. Asking for a review notifies them.
 - Refer to the issue as `Issue: #<n>`. Don't use `Closes`, `Fixes` or `Resolves`: the issue is closed by `track-issues` once its criteria are met.
-- A release (integration branch into the default branch) is a separate decision. Do it only if the user asks for a release by name.
+- A release (integration branch into the default branch) is a separate decision, because it deploys the API. Do it only if the user asks for a release, and follow [release.md](release.md).
 
 ## Migrations
 

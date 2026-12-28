@@ -1,6 +1,6 @@
 ---
 name: submit-changes
-description: Use when someone asks to create a branch, commit, push, or open or update a pull request, such as "commit this", "push my changes" or "open the PR". Also use it when another skill has finished work to submit.
+description: Use when someone asks to create a branch, commit, push, or open or update a pull request, or prepare a release, such as "commit this", "push my changes", "open the PR" or "prepare the release". Also use it when another skill has finished work to submit.
 argument-hint: "[issue-number]"
 ---
 
@@ -81,7 +81,7 @@ If the push is rejected, run `git fetch origin`, show what is new on the remote,
 ## 5. Pull request
 
 1. Look for an existing one with `gh pr list --head <branch> --state open --json number,title,url,body`. If there is one, the push already updated it, so only offer to update its description.
-2. Look for the result of `verify-changes` in the conversation. If it hasn't run, or the code changed since, recommend running it first. The user can continue without it, but then the description says so.
+2. Look for the results of `verify-changes` and of the security review in the conversation. If one hasn't run, or the code changed since, recommend running it first. The user can continue without it, but then the description says so.
 3. Read all the commits and the full diff against the base, not only the last commit. Write the description with [templates/pull-request.md](templates/pull-request.md), or with `.github/pull_request_template.md` if it exists.
 4. Show the title, description, base and reviewer, then ask.
 5. After approval, write the description to a temporary file and run:

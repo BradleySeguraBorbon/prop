@@ -18,6 +18,7 @@ Issue: #<n>
 
 ## Testing
 - <What was checked, how, and the result>
+- Security review: <result, and any risk the user accepted>
 - Not tested: <what, and why>
 
 ## Notes for the reviewer

@@ -18,6 +18,7 @@ Always read [references/project.md](references/project.md) first. Run every comm
 | Check that the change works | `verify-changes` |
 | Branch, commit, push or pull request | `submit-changes` |
 | Look for bugs in the diff | `/code-review` |
+| Look for vulnerabilities in the diff | `/security-review` |
 | Change the database schema | `/db-migration`, which only the user can run |
 
 Start each skill with the Skill tool when its step arrives, instead of doing its work from memory. Each one asks for its own approvals, and approving the plan doesn't replace them. When a skill finishes, continue with the next step here.
@@ -79,11 +80,18 @@ Run `verify-changes <n>`. Fix what fails and run it again. Fix the cause: don't 
 
 ## 7. Review
 
-Run `/code-review` at `medium` level, or `low` for a small change. It gives the diff a second look after you wrote it, so check each finding against the code and fix the real ones. Tell the user which you rejected and why. If you changed anything, go back to step 6.
+Both reviews cover only this issue's changes: `git diff origin/<integration branch>` plus the new files.
+
+1. **Bugs:** run `/code-review` at `medium` level, or `low` for a small change.
+2. **Security:** run `/security-review` on every change, except when only documents changed. By default it compares commits with the default branch, so it misses uncommitted code and includes other people's work. Give it the scope above and ignore the file list it generates. Also check the project's own risks in [references/security-risks.md](references/security-risks.md).
+
+Check each finding against the code and fix the real ones. Tell the user which you rejected and why. Never leave a real vulnerability for later on your own: if it can't be fixed within this issue, stop and explain it. Only the user can accept a risk, and the pull request then says so.
+
+If you changed anything, go back to step 6.
 
 ## 8. Submit
 
-1. Show a short summary: what was built, the result for each criterion, what needs the user's check, and any difference from the plan. Wait for the user to do the checks that only they can do, or to decide to continue without them.
+1. Show a short summary: what was built, the result for each criterion and for the security review, what needs the user's check, and any difference from the plan. Wait for the user to do the checks that only they can do, or to decide to continue without them.
 2. `submit-changes <n>`: commits, push and pull request.
 3. `track-issues`: propose "In review", and tick the criteria that have evidence.
 4. List the unrelated problems you noted and offer to record them as new issues.
