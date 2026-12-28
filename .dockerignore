@@ -1,0 +1,12 @@
+# Everything is left out of the build unless it is listed here, so new files
+# (.env files, keys, the app) can't end up in the image by accident.
+*
+
+!api/package.json
+!api/package-lock.json
+!api/tsconfig.json
+!api/src
+
+# Never sent, even inside a listed folder
+**/.env*
+**/node_modules
