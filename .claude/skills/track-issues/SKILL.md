@@ -1,6 +1,6 @@
 ---
 name: track-issues
-description: Use when someone asks to create or fill in GitHub issues, move a card on the board, assign work, set a priority, size, date or dependency, mark an issue as in progress, in review, blocked or done, close an issue, or asks what is blocked, late, in progress or next. Also use it when another skill needs to record progress on an issue.
+description: Use when someone asks to create or fill in GitHub issues, move a card on the board, assign work, set a priority, size, date or dependency, mark an issue as in progress, in review, blocked or done, close an issue, or asks what is blocked, late or in progress. Also use it when another skill needs to record progress on an issue.
 argument-hint: "[issue numbers and change, or a question]"
 ---
 
