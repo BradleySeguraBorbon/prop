@@ -56,7 +56,7 @@ td[data-l]::before{content:attr(data-l) ": ";color:var(--soft);font-weight:400}}
 <h2>When the database schema changes</h2>
 <p>A migration is merged before it is applied, so the issue needs two pull requests.</p>
 <ol>
-<li>Claude pauses and asks you to type <code>/db-migration 33</code>. This skill only runs when a person types it.</li>
+<li>Claude pauses and asks you to type <code>/db-migration 39</code>. This skill only runs when a person types it.</li>
 <li>The migration goes in its own pull request, and the other developer merges it.</li>
 <li>One person runs <code>npx supabase db push</code> from an updated <code>develop</code>, and the types are regenerated.</li>
 <li>Say that it is applied. The code continues on a new branch, with the second pull request.</li>
@@ -120,7 +120,7 @@ const say = [
   ['Know if something works', '“Check my changes”', 'verify-changes'],
   ['Commit, push or open a pull request', '“Open the PR”', 'submit-changes'],
   ['Release a version', '“Prepare the release”', 'submit-changes'],
-  ['Change the database schema', '/db-migration 33', 'db-migration'],
+  ['Change the database schema', '/db-migration 39', 'db-migration'],
   ['Create or improve a skill', '“Improve the work-issue skill”', 'skill-builder'],
   ['Turn an idea into issues', '“I need tenants to be able to…”', 'define-issues, not built yet'],
 ];

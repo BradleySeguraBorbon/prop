@@ -99,7 +99,7 @@ Merging `develop` into `main` deploys the API, so everything new is reviewed tog
 | Turn an idea into issues | "I need tenants to be able to…" | `define-issues` (not built yet) |
 | Create, update or ask about issues | "What is blocked?", "Move #16 to in progress" | `track-issues` |
 | Work on an issue | `/work-issue 16` | `work-issue` |
-| Change the database schema | `/db-migration 33`, which only works when typed | `db-migration` |
+| Change the database schema | `/db-migration 39`, which only works when typed | `db-migration` |
 | Know if something works | "Check my changes" | `verify-changes` |
 | Commit, push or open a pull request | "Commit this", "Open the PR" | `submit-changes` |
 | Release a version | "Prepare the release" | `submit-changes` |
