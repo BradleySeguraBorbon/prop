@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Propik development workflow</title>
+<meta name="claude:search" content="Visual guide to a software team's development workflow with Claude Code skills. It shows a flow diagram from idea to merged code, who does what at each step, the two pull requests a schema change needs, and what to say to start each skill. Plain white page with black text and one teal accent for the steps that need a person. Also: onboarding guide, process map, swimlane.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#1a1a1a,#ededed);--soft:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#dcdcdc,#383838);--you:light-dark(#0a6f7a,#5cc8d2);--on:light-dark(#fff,#0b2226)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
+h1,h2,h3{font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,42px)}h2{font-size:26px;margin-top:72px}h3{font-size:17px;line-height:1.6}
+p{margin:12px 0 0;max-width:66ch}code{font:.9em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.need{color:var(--you);font-weight:600}
+figure{margin:40px 0 0}.scroll{overflow-x:auto}svg{display:block;width:100%;min-width:860px;height:auto}
+figcaption{color:var(--soft);margin-top:16px;font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:24px}
+th,td{text-align:left;vertical-align:top;padding:13px 24px 13px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600}thead th{color:var(--soft);font-size:15px}td:last-child,th:last-child{padding-right:0}
+.steps td:last-child{white-space:nowrap}.no{color:var(--soft)}
+ol,ul{padding-left:22px;margin:20px 0 0;max-width:66ch}li{margin-bottom:10px;padding-left:4px}
+pre{border:1px solid var(--line);padding:12px 14px;overflow-x:auto;margin:10px 0 0;font:14px/1.6 ui-monospace,Consolas,monospace}
+@media(max-width:700px){
+thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+th,td{display:block;border:0;padding:2px 0}.steps td:last-child{white-space:normal}
+td[data-l]::before{content:attr(data-l) ": ";color:var(--soft);font-weight:400}}
+</style>
+</head>
+<body>
+<main>
+<h1>Development workflow</h1>
+<p>Type <code>/work-issue 16</code>. Claude plans, writes, checks and submits the work, and stops whenever it <span class="need">needs you</span>.</p>
+<figure>
+<div class="scroll" tabindex="0" role="group" aria-label="Workflow diagram, scrolls sideways">
+<svg viewBox="0 0 1120 170" role="img" aria-label="Define, issue, plan, build, verify, review, security, submit, merge. If verify, review or security finds a problem, the work returns to build. A person approves the plan and the submission, and merges." font-family="'IBM Plex Sans',system-ui,sans-serif" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="var(--soft)" stroke-width="1.6"/></marker></defs>
+<g stroke="var(--soft)" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M105 60H126"/><path d="M232 60H253"/><path d="M359 60H380"/><path d="M486 60H507"/><path d="M613 60H634"/><path d="M740 60H761"/><path d="M867 60H888"/><path d="M994 60H1015"/><path d="M814 92V132H433V95"/></g>
+<g stroke="var(--soft)" stroke-width="1.5"><path d="M560 92V132"/><path d="M687 92V132"/></g>
+<g fill="none" stroke="var(--soft)" stroke-width="1.5"><rect x="1" y="30" width="102" height="60" stroke-dasharray="5 4"/><rect x="128" y="30" width="102" height="60"/><rect x="382" y="30" width="102" height="60"/><rect x="509" y="30" width="102" height="60"/><rect x="636" y="30" width="102" height="60"/><rect x="763" y="30" width="102" height="60"/></g>
+<g fill="var(--you)"><rect x="255" y="30" width="102" height="60"/><rect x="890" y="30" width="102" height="60"/><rect x="1017" y="30" width="102" height="60"/></g>
+<g font-size="18" font-weight="600"><text x="52" y="66" fill="var(--ink)">Define</text><text x="179" y="66" fill="var(--ink)">Issue</text><text x="306" y="66" fill="var(--on)">Plan</text><text x="433" y="66" fill="var(--ink)">Build</text><text x="560" y="66" fill="var(--ink)">Verify</text><text x="687" y="66" fill="var(--ink)">Review</text><text x="814" y="66" fill="var(--ink)">Security</text><text x="941" y="66" fill="var(--on)">Submit</text><text x="1068" y="66" fill="var(--on)">Merge</text></g>
+<g font-size="15" fill="var(--soft)"><text x="52" y="113">not built yet</text><text x="623.5" y="156">problems go back to Build</text></g>
+</svg>
+</div>
+<figcaption>Filled steps need a person: you approve the plan and each part of the submission, and the other developer merges. Until Define exists, issues are defined by hand.</figcaption>
+</figure>
+
+<h2>Step by step</h2>
+<table class="steps"><thead><tr><th>Step</th><th>You</th><th>Claude</th><th>Issue status</th></tr></thead><tbody id="steps"></tbody></table>
+<p>Stopped halfway? Say <code>continue with #16</code>. Claude finds where the work was from the branch, the pull request and the board.</p>
+
+<h2>When the database schema changes</h2>
+<p>A migration is merged before it is applied, so the issue needs two pull requests.</p>
+<ol>
+<li>Claude pauses and asks you to type <code>/db-migration 33</code>. This skill only runs when a person types it.</li>
+<li>The migration goes in its own pull request, and the other developer merges it.</li>
+<li>One person runs <code>npx supabase db push</code> from an updated <code>develop</code>, and the types are regenerated.</li>
+<li>Say that it is applied. The code continues on a new branch, with the second pull request.</li>
+</ol>
+
+<h2>When releasing a version</h2>
+<p>Merging <code>develop</code> into <code>main</code> deploys the API, so everything new is reviewed together first. Say “prepare the release”.</p>
+<ol>
+<li>Claude runs all the checks, a security review of the whole release, the search for exposed keys and the vulnerability check of the dependencies.</li>
+<li>You confirm that the migrations are applied and that any new variables are set on Render.</li>
+<li>A leaked key or a serious vulnerability stops the release. Only a person can accept a smaller risk, and the pull request says so.</li>
+<li>You approve the pull request, and the other developer merges it.</li>
+</ol>
+
+<h2>What to say</h2>
+<p><code>work-issue</code> uses the other skills for you, except <code>/db-migration</code>. Each one also works alone.</p>
+<table><thead><tr><th>I want to</th><th>Say</th><th>Skill</th></tr></thead><tbody id="say"></tbody></table>
+
+<h2>Before your first issue</h2>
+<ol>
+<li>Pull <code>develop</code>, which brings the skills, and start a new Claude Code session.</li>
+<li>Sign in to GitHub with access to the board: <code>gh auth login</code>, then <code>gh auth refresh -s project</code>.</li>
+<li>Have <code>api/.env</code> and <code>app/.env</code> ready, as the READMEs explain.</li>
+<li>Optional: create <code>api/.env.test.local</code> with a test account from the README, so signed-in API calls can be tested. Git ignores this file.
+<pre>TEST_USER_EMAIL=
+TEST_USER_PASSWORD=</pre></li>
+</ol>
+
+<h2>What Claude never does</h2>
+<ul>
+<li>Change code before you approve the plan.</li>
+<li>Commit, push, open a pull request or change GitHub issues without asking.</li>
+<li>Merge, force-push or delete branches.</li>
+<li>Mark a criterion as met without evidence.</li>
+<li>Accept a security risk on its own.</li>
+</ul>
+<p>If a skill gets something wrong, ask Claude to fix the skill itself, so it doesn't happen to the other developer.</p>
+</main>
+<script>
+{
+// [step, you, needs approval, Claude, issue status]
+const steps = [
+  ['Choose', 'Type <code>/work-issue 16</code>, or ask “what should I work on next?”', 0, 'Checks that the issue is defined, yours and not blocked.', 'Ready'],
+  ['Plan', 'Approve or correct the plan.', 1, 'Reads the code, then shows the approach, files, risks and how each criterion will be proven.', 'Ready'],
+  ['Start', 'Approve the branch and the new status.', 1, 'Creates the branch from <code>develop</code>.', 'In progress'],
+  ['Build', 'Answer if the plan has to change.', 0, 'Writes the code and tests in small parts.', 'In progress'],
+  ['Verify', 'Do the checks only a person can do, such as looking at a screen.', 0, 'Runs types, lint, tests, translations and API calls, and fixes what fails.', 'In progress'],
+  ['Review', '', 0, 'Looks for bugs in the changes, fixes the real ones and verifies again.', 'In progress'],
+  ['Security', 'Decide if a risk can’t be fixed within the issue.', 0, 'Looks for vulnerabilities, exposed data and missing permissions, fixes them and verifies again.', 'In progress'],
+  ['Submit', 'Approve the commits, the push and the pull request, one at a time.', 1, 'Prepares each one and checks for secrets.', 'In review'],
+  ['Merge', 'The other developer reviews and merges on GitHub.', 1, '', 'In review'],
+  ['Close', 'Say “#16 was merged” and approve the changes.', 1, 'Checks every criterion, then proposes closing the issue and shows what it unblocks.', 'Done'],
+];
+const none = '<span class="no">Nothing</span>';
+document.getElementById('steps').innerHTML = steps.map(([name, you, ask, ai, status]) =>
+  `<tr><th scope="row">${name}</th><td data-l="You">${ask ? `<span class="need">${you}</span>` : you || none}</td><td data-l="Claude">${ai || none}</td><td data-l="Status">${status}</td></tr>`).join('');
+
+const say = [
+  ['Work on an issue', '/work-issue 16', 'work-issue'],
+  ['Create, update or ask about issues', '“What is blocked?”', 'track-issues'],
+  ['Know if something works', '“Check my changes”', 'verify-changes'],
+  ['Commit, push or open a pull request', '“Open the PR”', 'submit-changes'],
+  ['Release a version', '“Prepare the release”', 'submit-changes'],
+  ['Change the database schema', '/db-migration 33', 'db-migration'],
+  ['Create or improve a skill', '“Improve the work-issue skill”', 'skill-builder'],
+  ['Turn an idea into issues', '“I need tenants to be able to…”', 'define-issues, not built yet'],
+];
+document.getElementById('say').innerHTML = say.map(([want, words, skill]) => `<tr><td>${want}</td><td data-l="Say">${words[0] === '/' ? `<code>${words}</code>` : words}</td><td data-l="Skill">${skill}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
