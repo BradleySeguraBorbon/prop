@@ -67,13 +67,13 @@ Se trabaja sobre un único proyecto de Supabase compartido. El esquema se versio
 npx supabase migration new <nombre_descriptivo>
 ```
 
-Genera un archivo SQL vacío con timestamp. Escribir el SQL ahí y aplicarlo:
+Genera un archivo SQL vacío con timestamp. Escribir el SQL ahí, commitearlo y abrir un pull request. **Primero se fusiona y después se aplica:** con el PR ya en `develop`, una sola persona a la vez actualiza su rama `develop` y ejecuta:
 
 ```bash
 npx supabase db push
 ```
 
-Luego commitear el archivo. El otro colaborador solo necesita `git pull`, ya que la base compartida ya tiene el cambio.
+El otro colaborador solo necesita `git pull`, ya que la base compartida ya tiene el cambio.
 
 `db push` lleva registro de las migraciones aplicadas, por lo que ejecutarlo dos veces no duplica nada.
 

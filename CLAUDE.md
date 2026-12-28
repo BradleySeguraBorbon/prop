@@ -14,8 +14,7 @@ Plan de trabajo del cliente y en qué etapa va: ver [docs/roadmap-app.md](docs/r
 
 ## Convenciones
 
-- Nombres de archivos (incluidas migraciones), políticas RLS y commits: **en inglés**.
-- Comentarios SQL: **en español**.
+- Nombres de archivos (incluidas migraciones), políticas RLS, comentarios SQL y commits: **en inglés**. Los comentarios en español de migraciones ya aplicadas se quedan como están.
 - Textos visibles al usuario: **siempre por i18n** (`es` por defecto y `en`), nunca fijos en el código. Ver la sección "Idiomas" de [app/README.md](app/README.md).
 - Commits con el formato del README: `type (where): title` y viñetas.
 - Pull requests: título en inglés con el mismo formato de commit (con squash merge se vuelve el commit en `main`); descripción en inglés o en español.
