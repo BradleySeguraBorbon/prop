@@ -26,6 +26,7 @@ Están en `.claude/skills/<nombre>/`, con sus referencias y scripts dentro de la
 | Skill | Cuándo se usa |
 |---|---|
 | `db-migration` | **Manual:** solo lo inicia el usuario con `/db-migration`. Crear, cambiar o revisar una migración o cualquier parte del esquema. Si una tarea lo necesita, pedirle que lo ejecute antes de escribir SQL |
+| `track-issues` | Crear y actualizar issues y tarjetas de GitHub, o consultar el avance. Es el único que escribe en ellos |
 | `skill-builder` | Crear, mejorar o auditar un skill. Usarlo siempre para eso |
 
 ## Diseño de pantallas
