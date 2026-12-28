@@ -1,13 +1,19 @@
 ---
 name: db-migration
-description: Create or review Supabase migrations in Prop from start to finish - SQL, RLS, grants, plan gating, translated codes, verify_rls.sql cases, local testing and generated types. Always use it when a task or issue touches the schema (table, column, enum, policy, function, trigger, cron job, bucket), even if nobody says "migration", and when reviewing a PR that contains one.
+description: Use when someone asks to create, change or review a Supabase migration, add a table, column or enum value, write an RLS policy, function, trigger or cron job, or fix database permissions. Also use it when a task or issue changes the schema without saying "migration", and when reviewing a PR that contains one.
+argument-hint: "[issue number, schema change, or PR to review]"
+disable-model-invocation: true
 ---
 
 # Prop migrations
 
 The schema rules are in `CLAUDE.md` and the access model is in `README.md`. This skill adds the order of work and the mistakes those rules don't prevent on their own.
 
-**To review someone else's migration:** use steps 2 to 5 as a checklist and report the findings without editing.
+**Request:** $ARGUMENTS
+
+If the request is empty, take it from the conversation, or ask which change is needed. Run every command from the repository root unless a step says otherwise.
+
+**To review someone else's migration:** use steps 2 to 5 as a checklist, don't edit anything, and report with [templates/review.md](templates/review.md).
 
 ## 1. Understand the change
 
@@ -39,74 +45,17 @@ Start with a comment that explains what changes and why. Use these as style refe
 | Logbook codes | `20260927192333_contract_event_codes.sql` |
 | Notifications and `pg_cron` | `20261012013616_notification_codes.sql` |
 
-### Common mistakes
+Before writing any SQL, read [references/sql-mistakes.md](references/sql-mistakes.md). It covers functions, policies, grants, enums, existing data and concurrency.
 
-**Functions**
-- `create or replace` replaces the whole body. Start from the current version, or whatever another migration added is silently lost.
-- Changing the parameters creates a second function instead of replacing the first. Use `drop function` on the old one and repeat its grants.
-- A `security definer` function bypasses RLS, **including the restrictive policies**. If it writes to the paid area, it must check the permission, the plan (`is_property_active`, error `PLAN_REQUIRED`) and, when it writes to tickets, the active contract (`is_contract_open`).
-- Functions used only by other functions are also revoked from `authenticated`, like `notify`. Trigger functions can't be called directly.
-
-**Policies and grants**
-- A restrictive policy only narrows access. Without a permissive one, nobody gets in.
-- For `update`, a restrictive policy uses `using (true)` and puts the condition in `with check`. The user then gets an error instead of a change that affects 0 rows.
-- `delete` is not blocked by the plan: removing something is always allowed.
-- Write the grants of every new table explicitly instead of relying on Supabase defaults. `anon` gets access only if the table belongs to the public catalog.
-- If the table already has column grants (`users`, `properties`, `tickets`, `notifications`), a new column can't be edited until it is granted.
-- Tables that belong to the owner rather than a property, such as providers, can't use `is_property_active`. `owner_active_units` is not exposed to the client, so wrap it in a `security definer` function that returns a boolean.
-
-**Enums and existing data**
-- A new enum value can't be used in the transaction that adds it. Put it in its own migration, before the one that uses it.
-- When adding one, check every `case` and comparison on that enum in functions, policies and the app.
-- The database already has data: a `not null` column needs a default or a backfill first, and existing rows must satisfy a new `check`.
-
-**Concurrency**
-- Enforce "only one active" with a partial unique index. An `if exists` only gives a clearer error.
-- Before changing a status read in the same function, lock the row with `for update`.
-
-### If the migration is for the agent
-
-- Agent functions receive the run ID and derive the ticket and property from it. They never accept a ticket, property or owner as a parameter, so the model can't request another account's data.
-- They also check that the caller is the agent's account and that the run is in a state that allows the action.
-- The agent has no direct table access and doesn't use `service_role`.
-- Reasoning never goes in `contract_events` or notifications, because tenants can read them.
-- An approved action runs with the approver's permissions.
-- Changes made by the agent itself don't queue new runs.
+If the migration creates or changes anything the ticket agent uses, also read [references/agent-rules.md](references/agent-rules.md).
 
 ## 3. Update the app for new codes
 
-A missing translation doesn't break the build: the user just sees a generic text. Always add both `es` and `en`.
+If the migration adds an error code, an `event_code`, a notification code or an enum value that users see, follow [references/app-codes.md](references/app-codes.md). Otherwise skip this step.
 
-| New code | Where |
-|---|---|
-| Error (`UPPERCASE`) | `errors` in `app/src/lib/i18n/common.es.json` and `common.en.json`; the `detail` fields are the text's parameters. Only letters and `_`, because `translateError` doesn't recognize digits |
-| `event_code` | The `contract_events_event_code_check` constraint (recreate it with **all** codes), `EVENT_KEYS` in `app/src/features/contracts/hooks/useEventText.ts`, and the `contracts` i18n files |
-| Notification code | `app/src/features/notifications/hooks/useNotificationText.ts`, its i18n files, and `navigation.ts` if it opens a different screen |
-| Visible enum value | Search `app/src` for an existing value of the same enum and complete every list and translation |
+## 4. Add RLS test cases
 
-A new `event_code` also goes through `notify_contract_event`: decide whether it notifies anyone.
-
-## 4. Add cases to `supabase/tests/verify_rls.sql`
-
-Add them before the final report block ("Reporte final"), using the `pg_temp.login` and `pg_temp.ok` helpers, with `reset role` after each user. Cover the permission table from step 1, especially what **must fail**:
-
-- the unrelated user and the role without permission;
-- writes without an active plan, while reads keep working;
-- protected columns;
-- for the agent, a run that belongs to another owner.
-
-An `update` blocked by a policy's `using` raises no error, so check that `row_count = 0`. When there is an error, catch the expected one. With `when others`, a misspelled name also counts as a PASS:
-
-```sql
-begin
-  insert into ...;
-  perform pg_temp.ok('X. Tenant cannot create providers', false);
-exception when insufficient_privilege then
-  perform pg_temp.ok('X. Tenant cannot create providers', true);
-end;
-```
-
-For a custom code, use `when raise_exception` and compare `sqlerrm` with the code.
+If the migration changes tables, policies, grants or functions, add cases to `supabase/tests/verify_rls.sql` by following [references/rls-tests.md](references/rls-tests.md). Cover the permission table from step 1, especially what must be denied.
 
 ## 5. Test locally
 
@@ -118,7 +67,7 @@ npx supabase db reset --local
 docker exec -i supabase_db_prop psql -U postgres -v ON_ERROR_STOP=1 < supabase/tests/verify_rls.sql
 ```
 
-- **Never** run `db reset --linked`: it wipes the shared database.
+- **Never** run `db reset` with `--linked` or `--db-url`: it wipes the shared database. A hook ([scripts/block-remote-reset.mjs](scripts/block-remote-reset.mjs)) registered in `.claude/settings.json` blocks it in every session; don't work around it.
 - The test always ends with the error "Resultados RLS", which is expected. It passes if that error appears with no `FAIL` lines. Any other error means it stopped early.
 - If the app changed, run `npx tsc --noEmit` and `npm run lint` from `app/`. Errors about types that don't exist yet are resolved in step 6; mention them.
 
@@ -126,23 +75,6 @@ If the local environment isn't available, don't test against the shared database
 
 ## 6. Hand over
 
-Update the README if the access model changed, then stop. Summarize:
+Update the README if the access model changed, then stop and report with [templates/handover.md](templates/handover.md). Leave out empty sections, except **Tested**.
 
-- the files created and the final permission table;
-- what was tested, with its result, and what wasn't;
-- decisions the issue didn't define;
-- a proposed commit message in the README format.
-
-`db push` and every git action need explicit permission each time. The order is always **merge first, push second**: never push a migration whose PR hasn't been merged into `develop`. Once it is merged and the user authorizes the push:
-
-1. Check that the branch is an up-to-date `develop` that contains the migration, and that nobody else is applying migrations.
-2. Run `npx supabase migration list`. If the database has a migration that is missing locally, stop. If the new one is dated before the last one applied, don't use `--include-all` without asking.
-3. Apply it with `npx supabase db push`.
-4. Regenerate the types from the PowerShell tool into a temporary file. PowerShell's own `>` changes the encoding, and authentication can fail in Git Bash:
-
-   ```powershell
-   cmd /c "npx supabase gen types typescript --linked > <temp-folder>\database.ts 2>nul"
-   ```
-
-5. Compare it with `app/src/types/database.ts` (`diff --strip-trailing-cr`). If it contains only the expected changes, replace the file and run `tsc` and lint.
-6. Ask the user to run `verify_rls.sql` in the SQL Editor.
+`db push` and every git action need explicit permission each time. The order is always **merge first, push second**: never push a migration whose PR hasn't been merged into `develop`. Once it is merged and the user authorizes the push, follow [references/apply-after-merge.md](references/apply-after-merge.md).

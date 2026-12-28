@@ -19,6 +19,15 @@ Plan de trabajo del cliente y en qué etapa va: ver [docs/roadmap-app.md](docs/r
 - Commits con el formato del README: `type (where): title` y viñetas.
 - Pull requests: título en inglés con el mismo formato de commit (con squash merge se vuelve el commit en `main`); descripción en inglés o en español.
 
+## Skills
+
+Están en `.claude/skills/<nombre>/`, con sus referencias y scripts dentro de la misma carpeta. Se activan solos según la tarea o con `/<nombre>`, salvo los marcados como manuales.
+
+| Skill | Cuándo se usa |
+|---|---|
+| `db-migration` | **Manual:** solo lo inicia el usuario con `/db-migration`. Crear, cambiar o revisar una migración o cualquier parte del esquema. Si una tarea lo necesita, pedirle que lo ejecute antes de escribir SQL |
+| `skill-builder` | Crear, mejorar o auditar un skill. Usarlo siempre para eso |
+
 ## Diseño de pantallas
 
 - Toda pantalla o modal con mockup se construye desde él (`docs/mockups/HTML`), sin reutilizar a ciegas componentes de otras pantallas. Seguir los niveles de encabezado y los patrones del README al final de `docs/mockups/prop-design-tokens.ts`.
