@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { parseISODate } from './dates';
 
 /**
- * Montos y fechas con Intl según el idioma activo (ver "Idiomas" en app/README.md).
+ * Montos y fechas con Intl según el idioma activo (ver "Languages" en docs/app/architecture.md).
  * Las fechas aceptan un Date o una fecha de la base ("YYYY-MM-DD").
  */
 export function useFormatters() {

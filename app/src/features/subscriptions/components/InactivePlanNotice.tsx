@@ -7,7 +7,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { radii, useStyles, useTheme, type Theme } from '@/theme';
 
 /**
- * Aviso de propiedad sin plan vigente (ver "Acceso de pago" en app/README.md):
+ * Aviso de propiedad sin plan vigente (ver "Paid access" en docs/app/architecture.md):
  * todo se sigue viendo, pero nadie crea ni edita. Al propietario le pide renovar;
  * al inquilino y al gestor les explica que depende del propietario.
  * La cuenta propietaria solo ve sus propias propiedades, así que el rol basta.

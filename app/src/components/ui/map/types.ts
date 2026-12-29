@@ -4,7 +4,7 @@ import type { StyleProp, ViewStyle } from 'react-native';
 /**
  * Interfaz del mapa, independiente del proveedor. Las features solo usan estos
  * tipos; cambiar de MapLibre a Google Maps es reescribir los componentes de esta
- * carpeta con la misma interfaz (ver docs/roadmap-app.md).
+ * carpeta con la misma interfaz (ver docs/app/architecture.md).
  */
 
 export type LatLng = { latitude: number; longitude: number };

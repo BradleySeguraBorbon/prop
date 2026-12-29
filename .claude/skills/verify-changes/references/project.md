@@ -20,7 +20,7 @@ TEST_USER_EMAIL=<email of a test account>
 TEST_USER_PASSWORD=<its password>
 ```
 
-`as:<email>` uses the same password with another account, to compare roles. The README section "Datos semilla y pruebas" lists the test accounts and their roles. Never use a real person's account.
+`as:<email>` uses the same password with another account, to compare roles. `docs/test-data.md` lists the test accounts and their roles. Never use a real person's account.
 
 ## App
 

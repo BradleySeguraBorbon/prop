@@ -27,7 +27,7 @@ export class ApiRequestError extends Error {
 
 /**
  * Llama a la API de Express con el access token de la sesión de Supabase,
- * la única autenticación del proyecto (ver README raíz).
+ * la única autenticación del proyecto (ver docs/api.md).
  */
 export async function apiFetch<T>(path: string, { method = 'GET', query, body }: ApiFetchOptions = {}): Promise<T> {
   if (!apiUrl) {

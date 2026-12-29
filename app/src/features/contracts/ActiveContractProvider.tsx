@@ -17,7 +17,7 @@ const ActiveContractContext = createContext<ActiveContractState | null>(null);
 
 /**
  * Las pestañas del inquilino dependen de si tiene un contrato activo
- * (Contrato o Guardados; ver app/README.md). Se consulta una vez por usuario
+ * (Contrato o Guardados; ver docs/app/architecture.md). Se consulta una vez por usuario
  * y se comparte con el inicio.
  */
 export function ActiveContractProvider({ children }: { children: ReactNode }) {
