@@ -8,7 +8,7 @@ It is a Web Service on the free plan, connected to the GitHub repository. It red
 
 - **Root Directory** `api`, **Build** `npm ci && npm run build`, **Start** `npm start`, **Health Check Path** `/health`.
 - **Variables:** the ones in [api/.env.example](../api/.env.example) with their values, plus `PAYMENT_GATEWAY=demo` and `NODE_VERSION=24`. Render sets `PORT`. `npm start` uses `--env-file-if-exists`, because there is no `.env` on Render.
-- **URL:** `https://prop-api-mmu3.onrender.com`. The app receives it in `EXPO_PUBLIC_API_URL` (in `app/eas.json` for EAS builds).
+- **URL:** `https://<service-name>.onrender.com`. The app receives it in `EXPO_PUBLIC_API_URL` (in `app/eas.json` for EAS builds).
 - **Free plan:** it sleeps after 15 minutes without use, and the first request then takes about a minute. Before a demonstration, open `/health` to wake it up.
 - If the repository doesn't appear when creating the service, give Render access in GitHub > Settings > Applications > Render > Configure.
 
