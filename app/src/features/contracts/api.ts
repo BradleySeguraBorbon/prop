@@ -64,7 +64,7 @@ export async function countOpenTickets(contractId: string) {
 
 // ---------------------------------------------------------------------
 // Solicitudes de contrato: el dueño (o un gestor con 'contrato') propone los
-// términos y el contrato se crea cuando el inquilino acepta (ver README raíz).
+// términos y el contrato se crea cuando el inquilino acepta (ver docs/database.md).
 // ---------------------------------------------------------------------
 
 /**

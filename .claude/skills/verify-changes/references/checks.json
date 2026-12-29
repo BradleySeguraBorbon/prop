@@ -1,0 +1,39 @@
+{
+  "base": "origin/develop",
+  "ignore": ["\\.md$", "^docs/", "^\\.claude/"],
+  "areas": [
+    {
+      "paths": "^api/",
+      "checks": [
+        { "name": "API typecheck", "cwd": "api", "command": "npm run typecheck" },
+        { "name": "API build", "cwd": "api", "command": "npm run build" },
+        { "name": "API tests", "cwd": "api", "command": "npm run test", "needsScript": "test" }
+      ]
+    },
+    {
+      "paths": "^app/",
+      "checks": [
+        { "name": "App typecheck", "cwd": "app", "command": "npx tsc --noEmit" },
+        { "name": "App lint", "cwd": "app", "command": "npm run lint" },
+        { "name": "App tests", "cwd": "app", "command": "npm run test", "needsScript": "test" }
+      ]
+    }
+  ],
+  "translations": {
+    "paths": "^(app/src|api/src|supabase/migrations)/",
+    "root": "app/src",
+    "languages": ["es", "en"],
+    "errors": { "file": "app/src/lib/i18n/common.es.json", "key": "errors" },
+    "errorSources": [
+      { "root": "api/src", "pattern": "new ApiError\\(\\s*'([A-Z][A-Z_]+)'" },
+      { "root": "supabase/migrations", "pattern": "raise exception\\s+'([A-Z][A-Z_]+)'" }
+    ]
+  },
+  "api": {
+    "cwd": "api",
+    "args": ["--env-file=.env", "--import", "tsx", "src/index.ts"],
+    "health": "/health",
+    "env": "api/.env",
+    "testEnv": "api/.env.test.local"
+  }
+}

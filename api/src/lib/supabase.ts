@@ -13,7 +13,7 @@ export const supabaseAuth = createClient(env.SUPABASE_URL, env.SUPABASE_PUBLISHA
 
 /**
  * Cliente de una petición, con el JWT del usuario: RLS aplica igual que desde la app.
- * Nunca se usa la secret key (service_role) en rutas con usuario; ver README raíz.
+ * Nunca se usa la secret key (service_role) en rutas con usuario; ver docs/api.md.
  */
 export function supabaseForRequest(jwt: string) {
   return createClient(env.SUPABASE_URL, env.SUPABASE_PUBLISHABLE_KEY, {

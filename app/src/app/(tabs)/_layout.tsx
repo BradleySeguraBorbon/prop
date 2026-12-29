@@ -18,7 +18,7 @@ function tabIcon(Icon: IconComponent) {
 }
 
 /**
- * Pestañas por rol (ver app/README.md, "Navegación por rol"):
+ * Pestañas por rol (ver docs/app/architecture.md, "Navigation by role"):
  *   Propietario y gestor: Inicio · Propiedades · Notificaciones · Perfil
  *   Inquilino con contrato activo: Inicio · Contrato · Notificaciones · Perfil
  *   Inquilino sin contrato: Inicio · Guardados · Notificaciones · Perfil

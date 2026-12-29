@@ -1,7 +1,7 @@
 import { supabase } from '@/lib/supabase';
 
 /**
- * Catálogo de divisiones territoriales (tabla admin_divisions, ver README raíz).
+ * Catálogo de divisiones territoriales (tabla admin_divisions, ver docs/test-data.md).
  * Hoy solo se publica en Costa Rica; el formulario ya trabaja por país y nivel.
  */
 export const DEFAULT_COUNTRY = 'CR';

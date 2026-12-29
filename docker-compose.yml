@@ -1,0 +1,16 @@
+name: prop
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    # Read when the container starts, never copied into the image
+    env_file: api/.env
+    environment:
+      # Fixed inside the container, so the port mapping works with any PORT in api/.env
+      PORT: 3000
+    ports:
+      - '3000:3000'
+    # Forwards Ctrl+C and "docker compose stop" to Node, so it stops at once
+    init: true

@@ -19,7 +19,10 @@ const schema = z.object({
   AI_THINKING_LEVEL: z.enum(['minimal', 'low', 'medium', 'high']).default('low'),
 });
 
-const parsed = schema.safeParse(process.env);
+// A blank line in .env arrives as '': treat it as missing, so optional variables can be left empty
+const values = Object.fromEntries(Object.entries(process.env).filter(([, value]) => value?.trim() !== ''));
+
+const parsed = schema.safeParse(values);
 
 if (!parsed.success) {
   // Falla al arrancar: sin estas variables ninguna ruta funciona
