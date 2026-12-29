@@ -1,5 +1,5 @@
 -- =====================================================================
--- Restaura la demo de la defensa (docs/defense-plan.md).
+-- Restaura la demo de la defensa.
 -- Ejecutar en el SQL Editor de Supabase después de cada ensayo.
 -- No es una migración: son datos de prueba.
 --

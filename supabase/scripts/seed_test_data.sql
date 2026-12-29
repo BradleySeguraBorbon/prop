@@ -4,7 +4,10 @@
 -- de desarrollo y no deben existir en una base de producción.
 -- Se puede ejecutar más de una vez: no duplica cuentas ni ubicaciones.
 --
--- Cuentas creadas (contraseña: Prueba123!):
+-- Before running it, replace the v_password value below. Never commit the
+-- real password. Accounts that already exist keep theirs.
+--
+-- Cuentas creadas:
 --   propietario@prop.test    propietario
 --   inquilino@prop.test      inquilino
 --   buscador@prop.test       inquilino (nunca tiene contrato: ver el inicio sin contrato)
@@ -18,7 +21,12 @@ do $$
 declare
   v_user record;
   v_id uuid;
+  v_password text := 'CHANGE_ME';
 begin
+  if v_password = 'CHANGE_ME' then
+    raise exception 'TEST_PASSWORD_NOT_SET' using hint = 'Replace the v_password value before running this script.';
+  end if;
+
   for v_user in
     select * from (values
       ('propietario@prop.test',   'Bradley', 'Propietario', 'propietario'),
@@ -37,7 +45,7 @@ begin
         confirmation_token, email_change, email_change_token_new, recovery_token
       ) values (
         '00000000-0000-0000-0000-000000000000', v_id, 'authenticated', 'authenticated',
-        v_user.email, extensions.crypt('Prueba123!', extensions.gen_salt('bf')), now(),
+        v_user.email, extensions.crypt(v_password, extensions.gen_salt('bf')), now(),
         '{"provider":"email","providers":["email"]}',
         jsonb_build_object('name', v_user.name, 'last_name', v_user.last_name, 'role', v_user.role),
         now(), now(), '', '', '', ''
