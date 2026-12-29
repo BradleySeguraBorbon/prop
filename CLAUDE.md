@@ -31,6 +31,7 @@ They are in `.claude/skills/<name>/`, with their references and scripts inside t
 | `track-issues` | Create and update GitHub issues and cards, or check progress. It is the only one that writes to them |
 | `verify-changes` | Check that the changes work (types, lint, tests, translations and local API) and gather evidence for each criterion. It doesn't fix code |
 | `submit-changes` | Create the branch, commits, push and pull request, asking for approval before each step. It never merges |
+| `record-decision` | **Manual:** only the user starts it, with `/record-decision`. Register or edit a decision in `docs/decisions/`, asking for the content of each section |
 | `skill-builder` | Create, improve or audit a skill. Always use it for that |
 
 ## Screen design
