@@ -59,7 +59,7 @@ You need Node.js 24 or later and access to the Supabase project.
 git clone <repository-url>
 cd prop/api
 npm install
-cp .env.example .env    # fill in the Supabase values and delete the variables left empty
+cp .env.example .env    # fill in the Supabase values
 npm run dev
 ```
 

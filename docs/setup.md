@@ -36,7 +36,7 @@ npm run typecheck
 npm run build          # compiles to dist/; npm start runs it
 ```
 
-Only the two Supabase values are required. Delete the optional variables you leave empty: a blank value stops the API from starting. Without them, AI search or checkout answers that it is unavailable.
+Only `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` are required. The rest can stay empty: without them, AI search or checkout answers that it is unavailable.
 
 To run it in a container instead, use `docker compose up --build` from the repository root. It reads the values in `api/.env`.
 

@@ -10,7 +10,7 @@ Node.js 24 or later, inside `api/`:
 
 ```bash
 npm install
-cp .env.example .env   # fill in the Supabase values and delete the variables left empty
+cp .env.example .env   # fill in the Supabase values
 npm run dev            # http://localhost:3000/health
 npm run typecheck
 npm run build
