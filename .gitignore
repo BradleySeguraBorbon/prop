@@ -38,6 +38,7 @@ yarn-error.log*
 # Local documents
 /docs/archive/
 /docs/agent/
+/docs/decisions/
 
 # Editor y sistema operativo
 .vscode/
