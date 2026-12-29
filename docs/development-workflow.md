@@ -35,11 +35,11 @@ Filled steps need a person. The dashed one has no skill yet: until `define-issue
 
 1. Pull `develop`, which brings the skills. If Claude Code was already open, start a new session.
 2. Sign in to GitHub with access to the board: `gh auth login`, then `gh auth refresh -s project`.
-3. Have `api/.env` and `app/.env` ready, as the READMEs explain.
+3. Have `api/.env` and `app/.env` ready, as [setup.md](setup.md) explains.
 4. Optional: create `api/.env.test.local` so signed-in API calls can be tested. Git ignores it. Without it, those checks are left for you to do.
 
    ```
-   TEST_USER_EMAIL=<a test account from the README>
+   TEST_USER_EMAIL=<a test account from docs/test-data.md>
    TEST_USER_PASSWORD=<its password>
    ```
 

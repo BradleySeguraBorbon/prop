@@ -14,7 +14,7 @@ import { MenuGroup, MenuRow } from './MenuRow';
 /**
  * Ajustes (mockup prop_ajustes): plan (propietario), idioma y cerrar sesión. Editar perfil
  * se abre desde Perfil. Cambiar contraseña, moneda y eliminar la cuenta quedan fuera por
- * ahora (ver app/README.md).
+ * ahora (ver docs/app/screens.md).
  */
 export function SettingsScreen() {
   const { t } = useTranslation('profile');

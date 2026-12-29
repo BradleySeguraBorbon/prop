@@ -10,7 +10,7 @@ import { translateError } from '@/lib/errors';
 import { useTheme } from '@/theme';
 
 /**
- * Detalle de propiedad: una ruta, variante según quién mira (ver app/README.md).
+ * Detalle de propiedad: una ruta, variante según quién mira (ver docs/app/screens.md).
  * Dueño y gestores: gestión. Cualquier otro: detalle público, solo de propiedades publicadas.
  */
 export default function PropertyDetailScreen() {

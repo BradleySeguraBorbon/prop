@@ -5,4 +5,4 @@
 
 **Tested:** <each check with its result, and what was not run>
 **Decisions to confirm:** <what the issue didn't define>
-**Proposed commit:** <message in the README format>
+**Proposed commit:** <message in the project's commit format>

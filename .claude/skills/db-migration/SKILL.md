@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Prop migrations
 
-The schema rules are in `CLAUDE.md` and the access model is in `README.md`. This skill adds the order of work and the mistakes those rules don't prevent on their own.
+The schema rules are in `CLAUDE.md` and the access model is in `docs/database.md`. This skill adds the order of work and the mistakes those rules don't prevent on their own.
 
 **Request:** $ARGUMENTS
 
@@ -17,7 +17,7 @@ If the request is empty, take it from the conversation, or ask which change is n
 
 ## 1. Understand the change
 
-1. Read the issue (`gh issue view <n>`) and the README sections it touches. If it depends on a table or function that doesn't exist yet, say so before continuing.
+1. Read the issue (`gh issue view <n>`) and the sections of `docs/database.md` and `docs/domain-rules.md` it touches. If it depends on a table or function that doesn't exist yet, say so before continuing.
 2. Find the current version of whatever will change in `supabase/migrations/`. A function can be redefined in several files, and only the last one counts:
 
    ```bash
@@ -75,6 +75,6 @@ If the local environment isn't available, don't test against the shared database
 
 ## 6. Hand over
 
-Update the README if the access model changed, then stop and report with [templates/handover.md](templates/handover.md). Leave out empty sections, except **Tested**.
+Update `docs/database.md` if the access model changed, then stop and report with [templates/handover.md](templates/handover.md). Leave out empty sections, except **Tested**.
 
 `db push` and every git action need explicit permission each time. The order is always **merge first, push second**: never push a migration whose PR hasn't been merged into `develop`. Once it is merged and the user authorizes the push, follow [references/apply-after-merge.md](references/apply-after-merge.md).
