@@ -1,0 +1,26 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase secret key"
+regex = '''\bsb_secret_[A-Za-z0-9_-]{20,}'''
+keywords = ["sb_secret_"]
+
+[[rules]]
+id = "google-client-secret"
+description = "Google OAuth client secret"
+regex = '''\bGOCSPX-[A-Za-z0-9_-]{20,}'''
+keywords = ["gocspx-"]
+
+[[rules]]
+id = "connection-string-password"
+description = "Password in a database connection string"
+# Skips placeholders such as <password>, [password] or ${PASSWORD}
+regex = '''\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis)://[^\s:/@]+:[^\s@\[<{$]+@'''
+keywords = ["://"]
+
+[[allowlists]]
+description = "Supabase publishable keys are public: they ship inside the app"
+regexTarget = "match"
+regexes = ['''sb_publishable_''']

@@ -60,6 +60,18 @@ Filled steps need a person. The dashed one has no skill yet: until `define-issue
 
 To pick up unfinished work, say "continue with #16". Claude looks at the branch, the pull request and the board to see where it was.
 
+## Automatic checks
+
+Every pull request to `develop` or `main` runs [ci.yml](../.github/workflows/ci.yml):
+
+| Check | What runs |
+|---|---|
+| API | Type check, tests (Vitest), build and `npm audit` |
+| App | Type check, lint and the audit |
+| Secret scan | Gitleaks over the whole history, with the rules in [.gitleaks.toml](../.gitleaks.toml) |
+
+Both audits fail on high or critical vulnerabilities in production dependencies. The app accepts a few that need a major upgrade: they are listed with their reason in [audit.mjs](../.github/scripts/audit.mjs). Adding one is accepting a risk, so it is decided by a person.
+
 ## When the schema changes
 
 A migration is merged before it is applied, so the issue needs two pull requests:
