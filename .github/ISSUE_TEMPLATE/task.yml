@@ -1,0 +1,39 @@
+name: Task
+description: A piece of work with a clear result
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start the title with a verb, such as "Add webhook endpoint with signature verification".
+        Set the owner, labels, milestone and dependencies ("blocked by" links) in their GitHub fields, not in the text.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What will be possible when this is done, and why it matters. One to three sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: Results that can be answered with yes or no, not activities. Include what must be rejected, when it matters.
+      placeholder: "- [ ] Two workers never process the same run"
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files
+      description: The main files expected to change.
+      placeholder: "- `path/to/file.ts`"
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What a reader might expect here but belongs elsewhere, with its issue number.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Decisions, constraints or links that help to do the work.
