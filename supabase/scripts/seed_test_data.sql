@@ -23,8 +23,15 @@ declare
   v_id uuid;
   v_password text := 'CHANGE_ME';
 begin
+  -- Local database: `db reset` leaves the password in this table (see seed.local.example.sql)
+  if to_regclass('public.local_seed_password') is not null then
+    execute 'select password from public.local_seed_password' into v_password;
+    execute 'drop table public.local_seed_password';
+  end if;
+
   if v_password = 'CHANGE_ME' then
-    raise exception 'TEST_PASSWORD_NOT_SET' using hint = 'Replace the v_password value before running this script.';
+    raise exception 'TEST_PASSWORD_NOT_SET'
+      using hint = 'Local: set it in supabase/seed.local.sql. SQL Editor: replace the v_password value.';
   end if;
 
   for v_user in
