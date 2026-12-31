@@ -10,6 +10,8 @@ The real catalogs (`plans`, `property_manager_roles`, `admin_divisions`) are loa
 
 [seed_test_data.sql](../supabase/scripts/seed_test_data.sql) creates 5 accounts, a yearly Pro subscription for the owner and some locations in the Zona Sur region. It isn't a migration and must not reach a production database.
 
+On a [local database](setup.md#local-supabase), `npx supabase db reset` runs it and the home screen scenario by itself, with the password from `supabase/seed.local.sql`.
+
 Before running it in the SQL Editor, replace the `v_password` value with a password for the accounts. **Never commit that password**: share it through a secure channel. The script stops if it wasn't changed. It can be run again without duplicating data, and it doesn't change the password of accounts that already exist.
 
 | Email | Role |
@@ -29,6 +31,7 @@ Before running it in the SQL Editor, replace the `v_password` value with a passw
 [verify_rls.sql](../supabase/tests/verify_rls.sql) tests the access rules:
 
 - Paste the whole file into the SQL Editor and run it.
+- On a local database: `docker exec -i supabase_db_prop psql -U postgres -v ON_ERROR_STOP=1 < supabase/tests/verify_rls.sql` (Git Bash).
 - It uses the test accounts, creates its own data and discards it at the end.
 - The result appears as a final error, "Resultados RLS", with a `PASS` or `FAIL` for each case.
 - Run it after every policy change.

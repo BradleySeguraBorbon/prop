@@ -24,6 +24,33 @@ The `link` command asks for the database password. Request it through a secure c
 
 There is no need to run `db push` after cloning: the shared database already has every migration applied.
 
+## Local Supabase
+
+A local copy of the database, to try migrations and access rules without touching the shared one. It needs Docker running. Run from the repository root:
+
+```bash
+cp supabase/seed.local.example.sql supabase/seed.local.sql   # then replace CHANGE_ME with a password
+npx supabase start          # first time downloads several GB
+npx supabase db reset       # recreates the local database: every migration, then the test data
+npx supabase status         # local URL and keys
+npx supabase stop           # keeps the data
+```
+
+Its ports are open to the local network with default credentials, so keep only test data in it, and stop it on networks you don't trust.
+
+`db reset` erases the local database. **Never add `--linked` or `--db-url`**: they point it at another database.
+
+To use it, replace these values in your `.env` files with the ones `status` shows (API URL and publishable key), and keep a copy of the shared ones to switch back:
+
+| File | Variable | Local value |
+|---|---|---|
+| `api/.env` | `SUPABASE_URL` | `http://127.0.0.1:54321` |
+| `api/.env` | `SUPABASE_PUBLISHABLE_KEY` | the local publishable key |
+| `app/.env` | `EXPO_PUBLIC_SUPABASE_URL` | `http://<computer-ip>:54321` (Android emulator: `http://10.0.2.2:54321`) |
+| `app/.env` | `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | the local publishable key |
+
+`SUPABASE_SECRET_KEY` in `api/.env`, needed only for payments, also has a local value. Restart `npm run dev` and `npx expo start` after changing them. The app uses the API in `EXPO_PUBLIC_API_URL`: point it at your local API, because the deployed one only accepts sessions of the shared database. Google sign-in isn't set up locally, so sign in with a [test account](test-data.md#test-accounts). Studio, to browse the data, is at http://127.0.0.1:54323.
+
 ## API
 
 Run these commands inside `api/`:

@@ -63,7 +63,7 @@ cp .env.example .env    # fill in the Supabase values
 npm run dev
 ```
 
-The app needs a development build. [docs/setup.md](docs/setup.md) explains it, along with the full installation.
+The app needs a development build. [docs/setup.md](docs/setup.md) explains it, along with the full installation. To work against a database on your computer, pointing `api/.env` and `app/.env` to it, see [Local Supabase](docs/setup.md#local-supabase).
 
 ## Documentation
 
