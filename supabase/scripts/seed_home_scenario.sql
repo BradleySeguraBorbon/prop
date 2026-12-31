@@ -79,16 +79,11 @@ begin
   values (v_apartment, v_tenant, (v_month - interval '3 months')::date, (v_month + interval '9 months')::date, 220000, 5)
   returning id into v_contract;
 
-  -- Pagos: dos meses atrás pagado, el mes pasado vencido sin pagar, este mes avisado por el inquilino.
-  -- Se insertan pendientes y luego se actualizan, para que el trigger registre los eventos.
-  insert into payments (contract_id, billing_month, amount, due_date)
-  values
-    (v_contract, (v_month - interval '2 months')::date, 220000, (v_month - interval '2 months')::date + 4),
-    (v_contract, (v_month - interval '1 month')::date, 220000, (v_month - interval '1 month')::date + 4),
-    (v_contract, v_month, 220000, v_month + 4);
-
-  update payments set status = 'pagado', paid_at = (v_month - interval '2 months')::date + 3
-  where contract_id = v_contract and billing_month = (v_month - interval '2 months')::date;
+  -- The contract trigger already created the monthly payments, all pending: months up to two ago are
+  -- paid, last month is left overdue and this month is reported by the tenant.
+  -- They are updated, not inserted, so the triggers log the events.
+  update payments set status = 'pagado', paid_at = billing_month + 3
+  where contract_id = v_contract and billing_month <= (v_month - interval '2 months')::date;
 
   update payments set status = 'por_confirmar', reference = 'SINPE 12345678'
   where contract_id = v_contract and billing_month = v_month;
